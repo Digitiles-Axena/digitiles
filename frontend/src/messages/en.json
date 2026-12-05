@@ -1,0 +1,1724 @@
+{
+ "admin": {
+  "loginTitle": "Admin sign-in",
+  "loginSub": "For authorised staff only",
+  "loginNote": "All admin activity is written to the audit log. Demo: admin@digitiles.test / demo1234",
+  "mfaTitle": "Two-step verification",
+  "mfaSub": "Enter the 6-digit code from your authenticator app",
+  "mfaCode": "Verification code (demo: 123456)",
+  "overview": "Overview",
+  "overviewSub": "Platform health and pending work",
+  "stats": {
+   "users": "Users",
+   "partners": "Partners",
+   "professionals": "Professionals",
+   "pending": "Pending review"
+  },
+  "queues": "Work queues",
+  "queue": {
+   "partner": "Partner verification",
+   "professional": "Professional verification",
+   "extension": "Role extensions",
+   "moderation": "Product moderation"
+  },
+  "openQueue": "Open",
+  "queueEmpty": "Queue is empty",
+  "system": "System",
+  "api": "API",
+  "apiState": {
+   "ok": "Healthy",
+   "degraded": "Degraded",
+   "down": "Down"
+  },
+  "jobs": "{n} pending jobs",
+  "securityEvents": "{n} security events",
+  "lastBackup": "Last backup {at}",
+  "searchUsers": "Search by name or email",
+  "allRoles": "All roles",
+  "role": "Role",
+  "roles": "Roles",
+  "joined": "Joined",
+  "contact": "Contact",
+  "defaultWs": "Default workspace",
+  "accountActions": "Account actions",
+  "reason": "Reason (at least 5 characters)",
+  "suspendAccount": "Suspend account",
+  "reactivate": "Reactivate account",
+  "suspendRole": "Suspend role",
+  "reinstate": "Reinstate role",
+  "history": "History",
+  "applications": "Role applications",
+  "applicationsSub": "Initial and extension applications",
+  "verificationSub": "Document review and decisions",
+  "applicant": "Applicant",
+  "submitted": "Submitted",
+  "kind": {
+   "initial": "Initial",
+   "extension": "Extension"
+  },
+  "profileData": "Profile data",
+  "openDoc": "Open document",
+  "signedUrlNote": "Document links expire after 5 minutes and every open is audited.",
+  "docKind": {
+   "trade_licence": "Trade licence",
+   "tin_bin": "TIN/BIN",
+   "owner_id": "Owner ID",
+   "showroom_photo": "Showroom photo",
+   "certificate": "Certificate",
+   "insurance": "Insurance",
+   "vehicle_licence": "Vehicle licence",
+   "other": "Other"
+  },
+  "scan": {
+   "clean": "Scan: clean",
+   "pending": "Scan pending",
+   "infected": "Scan: infected"
+  },
+  "checklist": "Checklist",
+  "check": {
+   "identity": "Identity matches",
+   "documents": "Documents valid and legible",
+   "business": "Business details correct",
+   "policy": "Complies with policy"
+  },
+  "checklistRequired": "Complete every check before approving.",
+  "approve": "Approve",
+  "needsInfo": "Request info",
+  "reject": "Reject",
+  "decisionSaved": "Decision saved",
+  "moderationSub": "Review products before publication",
+  "modAction": {
+   "in_review": "Start review",
+   "published": "Publish",
+   "needs_changes": "Request changes",
+   "rejected": "Reject",
+   "suspended": "Suspend"
+  },
+  "partnerNotApproved": "This partner is not verified yet — the product cannot be published.",
+  "catalogSub": "Categories, brands and attributes",
+  "categories": "Categories",
+  "brands": "Brands",
+  "attributes": "Attributes",
+  "addCategory": "Add category",
+  "addBrand": "Add brand",
+  "nameBn": "Name (Bangla)",
+  "nameEn": "Name (English)",
+  "brandVerified": "Verified brand",
+  "oversightSub": "Monitor quotation requests and orders",
+  "rfqs": "Requests",
+  "orders": "Orders",
+  "routed": "Sellers routed",
+  "issue": "Issue",
+  "period": {
+   "7d": "7 days",
+   "30d": "30 days",
+   "90d": "90 days"
+  },
+  "periodCol": "Period",
+  "visits": "Visits",
+  "responseRate": "Response rate",
+  "rfqTrend": "Request and order trend",
+  "exportCsv": "Export CSV",
+  "contentSub": "Homepage sections and market stats",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "hide": "Hide",
+  "show": "Show",
+  "titleBn": "{key} title (Bangla)",
+  "titleEn": "{key} title (English)",
+  "marketStats": "Market stats",
+  "marketStatsNote": "Every figure must show its source and date.",
+  "config": "System configuration",
+  "cfg": {
+   "rfqExpiryDays": "Request expiry (days)",
+   "quotationValidityDays": "Quotation validity (days)",
+   "issueWindowDays": "Issue window (days)",
+   "moderationSlaHours": "Moderation SLA (hours)",
+   "maxUploadMb": "Max upload (MB)",
+   "wastage": "{pattern} wastage (%)",
+   "min": "Min",
+   "max": "Max",
+   "mfa": "Require MFA for admins"
+  },
+  "subAdmins": "Sub-admins",
+  "policy": "Policy",
+  "policies": "Permission policies",
+  "auditSub": "Immutable record of every important action",
+  "auditNote": "The audit log is append-only — it cannot be edited or deleted.",
+  "when": "When",
+  "actor": "Actor",
+  "action": "Action",
+  "objectType": "Object",
+  "detail": "Detail",
+  "leadsSub": "Callback requests from the homepage"
+ },
+ "brand": {
+  "description": "A verified marketplace for tiles and building materials — compare prices, get quotations, single-lot delivery.",
+  "tagline": "Every building solution, in one place"
+ },
+ "a11y": {
+  "bottomNav": "Bottom navigation",
+  "darkTheme": "Switch to dark theme",
+  "lightTheme": "Switch to light theme",
+  "mainNav": "Main navigation",
+  "openMenu": "Open menu",
+  "pagination": "Pagination",
+  "skip": "Skip to main content",
+  "workspaceTop": "Workspace navigation"
+ },
+ "actions": {
+  "add": "Add",
+  "back": "Back",
+  "cancel": "Cancel",
+  "clear": "Clear",
+  "clearFilters": "Clear filters",
+  "close": "Close",
+  "continue": "Continue",
+  "edit": "Edit",
+  "goHome": "Go home",
+  "next": "Next",
+  "prev": "Previous",
+  "remove": "Remove",
+  "reset": "Reset",
+  "retry": "Try again",
+  "save": "Save",
+  "search": "Search",
+  "submit": "Submit",
+  "unsave": "Remove from saved",
+  "viewAll": "View all"
+ },
+ "nav": {
+  "home": "Home",
+  "marketplace": "Marketplace",
+  "marketplaceMenu": "Marketplace menu",
+  "visualize": "Visualize",
+  "services": "Services",
+  "guide": "Guide",
+  "pinboard": "Pinboard",
+  "dealers": "Dealers",
+  "professionals": "Professionals",
+  "calculator": "Calculator",
+  "assistant": "AI assistant",
+  "help": "Help",
+  "searchTab": "Search",
+  "saved": "Saved",
+  "account": "Account",
+  "cart": "Cart",
+  "login": "Log in",
+  "loginEnter": "Log in / Register",
+  "logout": "Log out",
+  "notifications": "Notifications",
+  "profile": "Profile",
+  "switchWorkspace": "Switch workspace"
+ },
+ "mega": {
+  "bySpace": "By space",
+  "byType": "By type",
+  "byDesign": "By design",
+  "bySizeColour": "Size & colour",
+  "more": "More materials"
+ },
+ "taxonomy": {
+  "space": {
+   "bathroom": "Bathroom",
+   "kitchen": "Kitchen",
+   "living": "Living room",
+   "bedroom": "Bedroom",
+   "balcony": "Balcony",
+   "rooftop": "Rooftop",
+   "outdoor": "Outdoor",
+   "commercial": "Commercial"
+  },
+  "finish": {
+   "glossy": "Glossy",
+   "matt": "Matt",
+   "satin": "Satin",
+   "rustic": "Rustic",
+   "polished": "Polished",
+   "textured": "Textured",
+   "powder": "Powder",
+   "paste": "Paste",
+   "plastic": "Plastic"
+  },
+  "colour": {
+   "white": "White",
+   "grey": "Grey",
+   "beige": "Beige",
+   "brown": "Brown",
+   "black": "Black",
+   "blue": "Blue",
+   "green": "Green",
+   "multi": "Multi"
+  },
+  "design": {
+   "marble": "Marble",
+   "wood": "Wood",
+   "stone": "Stone",
+   "concrete": "Concrete",
+   "plain": "Plain",
+   "mosaic": "Mosaic",
+   "terrazzo": "Terrazzo",
+   "brick": "Brick"
+  },
+  "type": {
+   "porcelain": "Porcelain",
+   "gvt": "GVT",
+   "mosaic": "Mosaic",
+   "ceramic": "Ceramic",
+   "vitrified": "Vitrified"
+  },
+  "cat": {
+   "floor-tiles": "Floor tiles",
+   "wall-tiles": "Wall tiles",
+   "cement-mortar": "Cement & mortar",
+   "adhesive-grout": "Adhesive & grout",
+   "sanitary-ware": "Sanitary ware",
+   "stone-brick-cladding": "Stone & brick cladding",
+   "wall-panels": "Wall panels",
+   "installation-accessories": "Installation accessories"
+  },
+  "size": {
+   "600": "600×600 mm",
+   "800": "800×800 mm",
+   "300600": "300×600 mm",
+   "6001200": "600×1200 mm"
+  }
+ },
+ "footer": {
+  "col": {
+   "categories": "Categories",
+   "services": "Services",
+   "guides": "Guides",
+   "company": "Company",
+   "policies": "Policies"
+  },
+  "dealers": "Find dealers",
+  "professionals": "Find professionals",
+  "calculator": "Tile calculator",
+  "visualizer": "Visualizer",
+  "transport": "Transport",
+  "guideHub": "Guide hub",
+  "blog": "Blog",
+  "inspiration": "Inspiration",
+  "faq": "FAQ",
+  "about": "About us",
+  "careers": "Careers",
+  "partner": "Become a partner",
+  "pro": "Join as a professional",
+  "terms": "Terms",
+  "privacy": "Privacy policy",
+  "contact": "Contact",
+  "contactLine": "Support: 7 days a week, 9am–9pm",
+  "rights": "© DigiTiles. All rights reserved.",
+  "verifiedNote": "Only verified sellers and professionals are listed."
+ },
+ "cookie": {
+  "title": "Cookies",
+  "body": "We only use essential cookies (language, theme, session).",
+  "accept": "OK",
+  "more": "Learn more"
+ },
+ "search": {
+  "label": "Search products, brands or dealers",
+  "placeholder": "e.g. 600×600 matt tiles",
+  "hint": "Type in Bangla or English — typos are tolerated",
+  "byImage": "Search by image",
+  "allResults": "All results for “{q}”",
+  "kind": {
+   "product": "Product",
+   "category": "Category",
+   "partner": "Dealer",
+   "professional": "Professional",
+   "query": "Search"
+  }
+ },
+ "states": {
+  "loading": "Loading…",
+  "empty": "Nothing here yet.",
+  "emptyTitle": "Nothing found",
+  "error": "Something went wrong. Please try again.",
+  "errorTitle": "Something went wrong",
+  "noResults": "Try changing or clearing the filters.",
+  "noResultsTitle": "No results",
+  "denied": "You do not have permission to view this page.",
+  "deniedTitle": "Access denied",
+  "signIn": "Log in to continue.",
+  "signInTitle": "Login required",
+  "notFoundTitle": "Not found",
+  "offlineTitle": "You are offline",
+  "contractTitle": "Unexpected data"
+ },
+ "status": {
+  "pending": "Pending",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "needs_info": "Needs info",
+  "suspended": "Suspended",
+  "draft": "Draft",
+  "submitted": "Submitted",
+  "in_review": "In review",
+  "published": "Published",
+  "needs_changes": "Needs changes",
+  "unpublished": "Unpublished",
+  "open": "Open",
+  "quoted": "Quoted",
+  "accepted": "Accepted",
+  "closed": "Closed",
+  "expired": "Expired",
+  "sent": "Sent",
+  "superseded": "Superseded",
+  "placed": "Placed",
+  "confirmed": "Confirmed",
+  "preparing": "Preparing",
+  "picked_up": "Picked up",
+  "in_transit": "In transit",
+  "delivered": "Delivered",
+  "cancelled": "Cancelled",
+  "return_requested": "Return requested",
+  "issue_open": "Issue open",
+  "refunded": "Refunded",
+  "requested": "Requested",
+  "declined": "Declined",
+  "scheduled": "Scheduled",
+  "in_progress": "In progress",
+  "completed": "Completed",
+  "reviewed": "Reviewed",
+  "active": "Active",
+  "unverified": "Unverified",
+  "on_hold": "On hold",
+  "new": "New",
+  "review": "Reviewed",
+  "contacted": "Contacted",
+  "resolved": "Resolved",
+  "low": "Low",
+  "medium": "Medium",
+  "high": "High",
+  "clean": "Clean",
+  "infected": "Infected"
+ },
+ "units": {
+  "box": "box",
+  "bag": "bag",
+  "piece": "piece",
+  "kg": "kg",
+  "sqft": "sq ft",
+  "visit": "visit",
+  "day": "day",
+  "project": "project"
+ },
+ "slot": {
+  "morning": "Morning (9–12)",
+  "afternoon": "Afternoon (12–4)",
+  "evening": "Evening (4–7)"
+ },
+ "days": {
+  "0": "Sun",
+  "1": "Mon",
+  "2": "Tue",
+  "3": "Wed",
+  "4": "Thu",
+  "5": "Fri",
+  "6": "Sat"
+ },
+ "workspace": {
+  "customer": "Customer",
+  "partner": "Partner",
+  "professional": "Professional",
+  "admin": "Admin",
+  "rail": {
+   "customer": "ACCOUNT",
+   "partner": "PARTNER WORKSPACE",
+   "professional": "PRO WORKSPACE",
+   "admin": "ADMIN CONSOLE"
+  }
+ },
+ "ws": {
+  "overview": "Overview",
+  "products": "Products",
+  "inventory": "Inventory & lots",
+  "inquiries": "Inquiries",
+  "quotations": "Quotations",
+  "orders": "Orders",
+  "deliveries": "Deliveries",
+  "analytics": "Analytics",
+  "demand": "Demand & stock risk",
+  "profile": "Profile",
+  "settings": "Settings",
+  "requests": "Booking requests",
+  "projects": "Projects",
+  "services": "Services",
+  "portfolio": "Portfolio",
+  "reviews": "Reviews",
+  "users": "Users",
+  "applications": "Role applications",
+  "verification": "Verification",
+  "moderation": "Product moderation",
+  "catalog": "Catalogue",
+  "oversight": "RFQs & orders",
+  "reports": "Reports",
+  "content": "Homepage content",
+  "leads": "Callback leads",
+  "audit": "Audit log",
+  "notifications": "Notifications"
+ },
+ "gateway": {
+  "reason": "Reason",
+  "pending": {
+   "title": "Your {ws} application is under review",
+   "body": "We will notify you once verification is complete. The {ws} workspace opens after approval."
+  },
+  "needs_info": {
+   "title": "More information needed",
+   "body": "Your {ws} application is missing information. Check the reason below and resubmit."
+  },
+  "rejected": {
+   "title": "{ws} application rejected",
+   "body": "You can review the reason and apply again with corrected information."
+  },
+  "suspended": {
+   "title": "{ws} access is suspended",
+   "body": "Contact support for details."
+  },
+  "no_role": {
+   "title": "No {ws} workspace yet",
+   "body": "This account has no {ws} role. Apply and it opens after verification."
+  },
+  "unauthenticated": {
+   "title": "Login required",
+   "body": "Log in to open the {ws} workspace."
+  },
+  "step": {
+   "submitted": "Application submitted",
+   "review": "Document review",
+   "decision": "Decision"
+  },
+  "apply": {
+   "partner": "Apply as a partner",
+   "pro": "Apply as a professional"
+  },
+  "resubmit": "Update and resubmit"
+ },
+ "trust": {
+  "verified": "Verified",
+  "verifiedSeller": "Verified seller"
+ },
+ "toast": {
+  "saved": "Saved",
+  "unsaved": "Removed from saved",
+  "addedToCart": "Added to cart"
+ },
+ "upload": {
+  "drop": "Drag files here or choose",
+  "browse": "Choose files",
+  "limits": "Up to {max} files, {mb} MB each (JPG, PNG, WEBP, PDF, CSV, XLSX)",
+  "badType": "This file type is not accepted.",
+  "tooBig": "The file is larger than {mb} MB.",
+  "tooLarge": "The file is too large.",
+  "failed": "Upload failed.",
+  "done": "Uploaded"
+ },
+ "validation": {
+  "required": "This field is required.",
+  "identifier": "Enter a valid email or mobile number.",
+  "mobile": "Enter a valid Bangladeshi mobile number (01XXXXXXXXX).",
+  "passwordMin": "Password must be at least 8 characters.",
+  "passwordMatch": "Passwords do not match.",
+  "nameMin": "Name must be at least 2 characters.",
+  "acceptTerms": "You must accept the terms.",
+  "otp": "Enter the 6-digit code.",
+  "tinBin": "Enter a 9–13 digit TIN/BIN.",
+  "positive": "Enter a number greater than zero.",
+  "tooLong": "This text is too long.",
+  "futureDate": "Choose today or a later date.",
+  "leadRange": "Maximum lead time cannot be less than the minimum.",
+  "documentsRequired": "Upload at least one document.",
+  "wastageMax": "Wastage cannot exceed 40%.",
+  "reviewMin": "Write at least 10 characters.",
+  "reasonRequired": "Write a reason of at least 5 characters."
+ },
+ "form": {
+  "name": "Name",
+  "businessName": "Business name",
+  "mobile": "Mobile number",
+  "email": "Email",
+  "identifier": "Email or mobile",
+  "identifierPh": "name@example.com or 01XXXXXXXXX",
+  "identifierHint": "We will send a verification code here.",
+  "password": "Password",
+  "newPassword": "New password",
+  "confirmPassword": "Confirm password",
+  "passwordHint": "At least 8 characters",
+  "district": "District",
+  "area": "Area",
+  "choose": "Choose"
+ },
+ "staged": {
+  "badge": "Coming soon"
+ },
+ "partnerType": {
+  "showroom": "Showroom",
+  "dealer": "Dealer",
+  "supplier": "Supplier",
+  "manufacturer": "Manufacturer",
+  "transport": "Transport partner"
+ },
+ "profession": {
+  "engineer": "Engineer",
+  "contractor": "Contractor",
+  "mistri": "Mistri",
+  "skilled_worker": "Skilled worker"
+ },
+ "payment": {
+  "cod": "Cash on delivery",
+  "bank_transfer": "Bank transfer",
+  "unpaid": "Unpaid",
+  "recorded": "Payment recorded",
+  "refunded": "Refunded"
+ },
+ "issue": {
+  "shade_mismatch": "Shade mismatch",
+  "breakage": "Breakage",
+  "short_delivery": "Short delivery",
+  "cancel": "Cancellation",
+  "return": "Return",
+  "other": "Other"
+ },
+ "lot": {
+  "no": "Lot no.",
+  "shade": "Shade",
+  "caliber": "Caliber",
+  "available": "Available boxes"
+ },
+ "common": {
+  "status": "Status"
+ },
+ "notFound": {
+  "title": "Page not found",
+  "body": "The link may be old, or the item is no longer published."
+ },
+ "callback": {
+  "title": "Request a callback",
+  "subtitle": "Leave your name and number — our team will call at your preferred time.",
+  "time": "Preferred time",
+  "submit": "Call me back",
+  "thanks": "Thank you!",
+  "thanksBody": "We will call you shortly.",
+  "whatsapp": "Chat on WhatsApp"
+ },
+ "auth": {
+  "login": "Log in",
+  "logout": "Log out",
+  "register": "Register",
+  "loginTitle": "Welcome back",
+  "loginSub": "Log in with your email or mobile number",
+  "registerTitle": "Create an account",
+  "registerSub": "Free registration in a few steps",
+  "noAccount": "No account?",
+  "haveAccount": "Already have an account?",
+  "createAccount": "Create account",
+  "forgot": "Forgot password?",
+  "forgotTitle": "Reset your password",
+  "forgotSub": "We will send a code to your email or mobile",
+  "sendCode": "Send code",
+  "resetSent": "A code was sent to {target}.",
+  "enterCode": "Enter the code",
+  "resetTitle": "Set a new password",
+  "resetSub": "Enter the code and a new password",
+  "resetSubmit": "Change password",
+  "resetDone": "Password changed. Log in with your new password.",
+  "backToLogin": "Back to login",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "demoHint": "Demo: customer@ / partner@ / pro@ / multi@digitiles.test, password demo1234",
+  "expiredTitle": "Your session has expired",
+  "expiredBody": "For your security you were logged out. Please log in again.",
+  "expiredNote": "Your session expired — please log in again.",
+  "loginAgain": "Log in again",
+  "chooseRole": "Who are you?",
+  "roles": {
+   "customer": {
+    "title": "Customer",
+    "body": "Buy products, get quotations and book professionals"
+   },
+   "partner": {
+    "title": "Partner (seller)",
+    "body": "Showroom, dealer, supplier, manufacturer or transport"
+   },
+   "professional": {
+    "title": "Professional",
+    "body": "Engineer, contractor, mistri or skilled worker"
+   }
+  },
+  "subtype": {
+   "partner": "Business type",
+   "professional": "Profession"
+  },
+  "reviewNote": "Your customer account opens now. The partner/professional role opens after document review.",
+  "acceptTerms": "I accept the <terms>terms of use</terms> and <privacy>privacy policy</privacy>",
+  "steps": {
+   "role": "Role",
+   "details": "Details",
+   "verify": "Verify"
+  },
+  "otp": "Verification code",
+  "otpSent": "A 6-digit code was sent to {target}.",
+  "otpDemo": "Code (demo: 123456)",
+  "verify": "Verify"
+ },
+ "apply": {
+  "title": "Apply for a role",
+  "subtitle": "Join as a partner or professional — it opens after verification",
+  "role": "Role",
+  "documents": "Documents",
+  "docHint": {
+   "business": "Trade licence, TIN/BIN and owner's NID",
+   "logistics": "Vehicle licence, insurance and trade licence",
+   "professional": "NID and any training or experience certificates"
+  },
+  "fields": {
+   "legalName": "Legal business name",
+   "tradeLicence": "Trade licence number",
+   "tinBin": "TIN/BIN",
+   "district": "District",
+   "area": "Area",
+   "address": "Address",
+   "contactPhone": "Business phone",
+   "payoutAccount": "Payout account (bank/mobile)",
+   "vehicleTypes": "Vehicle types",
+   "capacityTons": "Capacity (tons)",
+   "coverageDistricts": "Districts covered",
+   "driverCount": "Number of drivers",
+   "licenceNo": "Licence number",
+   "insuranceNo": "Insurance number",
+   "years": "Experience (years)",
+   "skills": "Skills",
+   "serviceAreas": "Service areas",
+   "rateFrom": "Starting rate (৳)",
+   "bio": "Short bio"
+  },
+  "terms": "I confirm the information and documents are accurate",
+  "submit": "Submit application",
+  "sent": "Application submitted",
+  "sentBody": "We will notify you when the review is done, usually within 2–3 working days.",
+  "mine": "My applications",
+  "none": "No applications yet"
+ },
+ "account": {
+  "hello": "Welcome, {name}",
+  "subtitle": "Your quotations, orders and projects in one place",
+  "nav": "Account menu",
+  "navItems": {
+   "overview": "Overview",
+   "rfqs": "Quotation requests",
+   "orders": "Orders",
+   "bookings": "Bookings",
+   "projects": "Projects",
+   "saved": "Saved",
+   "addresses": "Addresses",
+   "notifications": "Notifications",
+   "profile": "Profile & settings"
+  },
+  "quick": {
+   "browse": "Browse products",
+   "calc": "Calculate quantity",
+   "rfq": "Request a quotation"
+  },
+  "stats": {
+   "inquiries": "Open requests",
+   "quotations": "Quotations received",
+   "orders": "Active orders",
+   "saved": "Saved"
+  },
+  "newRfq": "New quotation request",
+  "recentRfqs": "Recent requests",
+  "recentOrders": "Recent orders"
+ },
+ "address": {
+  "title": "Addresses",
+  "add": "Add address",
+  "empty": "No saved addresses",
+  "label": "Label (e.g. Home)",
+  "labelPh": "Home / Site / Office",
+  "recipient": "Recipient name",
+  "line": "House, road, area"
+ },
+ "profile": {
+  "title": "Profile",
+  "roles": "My roles",
+  "addRole": "Apply for another role",
+  "prefs": "Preferences",
+  "dark": "Dark mode",
+  "latinDigits": "Show Latin digits"
+ },
+ "settings": {
+  "security": "Security",
+  "notifications": "Notifications",
+  "notify": {
+   "email": "Email updates",
+   "sms": "SMS updates"
+  },
+  "localOnly": "These settings are only stored in this demo.",
+  "passwordStaged": "Password change and two-factor login arrive with the backend.",
+  "sessionExpires": "This session expires {at}"
+ },
+ "notifications": {
+  "title": "Notifications",
+  "empty": "No notifications",
+  "markAll": "Mark all as read",
+  "unread": "Unread"
+ },
+ "cart": {
+  "title": "Cart",
+  "subtitle": "Each item ships from a single lot",
+  "empty": "Your cart is empty",
+  "seller": "Seller: {name}",
+  "increase": "Increase",
+  "decrease": "Decrease",
+  "noSingleLot": "No single lot has this quantity — reduce it.",
+  "splitNote": "{n} sellers — a separate order is created for each.",
+  "checkout": "Checkout"
+ },
+ "checkout": {
+  "title": "Checkout",
+  "steps": {
+   "delivery": "Delivery",
+   "review": "Review",
+   "done": "Done"
+  },
+  "notes": "Delivery notes",
+  "payment": "Payment",
+  "noOnlinePayment": "Online payment is not live yet. Pay cash on delivery or by bank transfer.",
+  "review": "Review your order",
+  "splitNote": "{n} separate orders will be created (one per seller).",
+  "place": "Place order",
+  "doneTitle": "Order placed",
+  "doneBody": "{n} orders created. We will notify you once sellers confirm."
+ },
+ "project": {
+  "title": "Projects",
+  "subtitle": "Quotations, orders and work in one project",
+  "empty": "No projects yet",
+  "progress": "Progress",
+  "progressPct": "{n}% complete",
+  "milestones": "Milestones",
+  "linked": "Linked",
+  "linkedCounts": "{rfqs} requests · {orders} orders · {calcs} calculations",
+  "files": "Files",
+  "messages": "Messages",
+  "write": "Write a message…"
+ },
+ "rfq": {
+  "newTitle": "Request quotations",
+  "newSub": "One request — prices from several verified sellers",
+  "steps": {
+   "details": "Details",
+   "review": "Review",
+   "sent": "Sent"
+  },
+  "forProduct": "Product: {name} ({seller})",
+  "titleLabel": "Title",
+  "titlePh": "e.g. Living room floor, 600×600 matt",
+  "titleCol": "Request",
+  "quantity": "Quantity",
+  "unit": "Unit",
+  "location": "Delivery district",
+  "neededBy": "Needed by",
+  "notes": "Notes",
+  "notesHint": "Size, colour, brand or other needs",
+  "attachments": "Attachments (optional)",
+  "review": "Review",
+  "routingNote": "Your request goes only to relevant verified sellers. Your phone number is not shown to them.",
+  "submit": "Send request",
+  "sentTitle": "Request {code} sent",
+  "sentBody": "Sent to {n} sellers. We will notify you when quotations arrive.",
+  "track": "Track request",
+  "mineTitle": "Quotation requests",
+  "mineSub": "Requests sent and quotations received",
+  "empty": "No requests yet",
+  "emptyBody": "Request quotations for a product or quantity.",
+  "code": "Code",
+  "created": "Created",
+  "quotations": "Quotations"
+ },
+ "quote": {
+  "compareTitle": "Quotations for {code}",
+  "none": "No quotations yet",
+  "noneBody": "Sellers usually reply within 24 hours.",
+  "lowest": "Lowest",
+  "version": "Version {n}",
+  "history": "Version history",
+  "immutableNote": "Each version is immutable; changes arrive as a new version.",
+  "subtotal": "Subtotal",
+  "discount": "Discount",
+  "delivery": "Delivery",
+  "vat": "VAT ({rate}%)",
+  "validUntil": "Valid until",
+  "leadTime": "Lead time",
+  "days": "{min}–{max} days",
+  "payment": "Payment terms",
+  "warranty": "Warranty",
+  "lot": "Lot",
+  "lotLine": "Lot {lot} · shade {shade} · caliber {caliber} · {n} boxes",
+  "noLot": "No lot specified",
+  "accept": "Accept",
+  "confirmTitle": "Accept this quotation?",
+  "confirmBody": "An order will be created from this version and the lot stock reserved.",
+  "confirmAccept": "Yes, accept",
+  "acceptedTitle": "Quotation accepted",
+  "acceptedBody": "Order {order} created and lot {lot} reserved. Snapshot: {hash}",
+  "viewOrder": "View order",
+  "lotUnavailableTitle": "The lot is no longer available",
+  "lotUnavailableBody": "This lot's stock ran out. We will notify you when the seller sends a new version."
+ },
+ "order": {
+  "mineTitle": "Orders",
+  "mineSub": "Your orders and deliveries",
+  "empty": "No orders yet",
+  "code": "Order no.",
+  "placed": "Placed",
+  "seller": "Seller",
+  "total": "Total",
+  "detailTitle": "Order {code}",
+  "timeline": "Progress",
+  "current": "current",
+  "items": "Items",
+  "lotLine": "Lot {lot} · shade {shade} · caliber {caliber}",
+  "summary": "Summary",
+  "payment": "Payment",
+  "address": "Delivery address",
+  "tracking": "Delivery",
+  "deliveryPending": "Delivery not yet scheduled",
+  "assignee": "{name} · {vehicle}",
+  "eta": "Estimated arrival",
+  "snapshot": "Quotation snapshot",
+  "snapshotBody": "This order is fixed to quotation version {v}; prices will not change.",
+  "cancel": "Cancel order",
+  "cancelTitle": "Cancel this order?",
+  "confirmCancel": "Confirm cancellation",
+  "reason": "Reason",
+  "reportIssue": "Report an issue",
+  "issueKind": "Issue type",
+  "issueTitle": "Issue: {kind}",
+  "photos": "Number of photos"
+ },
+ "booking": {
+  "title": "Book {name}",
+  "subtitle": "Pick a date and slot and send a request",
+  "service": "Service",
+  "date": "Date",
+  "slot": "Time slot",
+  "notes": "Job details",
+  "submit": "Send booking request",
+  "sent": "Booking request sent",
+  "sentBody": "We will notify you when {name} confirms. Booking number {code}.",
+  "viewMine": "My bookings",
+  "mineTitle": "Bookings",
+  "mineSub": "Your bookings with professionals",
+  "empty": "No bookings yet",
+  "code": "Booking no.",
+  "quote": "Quoted price: {amount}",
+  "project": "View project",
+  "review": "Write a review",
+  "reviewBody": "Describe your experience",
+  "rating": "Rating",
+  "stars": "{n} stars"
+ },
+ "home": {
+  "title": "DigiTiles — verified tiles & building materials",
+  "headline": "Every building solution, in one place",
+  "subline": "Tiles, cement, sanitary ware and skilled trades — from verified sellers and professionals",
+  "heroCard": "What are you looking for?",
+  "heroCardSub": "Products, dealers or professionals — in Bangla or English",
+  "findPro": "Find a professional",
+  "howTitle": "How it works",
+  "howSub": "The right product at the right price in three steps",
+  "how": {
+   "find": {
+    "title": "Find",
+    "body": "Filter by size, finish, price and area"
+   },
+   "verify": {
+    "title": "Verify",
+    "body": "Compare quotations from verified sellers"
+   },
+   "proceed": {
+    "title": "Proceed",
+    "body": "Order from a single lot and track delivery"
+   }
+  },
+  "promiseSub": "Our promise on every order",
+  "promise": {
+   "verified": {
+    "title": "Verified sellers",
+    "body": "Listed only after trade licence and TIN/BIN checks"
+   },
+   "pricing": {
+    "title": "Transparent pricing",
+    "body": "VAT, discount and delivery shown separately"
+   },
+   "quantity": {
+    "title": "Right quantity",
+    "body": "Know the boxes needed, wastage included"
+   },
+   "lot": {
+    "title": "One lot, one shade",
+    "body": "Every order ships from a single lot — no shade mismatch"
+   }
+  },
+  "sections": {
+   "categories": "Categories",
+   "categoriesSub": "From tiles to installation accessories",
+   "spaces": "Shop by space",
+   "how": "Why DigiTiles",
+   "design_colour": "Design & colour",
+   "featured": "Featured products",
+   "trending": "Trending now",
+   "image_search": "Search by image",
+   "reels": "Video ideas",
+   "calculator": "Tile calculator",
+   "visualizer": "See it in your room",
+   "essentials": "Installation essentials",
+   "dealers": "Verified dealers",
+   "professionals": "Verified professionals",
+   "market": "Market at a glance",
+   "testimonials": "What customers say",
+   "ai": "AI assistant",
+   "resources": "Guides & advice",
+   "onboarding": "Join DigiTiles",
+   "callback": "Request a callback"
+  },
+  "directoryTitle": "Directory",
+  "directory": {
+   "dealers": "Dealers",
+   "engineers": "Engineers",
+   "contractors": "Contractors",
+   "mistri": "Mistri",
+   "skilled": "Skilled workers",
+   "suppliers": "Suppliers",
+   "manufacturers": "Manufacturers",
+   "transport": "Transport"
+  },
+  "trendingSub": "Most viewed and quoted in the last 30 days",
+  "reelsSub": "Short installation and design videos",
+  "reels": {
+   "placeholder": "Videos will be added soon",
+   "play": "Play video",
+   "taggedProduct": "Product in video"
+  },
+  "imageSearch": {
+   "title": "Find matches from a photo",
+   "body": "Take or upload a photo of a tile you like.",
+   "capture": "Take photo",
+   "upload": "Upload photo"
+  },
+  "testimonials": {
+   "video": "Video review"
+  },
+  "calcBody": "Enter room size — get boxes needed with wastage and an estimated cost.",
+  "calcCta": "Calculate",
+  "viz": {
+   "2d": {
+    "title": "2D plan",
+    "body": "See the tile pattern at room scale"
+   },
+   "3d": {
+    "title": "3D room",
+    "body": "View the floor in perspective"
+   },
+   "ar": {
+    "title": "AR preview",
+    "body": "Preview in your room with the camera"
+   }
+  },
+  "essentials": {
+   "tot": "Tile over existing tiles",
+   "totBody": "A guide to renewing floors without demolition",
+   "adhesive": "Adhesive & grout",
+   "spacers": "Spacers & levelling",
+   "shop": "Shop now"
+  },
+  "statSource": "Source",
+  "aiBody": "Ask about choosing tiles, quantities or prices — answers cite their sources.",
+  "aiCta": "Ask a question",
+  "onboard": {
+   "partnerTitle": "Dealer, supplier or manufacturer?",
+   "partnerBody": "After verification, list products, receive inquiries and send quotations.",
+   "partnerCta": "Become a partner",
+   "proTitle": "Engineer, contractor or mistri?",
+   "proBody": "Create a profile and get bookings in your area.",
+   "proCta": "Join as a professional"
+  }
+ },
+ "market": {
+  "title": "Marketplace",
+  "subtitle": "Tiles and materials from verified sellers",
+  "resultsFor": "Results for “{q}”",
+  "filters": "Filters",
+  "category": "Category",
+  "all": "All",
+  "allDistricts": "All districts",
+  "space": "Space",
+  "brand": "Brand",
+  "size": "Size",
+  "finish": "Finish",
+  "colour": "Colour",
+  "design": "Design",
+  "origin": "Origin",
+  "price": "Price (৳/box)",
+  "priceMin": "Min",
+  "priceMax": "Max",
+  "location": "Seller district",
+  "verified": "Verified only",
+  "inStock": "In stock",
+  "antiSkid": "Anti-skid",
+  "count": "{n} products",
+  "sort": "Sort",
+  "sorts": {
+   "relevance": "Relevance",
+   "price_asc": "Price: low to high",
+   "price_desc": "Price: high to low",
+   "newest": "Newest",
+   "trending": "Trending"
+  },
+  "layout": "Layout",
+  "grid": "Grid",
+  "list": "List",
+  "clearAll": "Clear all",
+  "compare": "Compare",
+  "compareThis": "Add {name} to compare",
+  "compareCount": "{n} products selected to compare",
+  "compareNow": "Compare now"
+ },
+ "product": {
+  "perUnit": "per {unit}",
+  "coverage": "{sqft} sq ft/box",
+  "inStock": "In stock",
+  "outOfStock": "Out of stock",
+  "verifiedSeller": "Verified seller",
+  "requestQuote": "Request quotation",
+  "vatNote": "Excl. {rate}% VAT",
+  "variant": "Variant",
+  "areaLabel": "How many sq ft?",
+  "areaResult": "{tiles} tiles with {pct}% wastage = {boxes} boxes",
+  "quantity": "Quantity (boxes)",
+  "subtotal": "Subtotal",
+  "lotTitle": "Lot & shade",
+  "lotOk": "Full quantity available from lot {lot} (shade {shade}) — {n} boxes available.",
+  "lotNone": "No single lot has this quantity (max {n} boxes). Reduce the quantity or request a quotation.",
+  "totalStock": "Total stock: {n} boxes",
+  "addToCart": "Add to cart",
+  "customerOnly": "A customer account is required to buy.",
+  "visualize": "Visualize in a room",
+  "showContact": "Show contact details",
+  "contactSignIn": "Log in to see contact details.",
+  "contactHidden": "This seller's contact is not available right now. Request a quotation instead.",
+  "antiSkid": "Anti-skid",
+  "specs": "Specifications",
+  "spec": {
+   "size": "Size",
+   "finish": "Finish",
+   "piecesPerBox": "Pieces per box",
+   "coverage": "Coverage per box",
+   "weight": "Box weight",
+   "origin": "Origin",
+   "usage": "Usage",
+   "water": "Water absorption",
+   "pei": "PEI rating",
+   "slip": "Slip resistance",
+   "thickness": "Thickness",
+   "sku": "SKU"
+  },
+  "lotsTitle": "Stock by lot",
+  "lotsSub": "Every order ships from one lot so shades match.",
+  "otherSellers": "Other sellers",
+  "reviews": "Reviews",
+  "noReviews": "No reviews yet.",
+  "related": "Related products",
+  "soldBy": "Sold by"
+ },
+ "compare": {
+  "title": "Compare products",
+  "subtitle": "Up to 4 products side by side",
+  "empty": "Pick at least 2 products to compare",
+  "emptyBody": "Tick “Compare” under products in the marketplace.",
+  "attribute": "Attribute",
+  "price": "Price",
+  "brand": "Brand",
+  "stock": "Stock",
+  "inStock": "In stock",
+  "outOfStock": "Out of stock",
+  "seller": "Seller"
+ },
+ "directory": {
+  "search": "Search by name or area",
+  "empty": "No one matches these filters",
+  "dealer": {
+   "title": "Verified dealers",
+   "subtitle": "Showrooms and dealers near you"
+  },
+  "showroom": {
+   "title": "Showrooms",
+   "subtitle": "Verified showrooms"
+  },
+  "supplier": {
+   "title": "Suppliers",
+   "subtitle": "Wholesale and project suppliers"
+  },
+  "manufacturer": {
+   "title": "Manufacturers",
+   "subtitle": "Local manufacturers"
+  },
+  "transport": {
+   "title": "Transport partners",
+   "subtitle": "Verified transport for building materials"
+  }
+ },
+ "storefront": {
+  "products": "Products",
+  "joined": "Joined",
+  "brands": "Brands",
+  "coverage": "Delivery coverage",
+  "branches": "Branches",
+  "contact": "Contact"
+ },
+ "pinboard": {
+  "title": "Pinboard",
+  "subtitle": "Your saved products and ideas",
+  "empty": "Nothing saved yet",
+  "emptyBody": "Tap ♥ on a product to save it here.",
+  "kind": {
+   "product": "Product",
+   "visualization": "Visualization",
+   "inspiration": "Inspiration",
+   "calculation": "Calculation"
+  }
+ },
+ "imageSearch": {
+  "title": "Search by image",
+  "subtitle": "Upload a tile photo — we will show similar products",
+  "drop": "Take or choose a photo",
+  "limits": "JPG, PNG or WEBP up to 10 MB. The photo is used only for this search.",
+  "preview": "Uploaded photo",
+  "stagedTitle": "Image matching is not live yet",
+  "stagedBody": "Popular products are shown for now. Real matches appear once the model launches.",
+  "browse": "Browse the marketplace"
+ },
+ "viz": {
+  "title": "Tile visualizer",
+  "subtitle": "See how tiles look at room scale",
+  "room": "Room",
+  "length": "Length (ft)",
+  "width": "Width (ft)",
+  "tile": "Tile",
+  "grout": "Grout colour",
+  "grouts": {
+   "white": "White",
+   "grey": "Grey",
+   "black": "Black"
+  },
+  "rotate": "Rotate",
+  "scale": "Scale",
+  "estimate": "{area} sq ft → about {boxes} boxes, roughly {cost}",
+  "save": "Save",
+  "saved": "Visualization saved",
+  "signInToSave": "Log in to save",
+  "share": "Copy share link",
+  "linkCopied": "Link copied",
+  "tryAr": "Try AR",
+  "disclaimer": "On-screen colours can differ slightly from real tiles."
+ },
+ "ar": {
+  "title": "AR preview",
+  "subtitle": "Preview tiles on your own floor with the camera",
+  "intro": "Turn on the camera and point it at the floor. Your video never leaves the device.",
+  "start": "Start camera",
+  "checking": "Checking your device…",
+  "camera": "Camera preview",
+  "fallback": "Use the 3D view instead",
+  "states": {
+   "unsupported": {
+    "title": "AR is not supported on this device",
+    "body": "Use a mobile browser with camera support, or try the 3D view."
+   },
+   "insecure": {
+    "title": "A secure connection is required",
+    "body": "The camera only works over HTTPS or on localhost."
+   },
+   "denied": {
+    "title": "Camera permission was denied",
+    "body": "Allow camera access in your browser's site settings, then try again."
+   },
+   "no_camera": {
+    "title": "No camera found",
+    "body": "Use a device with a camera."
+   },
+   "scanning": {
+    "title": "Looking for the floor…",
+    "body": "Move the phone slowly so the floor can be detected."
+   },
+   "no_surface": {
+    "title": "No floor detected",
+    "body": "Surface detection is not live yet (coming soon). Use the 3D view for now."
+   },
+   "offline": {
+    "title": "You are offline",
+    "body": "Try again when you are back online."
+   }
+  }
+ },
+ "calc": {
+  "title": "Tile calculator",
+  "subtitle": "Tiles and boxes with wastage — an estimate, not a quotation",
+  "unit": "Unit",
+  "feet": "Feet",
+  "metres": "Metres",
+  "patternLabel": "Laying pattern",
+  "pattern": {
+   "straight": "Straight",
+   "offset": "Offset",
+   "diagonal": "Diagonal",
+   "herringbone": "Herringbone"
+  },
+  "wastageRange": "Typical wastage {min}–{max}%",
+  "length": "Length",
+  "width": "Width",
+  "deductions": "Area to deduct",
+  "deductionsHint": "Doors, fixtures etc. (square units)",
+  "wastage": "Wastage (%)",
+  "tileWidth": "Tile width (mm)",
+  "tileLength": "Tile length (mm)",
+  "piecesPerBox": "Pieces per box",
+  "product": "Use a product's size",
+  "productHint": "Pick one to see a budget too",
+  "result": "Result",
+  "boxes": "{n} boxes",
+  "netArea": "Net area",
+  "withWastage": "With wastage",
+  "tiles": "Tiles (pieces)",
+  "spare": "Spare pieces",
+  "coverage": "Coverage per box",
+  "fixInputs": "Complete all fields correctly.",
+  "budget": "Estimated budget",
+  "tileCost": "Tiles",
+  "adhesive": "Adhesive ({n} bags)",
+  "grout": "Grout ({n} kg)",
+  "vat": "VAT",
+  "total": "Total",
+  "estimateOnly": "This is an estimate. Final prices come from seller quotations.",
+  "requestQuote": "Request a quotation for this quantity"
+ },
+ "ai": {
+  "title": "AI assistant",
+  "beta": "Beta",
+  "subtitle": "Ask about choosing tiles, quantities and prices",
+  "disclaimer": "Answers are built from catalogue records and cite sources. Prices and stock are not final — request a quotation.",
+  "samples": {
+   "q1": "How many boxes for a 500 sq ft floor?",
+   "q2": "Which anti-skid tiles suit a bathroom?",
+   "q3": "What do 600×600 matt tiles cost?"
+  },
+  "thinking": "Preparing an answer…",
+  "errorTitle": "The assistant cannot answer right now",
+  "errorBody": "Try again shortly, or search the marketplace directly.",
+  "refused": "Cannot answer this question",
+  "estimate": "{area} sq ft, {pct}% wastage → {boxes} boxes.",
+  "openCalc": "Open in calculator",
+  "sources": "Sources",
+  "chunk": {
+   "record": "product record",
+   "spec": "specification",
+   "price": "price"
+  },
+  "models": "Models used",
+  "placeholder": "Type your question…",
+  "send": "Send"
+ },
+ "services": {
+  "title": "Services",
+  "subtitle": "Help from buying to installation",
+  "items": {
+   "rfq": {
+    "title": "Request quotations",
+    "body": "Get prices from several verified sellers with one request"
+   },
+   "pros": {
+    "title": "Book professionals",
+    "body": "Engineers, contractors and mistri"
+   },
+   "calculator": {
+    "title": "Quantity calculator",
+    "body": "Boxes with wastage"
+   },
+   "visualizer": {
+    "title": "Visualizer",
+    "body": "See it in the room before you buy"
+   },
+   "transport": {
+    "title": "Transport",
+    "body": "Verified transport partners"
+   },
+   "ai": {
+    "title": "AI assistant",
+    "body": "Answers with sources"
+   }
+  }
+ },
+ "guide": {
+  "title": "Guides & blog",
+  "subtitle": "Advice on choosing, laying and caring for tiles",
+  "readMinutes": "{n} min read",
+  "kind": {
+   "guide": "Guide",
+   "blog": "Blog",
+   "faq": "FAQ"
+  }
+ },
+ "inspiration": {
+  "title": "Inspiration",
+  "subtitle": "Ideas by space and design",
+  "looks": {
+   "calm-bath": "Calm blue bathroom",
+   "warm-living": "Warm wood living room",
+   "marble-hall": "Marble-finish hall",
+   "terrazzo-kitchen": "Terrazzo kitchen",
+   "stone-balcony": "Stone balcony",
+   "brick-outdoor": "Brick outdoor"
+  }
+ },
+ "help": {
+  "title": "Help centre",
+  "subtitle": "Answers to common questions and our support team",
+  "faq": "Frequently asked questions",
+  "contactSupport": "Write to support"
+ },
+ "contact": {
+  "title": "Contact us",
+  "subtitle": "Questions, complaints or partnerships — let us know",
+  "write": "Send a message",
+  "address": "Dhaka, Bangladesh",
+  "hours": "7 days a week, 9am–9pm",
+  "placeholderNote": "The final address and phone number will be added before launch."
+ },
+ "support": {
+  "topic": "Topic",
+  "topics": {
+   "order": "Order",
+   "rfq": "Quotation",
+   "account": "Account",
+   "partner": "Partnership",
+   "other": "Other"
+  },
+  "subject": "Subject",
+  "message": "Message",
+  "submit": "Send",
+  "sent": "Message sent",
+  "ticket": "Ticket number: {id}"
+ },
+ "pages": {
+  "terms": {
+   "title": "Terms of use",
+   "subtitle": "The rules for using DigiTiles",
+   "sections": {
+    "s1": {
+     "h": "Our role",
+     "p": "DigiTiles connects buyers with verified sellers and professionals. Sellers and professionals are responsible for their goods and services."
+    },
+    "s2": {
+     "h": "Quotations and orders",
+     "p": "An accepted quotation version is immutable and stored with the order. Any change creates a new version."
+    },
+    "s3": {
+     "h": "Lots and shades",
+     "p": "Each order is fulfilled from a single lot. Orders are not accepted when no single lot has enough stock."
+    },
+    "s4": {
+     "h": "Accounts and roles",
+     "p": "Partner and professional roles open only after verification. False information can lead to suspension."
+    },
+    "s5": {
+     "h": "Draft",
+     "p": "These terms will be legally reviewed before launch."
+    }
+   }
+  },
+  "privacy": {
+   "title": "Privacy policy",
+   "subtitle": "What we keep and why",
+   "sections": {
+    "s1": {
+     "h": "What we collect",
+     "p": "Name, contact, address and order and quotation records — only what is needed to provide the service."
+    },
+    "s2": {
+     "h": "No personal data on public pages",
+     "p": "Public pages never show personal contact details. Seller contacts are shown only to signed-in users."
+    },
+    "s3": {
+     "h": "Documents",
+     "p": "Verification documents are visible only to authorised admins through short-lived links."
+    },
+    "s4": {
+     "h": "Cookies",
+     "p": "Only essential cookies for language, theme and session are used."
+    },
+    "s5": {
+     "h": "Audit",
+     "p": "Every important change is written to an append-only audit log."
+    },
+    "s6": {
+     "h": "Your rights",
+     "p": "You can request access, correction or deletion from the help page."
+    }
+   }
+  },
+  "about": {
+   "title": "About DigiTiles",
+   "subtitle": "Making building-material buying simple and trustworthy",
+   "sections": {
+    "s1": {
+     "h": "Our mission",
+     "p": "Transparent prices and verified sellers for tiles and building materials in Bangladesh."
+    },
+    "s2": {
+     "h": "Verification",
+     "p": "Every seller and professional is listed only after document checks."
+    },
+    "s3": {
+     "h": "Bangla first",
+     "p": "The whole platform works equally in Bangla and English."
+    },
+    "s4": {
+     "h": "Get in touch",
+     "p": "Use the contact page for partnerships or feedback."
+    }
+   }
+  },
+  "careers": {
+   "title": "Careers",
+   "subtitle": "Join our team",
+   "sections": {
+    "s1": {
+     "h": "How we work",
+     "p": "A small team with big ownership, focused on real user problems."
+    },
+    "s2": {
+     "h": "Open roles",
+     "p": "There are no open roles right now. Please check back later."
+    },
+    "s3": {
+     "h": "Apply",
+     "p": "If you are interested, write to us through the contact page."
+    }
+   }
+  }
+ },
+ "pro": {
+  "directoryTitle": "Verified professionals",
+  "directorySub": "Engineers, contractors, mistri and skilled workers",
+  "search": "Search by name or skill",
+  "profession": "Profession",
+  "location": "Area",
+  "years": "{n} years' experience",
+  "rateFrom": "From {amount}",
+  "viewProfile": "View profile",
+  "book": "Book",
+  "availability": "Available days",
+  "contactPolicy": "Contact happens through bookings; phone numbers are not public.",
+  "services": "Services",
+  "priceFrom": "Starting price",
+  "priceUnit": "{amount} / {unit}",
+  "duration": "Duration",
+  "durationDays": "{n} days",
+  "portfolio": "Portfolio",
+  "skills": "Skills",
+  "serviceAreas": "Service areas",
+  "dashSub": "Your bookings and projects",
+  "stats": {
+   "requests": "New requests",
+   "upcoming": "Upcoming jobs",
+   "projects": "Active projects",
+   "rating": "Rating"
+  },
+  "newRequests": "New booking requests",
+  "noRequests": "No requests",
+  "requestsSub": "Accept or decline customer booking requests",
+  "quoteAmount": "Quoted price (৳)",
+  "actions": {
+   "accepted": "Accept",
+   "declined": "Decline",
+   "scheduled": "Schedule",
+   "in_progress": "Start work",
+   "completed": "Mark complete",
+   "cancelled": "Cancel"
+  },
+  "servicesSub": "Your services and prices",
+  "addService": "Add service",
+  "noServices": "No services yet",
+  "titleBn": "Name (Bangla)",
+  "titleEn": "Name (English)",
+  "active": "Active",
+  "portfolioSub": "Photos and notes from past work",
+  "addPortfolio": "Add work",
+  "noPortfolio": "No portfolio items yet",
+  "year": "Year",
+  "reviewsSub": "Customer reviews",
+  "bioBn": "Bio (Bangla)",
+  "bioEn": "Bio (English)"
+ },
+ "partner": {
+  "dashSub": "Today's inquiries, orders and stock",
+  "stats": {
+   "inquiries": "New inquiries",
+   "quotations": "Open quotations",
+   "orders": "Active orders",
+   "products": "Published products"
+  },
+  "verification": "Verification",
+  "verificationNote": "Products stay hidden until verification is complete.",
+  "completeProfile": "{n} profile items missing",
+  "completeProfileBody": "Complete profiles receive more inquiries.",
+  "complete": "Complete now",
+  "newInquiries": "New inquiries",
+  "inboxEmpty": "No inquiries",
+  "productsSub": "Your products, status and specifications",
+  "addProduct": "Add product",
+  "import": "Import CSV",
+  "noProducts": "No products yet",
+  "product": "Product",
+  "stock": "Stock",
+  "specs": "Specifications",
+  "missingN": "{n} missing",
+  "missingTitle": "Complete these before publishing",
+  "viewPublic": "View public page",
+  "newProductSub": "Save as a draft, then submit for review",
+  "form": {
+   "nameBn": "Name (Bangla)",
+   "nameEn": "Name (English)",
+   "descriptionBn": "Description (Bangla)",
+   "descriptionEn": "Description (English)",
+   "size": "Size (e.g. 600×600 mm)",
+   "finish": "Finish",
+   "usage": "Usage",
+   "origin": "Country of origin",
+   "waterAbsorption": "Water absorption",
+   "pei": "PEI rating",
+   "slipResistance": "Slip resistance",
+   "thicknessMm": "Thickness (mm)",
+   "piecesPerBox": "Pieces per box",
+   "coveragePerBoxSqft": "Coverage per box (sq ft)",
+   "coveragePerBox": "Coverage per box",
+   "weightPerBoxKg": "Box weight (kg)",
+   "weightPerBox": "Box weight",
+   "pricePerBox": "Price per box (৳)",
+   "priceHint": "Excluding VAT, in taka"
+  },
+  "saveDraft": "Save draft",
+  "submitReview": "Submit for review",
+  "submitted": "Submitted for review",
+  "unpublish": "Unpublish",
+  "editPublished": "Editing a published product sends it back to review.",
+  "moveTo": "Move to {status}",
+  "lots": "Lots",
+  "lotsHint": "Keep shade and caliber separate for each lot.",
+  "addLot": "Add lot",
+  "lotForm": {
+   "lotNo": "Lot no.",
+   "shadeCode": "Shade code",
+   "caliber": "Caliber",
+   "boxes": "Boxes"
+  },
+  "lotStock": "{boxes} boxes ({reserved} reserved)",
+  "importSub": "Add many products as drafts at once",
+  "template": "Download template",
+  "importHint": "Fill the CSV using the template columns.",
+  "importFile": "CSV file",
+  "importDrop": "Choose a CSV file",
+  "importCsvOnly": "Only .csv files",
+  "importing": "Importing…",
+  "importRows": "Rows",
+  "importAccepted": "Accepted",
+  "importErrors": "Errors",
+  "importRow": "Row {n}",
+  "importDrafts": "Accepted rows were added as drafts.",
+  "inventorySub": "Adjust stock lot by lot",
+  "onHand": "On hand",
+  "reserved": "Reserved",
+  "newCount": "New count for lot {lot}",
+  "adjust": "Adjust",
+  "inquiriesSub": "Customer quotation requests",
+  "inquiryTitle": "Inquiry {code}",
+  "customer": "Customer",
+  "customerHidden": "Customer contact is shown after an order is placed.",
+  "buildQuote": "Build quotation",
+  "qb": {
+   "unitPrice": "Price per box (৳)",
+   "boxes": "Boxes",
+   "discount": "Discount (৳)",
+   "delivery": "Delivery charge (৳)",
+   "validity": "Validity (days)",
+   "leadMin": "Lead time min (days)",
+   "leadMax": "Lead time max (days)"
+  },
+  "preview": "Preview",
+  "vatNote": "VAT is added automatically.",
+  "noLotTitle": "No single lot covers this quantity",
+  "sendQuote": "Send quotation",
+  "quoteSent": "Quotation version {v} sent",
+  "revise": "New version",
+  "reviseNote": "Sent quotations cannot be edited; send a new version.",
+  "quotationsSub": "Sent quotations and versions",
+  "myQuotes": "My quotations",
+  "versionCol": "Version",
+  "ordersSub": "Update order status",
+  "deliveriesSub": "Schedule and track deliveries",
+  "advance": "Next step",
+  "deliveryCharge": "Delivery charge",
+  "confirmCharge": "Confirm charge",
+  "assign": "Assign delivery",
+  "assignType": "Type",
+  "ownVehicle": "Own vehicle",
+  "transportPartner": "Transport partner",
+  "transporter": "Transporter",
+  "assignee": "Driver / assignee",
+  "vehicle": "Vehicle",
+  "assignSave": "Save",
+  "analyticsSub": "Performance over the last 30 days",
+  "an": {
+   "views": "Product views",
+   "rfqs": "Inquiries",
+   "orders": "Orders",
+   "revenue": "Revenue",
+   "quoteRate": "Response rate",
+   "quoteRateHint": "Quotations sent ÷ inquiries received",
+   "winRate": "Win rate",
+   "winRateHint": "Accepted quotations ÷ quotations sent",
+   "monthly": "Monthly trend",
+   "monthlyAlt": "Chart of monthly inquiries and orders",
+   "top": "Top products"
+  },
+  "demand": {
+   "sub": "How long stock will last and when to reorder",
+   "formulas": "Formulas used",
+   "target": "Target cover (days)",
+   "trend": "90-day demand",
+   "trendAlt": "Daily demand chart for {sku}",
+   "cover": "Cover",
+   "days": "{n} days",
+   "risk": "Stock-out risk",
+   "riskLevel": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+   },
+   "reorder": "Reorder",
+   "empty": "Not enough sales history yet",
+   "privacy": "Market comparisons only use pooled data from {n} or more sellers."
+  },
+  "businessInfo": "Business information",
+  "type": "Type",
+  "joined": "Joined",
+  "aboutBn": "About (Bangla)",
+  "aboutEn": "About (English)",
+  "branchNote": "Branches and delivery areas can be changed after verification."
+ }
+}

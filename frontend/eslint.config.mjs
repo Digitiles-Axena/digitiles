@@ -12,6 +12,8 @@ export default [
       'public/mockServiceWorker.js',
       'design/**',
       'playwright-report/**',
+      '.open-next/**',
+      '.wrangler/**',
     ],
   },
   ...compat.extends('next/core-web-vitals', 'next/typescript'),

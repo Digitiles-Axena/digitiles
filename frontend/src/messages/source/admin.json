@@ -1,0 +1,170 @@
+{
+  "admin": {
+    "loginTitle": ["অ্যাডমিন লগইন", "Admin sign-in"],
+    "loginSub": ["শুধু অনুমোদিত কর্মীদের জন্য", "For authorised staff only"],
+    "loginNote": [
+      "সব অ্যাডমিন কার্যক্রম অডিট লগে লেখা হয়। ডেমো: admin@digitiles.test / demo1234",
+      "All admin activity is written to the audit log. Demo: admin@digitiles.test / demo1234"
+    ],
+    "mfaTitle": ["দ্বি-স্তর যাচাই", "Two-step verification"],
+    "mfaSub": ["অথেনটিকেটর অ্যাপের ৬ সংখ্যার কোড দিন", "Enter the 6-digit code from your authenticator app"],
+    "mfaCode": ["যাচাই কোড (ডেমো: 123456)", "Verification code (demo: 123456)"],
+    "overview": ["সারসংক্ষেপ", "Overview"],
+    "overviewSub": ["প্ল্যাটফর্মের অবস্থা ও অপেক্ষমাণ কাজ", "Platform health and pending work"],
+    "stats": {
+      "users": ["ব্যবহারকারী", "Users"],
+      "partners": ["পার্টনার", "Partners"],
+      "professionals": ["পেশাজীবী", "Professionals"],
+      "pending": ["যাচাই বাকি", "Pending review"]
+    },
+    "queues": ["কাজের সারি", "Work queues"],
+    "queue": {
+      "partner": ["পার্টনার যাচাই", "Partner verification"],
+      "professional": ["পেশাজীবী যাচাই", "Professional verification"],
+      "extension": ["রোল সম্প্রসারণ", "Role extensions"],
+      "moderation": ["পণ্য মডারেশন", "Product moderation"]
+    },
+    "openQueue": ["খুলুন", "Open"],
+    "queueEmpty": ["সারি খালি", "Queue is empty"],
+    "system": ["সিস্টেম", "System"],
+    "api": ["API", "API"],
+    "apiState": {
+      "ok": ["স্বাভাবিক", "Healthy"],
+      "degraded": ["ধীর", "Degraded"],
+      "down": ["বন্ধ", "Down"]
+    },
+    "jobs": ["{n}টি কাজ অপেক্ষমাণ", "{n} pending jobs"],
+    "securityEvents": ["{n}টি নিরাপত্তা ইভেন্ট", "{n} security events"],
+    "lastBackup": ["শেষ ব্যাকআপ {at}", "Last backup {at}"],
+    "searchUsers": ["নাম বা ইমেইল দিয়ে খুঁজুন", "Search by name or email"],
+    "allRoles": ["সব রোল", "All roles"],
+    "role": ["রোল", "Role"],
+    "roles": ["রোল", "Roles"],
+    "joined": ["যোগদান", "Joined"],
+    "contact": ["যোগাযোগ", "Contact"],
+    "defaultWs": ["ডিফল্ট ওয়ার্কস্পেস", "Default workspace"],
+    "accountActions": ["অ্যাকাউন্ট পদক্ষেপ", "Account actions"],
+    "reason": ["কারণ (কমপক্ষে ৫ অক্ষর)", "Reason (at least 5 characters)"],
+    "suspendAccount": ["অ্যাকাউন্ট সাসপেন্ড", "Suspend account"],
+    "reactivate": ["অ্যাকাউন্ট চালু করুন", "Reactivate account"],
+    "suspendRole": ["রোল সাসপেন্ড", "Suspend role"],
+    "reinstate": ["রোল পুনর্বহাল", "Reinstate role"],
+    "history": ["ইতিহাস", "History"],
+    "applications": ["রোল আবেদন", "Role applications"],
+    "applicationsSub": ["নতুন ও সম্প্রসারণ আবেদন", "Initial and extension applications"],
+    "verificationSub": ["কাগজপত্র যাচাই ও সিদ্ধান্ত", "Document review and decisions"],
+    "applicant": ["আবেদনকারী", "Applicant"],
+    "submitted": ["জমা", "Submitted"],
+    "kind": {
+      "initial": ["নতুন", "Initial"],
+      "extension": ["সম্প্রসারণ", "Extension"]
+    },
+    "profileData": ["প্রোফাইল তথ্য", "Profile data"],
+    "openDoc": ["ডকুমেন্ট খুলুন", "Open document"],
+    "signedUrlNote": [
+      "ডকুমেন্ট লিংক ৫ মিনিট পর মেয়াদোত্তীর্ণ হয় এবং প্রতিটি খোলা অডিটে লেখা হয়।",
+      "Document links expire after 5 minutes and every open is audited."
+    ],
+    "docKind": {
+      "trade_licence": ["ট্রেড লাইসেন্স", "Trade licence"],
+      "tin_bin": ["TIN/BIN", "TIN/BIN"],
+      "owner_id": ["মালিকের NID", "Owner ID"],
+      "showroom_photo": ["শোরুমের ছবি", "Showroom photo"],
+      "certificate": ["সনদ", "Certificate"],
+      "insurance": ["বিমা", "Insurance"],
+      "vehicle_licence": ["গাড়ির লাইসেন্স", "Vehicle licence"],
+      "other": ["অন্যান্য", "Other"]
+    },
+    "scan": {
+      "clean": ["স্ক্যান: নিরাপদ", "Scan: clean"],
+      "pending": ["স্ক্যান চলছে", "Scan pending"],
+      "infected": ["স্ক্যান: ঝুঁকিপূর্ণ", "Scan: infected"]
+    },
+    "checklist": ["যাচাই তালিকা", "Checklist"],
+    "check": {
+      "identity": ["পরিচয় মিলেছে", "Identity matches"],
+      "documents": ["কাগজপত্র বৈধ ও পাঠযোগ্য", "Documents valid and legible"],
+      "business": ["ব্যবসার তথ্য সঠিক", "Business details correct"],
+      "policy": ["নীতিমালা মেনে চলে", "Complies with policy"]
+    },
+    "checklistRequired": ["অনুমোদনের আগে সব যাচাই সম্পন্ন করুন।", "Complete every check before approving."],
+    "approve": ["অনুমোদন", "Approve"],
+    "needsInfo": ["আরো তথ্য চান", "Request info"],
+    "reject": ["প্রত্যাখ্যান", "Reject"],
+    "decisionSaved": ["সিদ্ধান্ত সংরক্ষিত", "Decision saved"],
+    "moderationSub": ["প্রকাশের আগে পণ্য পর্যালোচনা", "Review products before publication"],
+    "modAction": {
+      "in_review": ["পর্যালোচনায় নিন", "Start review"],
+      "published": ["প্রকাশ করুন", "Publish"],
+      "needs_changes": ["পরিবর্তন চান", "Request changes"],
+      "rejected": ["প্রত্যাখ্যান", "Reject"],
+      "suspended": ["সাসপেন্ড", "Suspend"]
+    },
+    "partnerNotApproved": [
+      "এই পার্টনার এখনো যাচাইকৃত নয় — পণ্য প্রকাশ করা যাবে না।",
+      "This partner is not verified yet — the product cannot be published."
+    ],
+    "catalogSub": ["ক্যাটাগরি, ব্র্যান্ড ও বৈশিষ্ট্য", "Categories, brands and attributes"],
+    "categories": ["ক্যাটাগরি", "Categories"],
+    "brands": ["ব্র্যান্ড", "Brands"],
+    "attributes": ["বৈশিষ্ট্য", "Attributes"],
+    "addCategory": ["ক্যাটাগরি যোগ", "Add category"],
+    "addBrand": ["ব্র্যান্ড যোগ", "Add brand"],
+    "nameBn": ["নাম (বাংলা)", "Name (Bangla)"],
+    "nameEn": ["নাম (ইংরেজি)", "Name (English)"],
+    "brandVerified": ["যাচাইকৃত ব্র্যান্ড", "Verified brand"],
+    "oversightSub": ["কোটেশন অনুরোধ ও অর্ডার পর্যবেক্ষণ", "Monitor quotation requests and orders"],
+    "rfqs": ["অনুরোধ", "Requests"],
+    "orders": ["অর্ডার", "Orders"],
+    "routed": ["পাঠানো বিক্রেতা", "Sellers routed"],
+    "issue": ["অভিযোগ", "Issue"],
+    "period": {
+      "7d": ["৭ দিন", "7 days"],
+      "30d": ["৩০ দিন", "30 days"],
+      "90d": ["৯০ দিন", "90 days"]
+    },
+    "periodCol": ["সময়", "Period"],
+    "visits": ["ভিজিট", "Visits"],
+    "responseRate": ["উত্তরের হার", "Response rate"],
+    "rfqTrend": ["অনুরোধ ও অর্ডারের প্রবণতা", "Request and order trend"],
+    "exportCsv": ["CSV এক্সপোর্ট", "Export CSV"],
+    "contentSub": ["হোমপেজ সেকশন ও বাজার তথ্য", "Homepage sections and market stats"],
+    "moveUp": ["উপরে", "Move up"],
+    "moveDown": ["নিচে", "Move down"],
+    "hide": ["লুকান", "Hide"],
+    "show": ["দেখান", "Show"],
+    "titleBn": ["{key} শিরোনাম (বাংলা)", "{key} title (Bangla)"],
+    "titleEn": ["{key} শিরোনাম (ইংরেজি)", "{key} title (English)"],
+    "marketStats": ["বাজারের তথ্য", "Market stats"],
+    "marketStatsNote": [
+      "প্রতিটি সংখ্যার সূত্র ও তারিখ দেখানো বাধ্যতামূলক।",
+      "Every figure must show its source and date."
+    ],
+    "config": ["সিস্টেম কনফিগারেশন", "System configuration"],
+    "cfg": {
+      "rfqExpiryDays": ["অনুরোধের মেয়াদ (দিন)", "Request expiry (days)"],
+      "quotationValidityDays": ["কোটেশনের মেয়াদ (দিন)", "Quotation validity (days)"],
+      "issueWindowDays": ["অভিযোগের সময়সীমা (দিন)", "Issue window (days)"],
+      "moderationSlaHours": ["মডারেশন SLA (ঘণ্টা)", "Moderation SLA (hours)"],
+      "maxUploadMb": ["সর্বোচ্চ আপলোড (MB)", "Max upload (MB)"],
+      "wastage": ["{pattern} অপচয় (%)", "{pattern} wastage (%)"],
+      "min": ["সর্বনিম্ন", "Min"],
+      "max": ["সর্বোচ্চ", "Max"],
+      "mfa": ["অ্যাডমিনদের জন্য MFA বাধ্যতামূলক", "Require MFA for admins"]
+    },
+    "subAdmins": ["সাব-অ্যাডমিন", "Sub-admins"],
+    "policy": ["নীতি", "Policy"],
+    "policies": ["অনুমতি নীতি", "Permission policies"],
+    "auditSub": ["সব গুরুত্বপূর্ণ পদক্ষেপের অপরিবর্তনীয় রেকর্ড", "Immutable record of every important action"],
+    "auditNote": [
+      "অডিট লগ শুধু যোগ করা যায় — সম্পাদনা বা মুছে ফেলা যায় না।",
+      "The audit log is append-only — it cannot be edited or deleted."
+    ],
+    "when": ["সময়", "When"],
+    "actor": ["কে", "Actor"],
+    "action": ["পদক্ষেপ", "Action"],
+    "objectType": ["বিষয়", "Object"],
+    "detail": ["বিস্তারিত", "Detail"],
+    "leadsSub": ["হোমপেজ থেকে কলব্যাক অনুরোধ", "Callback requests from the homepage"]
+  }
+}
