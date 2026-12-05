@@ -1,1 +1,136 @@
-frontend
+# DigiTiles — frontend
+
+Bengali-first marketplace for verified tiles and building materials: customers, partners (showroom, dealer,
+supplier, manufacturer, transport), professionals (engineer, contractor, mistri, skilled worker) and a separate,
+protected admin console. **Frontend only** — every API call is served by a typed mock API until the real backend exists.
+
+## Try it on your computer
+
+You need [Node.js 18.18 or newer](https://nodejs.org) (the LTS version is fine).
+
+| System  | Do this                                                                     |
+| ------- | --------------------------------------------------------------------------- |
+| Windows | Double-click **`Start-DigiTiles.bat`**                                      |
+| macOS   | Double-click **`Start-DigiTiles.command`** (first time: right-click → Open) |
+| Linux   | `./start-digitiles.sh`                                                      |
+
+The launcher creates `.env.local`, installs dependencies on the first run (a few minutes), starts the dev server and
+opens <http://localhost:3000/bn> once it answers. Close the window (or press Ctrl+C) to stop it.
+
+Manual alternative:
+
+```bash
+cp .env.example .env.local
+npm install
+npm run dev          # http://localhost:3000  (/bn Bangla, /en English)
+```
+
+### Demo accounts (password `demo1234`)
+
+| Email                     | What you see                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| `customer@digitiles.test` | Customer account: RFQs, quotations (#DT-2041), orders, bookings, projects                        |
+| `partner@digitiles.test`  | Partner workspace (Gulshan Tiles Gallery, verified showroom)                                     |
+| `pending@digitiles.test`  | Partner application under review — gateway status page, no workspace                             |
+| `pro@digitiles.test`      | Professional workspace (Rafiqul Islam, tile mistri)                                              |
+| `multi@digitiles.test`    | Customer + professional approved, partner pending — workspace switcher shows approved roles only |
+| `admin@digitiles.test`    | Admin console. Sign in at **/bn/admin/login** (never linked), MFA code `123456`                  |
+
+OTP / reset codes in the demo are always `123456`. Demo data is kept in your browser; the **dev panel**
+(bottom-left button in development) can sign in as any identity, add latency or random failures, and reset the data.
+
+## Stack
+
+Next.js 15 App Router · TypeScript strict · Tailwind CSS with the kit's tokens · shadcn-style UI on Radix ·
+TanStack Query · React Hook Form + Zod · next-intl (bn default, en) · MSW mock API · Vitest · Playwright (390 px and 1440 px).
+
+## How it is organised
+
+```
+src/
+  app/[locale]/(public)       public site, auth, tools (visualizer, AR, calculator, AI)
+  app/[locale]/(customer)     /account/*, /rfq/new, /cart, /checkout
+  app/[locale]/(partner)      /partner/*  (noindex, role-guarded)
+  app/[locale]/(professional) /pro/*      (noindex, role-guarded)
+  app/[locale]/(admin)        /admin/login, /admin/mfa, /admin/*  (separate login, never linked)
+  app/[locale]/design-preview dev-only: all 31 Figma screens next to their routes
+  contracts/   Zod schemas = the API contract (every response is parsed)
+  domain/      pure rules: calculator, totals, single-lot selection, state machines, demand, access
+  services/    the only place that talks to the API (components never call fetch)
+  hooks/       TanStack Query hooks over services
+  mocks/       MSW handlers + fixtures implementing the domain rules
+  messages/    source/*.json holds [bn, en] pairs; bn.json / en.json are generated
+  components/  ui/ (primitives), domain/, layout/, and per-area components
+design/        the Figma kit: 31 SVGs, inventory spreadsheet, flows
+docs/          inventory status, OpenAPI file, design tokens
+tests/         unit/ (Vitest) and e2e/ (Playwright)
+```
+
+## Product rules the UI enforces (and the backend must enforce too)
+
+- **Quotations are immutable.** Sending a change creates a new version; accepting locks a version, freezes a
+  commercial snapshot (content hash shown on the order) and reserves stock. Accept uses an idempotency key.
+- **One order, one lot.** Quantity must come from a single lot (same shade and caliber); otherwise the UI says so
+  and offers alternatives. Implemented in `src/domain/lots.ts`.
+- **Explicit state machines** for RFQs, quotations, orders, products, role memberships and bookings, with the actor
+  allowed for each transition (`src/domain/machines.ts`). Every transition writes an append-only audit entry.
+- **Roles:** only approved roles open a workspace; pending / needs-info / rejected / suspended show a gateway status
+  page. Login routes to the single approved workspace or the backend's default; the switcher lists approved roles only.
+  Frontend visibility is never authorization.
+- **No personal data on public pages.** Seller contacts are revealed only to signed-in users; customer contacts reach a
+  partner only after an order.
+- **Verified-only indexing:** `sitemap.ts` lists verified partners and published products only; workspaces are `noindex`.
+- **Honest staging:** AR surface detection, image search and the AI assistant are clearly labelled as staged / beta,
+  with every failure state designed (permission denied, unsupported device, insecure origin, no camera, offline).
+  The assistant cites its sources and shows the model IDs used.
+
+## Security notes
+
+- No tokens or personal data in `localStorage`. The demo stores only the **mock database** there
+  (`src/lib/storage.ts`, enforced by an ESLint rule); the real session is an HTTP-only cookie set by the API.
+- No secrets in `NEXT_PUBLIC_*` variables — the frontend needs none.
+- Strict Content-Security-Policy and security headers in `next.config.ts`; external links use `noopener noreferrer`.
+- `?next=` redirects accept same-site relative paths only (`src/lib/redirect.ts`).
+- User text is rendered as text (no `dangerouslySetInnerHTML` for user content); CSV exports neutralise formulas.
+
+## Switching to the real backend
+
+```
+NEXT_PUBLIC_API_BASE_URL=https://api.example.com
+NEXT_PUBLIC_USE_MOCKS=false
+```
+
+The API contract is in `docs/openapi.json` (regenerate with `npm run openapi`): it is produced from the exact calls
+`src/services` makes and the Zod schemas in `src/contracts`. Money is integer **paisa**; errors carry a bilingual message.
+
+## Scripts
+
+| Command                                                       | What it does                                                                                                     |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                                                 | Dev server on port 3000 (rebuilds messages first)                                                                |
+| `npm run build` / `npm start`                                 | Production build / serve                                                                                         |
+| `npm run typecheck` · `npm run lint` · `npm run format:check` | CI gates                                                                                                         |
+| `npm test`                                                    | Vitest: calculator, totals, lots, machines, access, demand, formatters, schemas, i18n parity, contrast           |
+| `npm run e2e`                                                 | Playwright: the 12 critical flows + role access at 390 px and 1440 px (builds must exist: `npm run build` first) |
+| `npm run messages`                                            | Regenerate `src/messages/bn.json` and `en.json` from `src/messages/source`                                       |
+| `npm run openapi`                                             | Regenerate `docs/openapi.json`                                                                                   |
+| `npm run inventory`                                           | Print coverage of the 213-row screen inventory                                                                   |
+
+To add or change copy, edit `src/messages/source/*.json` (each entry is `["বাংলা", "English"]`) and run
+`npm run messages`. `node scripts/check-messages.mjs` lists any key used in code but missing from the messages.
+
+## Status
+
+- **Inventory:** `docs/inventory/inventory.csv` tracks all 213 rows (DT-001 … DT-213) with the kit's statuses:
+  201 in QA, 11 in development (AR surface detection and placement, AI assistant pipeline, image storage, product
+  photo gallery — all need backend or engine work), 1 not started (DT-112 team/staff access, "if supported").
+- **Tests:** 68 unit tests and 42 Playwright tests (12 flows + role access + admin-link check, at two widths) pass locally.
+- **Not done here:** no Vercel preview deployment was created; screenshot comparison against the SVGs and axe checks
+  in CI are not wired yet.
+
+### Decisions still open (spec Section 17)
+
+Backend target (Workers/D1/Firebase vs NestJS/PostgreSQL) · Bengali quality of the AI model · transport as a partner
+type · required verification documents · payment gateway and VAT invoice contents · meaning of পিন বোর্ড / নির্মাণ গাইড ·
+dealer billing · market statistics and sources, wastage defaults, moderation turnaround, dark-theme colours ·
+product photos, videos, copy and domain.
