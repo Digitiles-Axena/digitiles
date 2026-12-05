@@ -1,0 +1,750 @@
+{
+  "home": {
+    "title": ["ডিজিটাইলস — যাচাইকৃত টাইলস ও নির্মাণসামগ্রী", "DigiTiles — verified tiles & building materials"],
+    "headline": ["নির্মাণের সব সমাধান, এক জায়গায়", "Every building solution, in one place"],
+    "subline": [
+      "টাইলস, সিমেন্ট, স্যানিটারি থেকে মিস্ত্রি — যাচাইকৃত বিক্রেতা ও পেশাজীবী",
+      "Tiles, cement, sanitary ware and skilled trades — from verified sellers and professionals"
+    ],
+    "heroCard": ["কী খুঁজছেন?", "What are you looking for?"],
+    "heroCardSub": [
+      "পণ্য, ডিলার বা পেশাজীবী — বাংলা বা ইংরেজিতে লিখুন",
+      "Products, dealers or professionals — in Bangla or English"
+    ],
+    "findPro": ["পেশাজীবী খুঁজুন", "Find a professional"],
+    "howTitle": ["কীভাবে কাজ করে", "How it works"],
+    "howSub": ["তিন ধাপে সঠিক দামে সঠিক পণ্য", "The right product at the right price in three steps"],
+    "how": {
+      "find": {
+        "title": ["খুঁজুন", "Find"],
+        "body": ["সাইজ, ফিনিশ, দাম ও এলাকা দিয়ে ফিল্টার করুন", "Filter by size, finish, price and area"]
+      },
+      "verify": {
+        "title": ["যাচাই করুন", "Verify"],
+        "body": ["যাচাইকৃত বিক্রেতার একাধিক কোটেশন তুলনা করুন", "Compare quotations from verified sellers"]
+      },
+      "proceed": {
+        "title": ["এগিয়ে যান", "Proceed"],
+        "body": ["একই লটের পণ্য অর্ডার করে ডেলিভারি ট্র্যাক করুন", "Order from a single lot and track delivery"]
+      }
+    },
+    "promiseSub": ["প্রতিটি অর্ডারে আমাদের প্রতিশ্রুতি", "Our promise on every order"],
+    "promise": {
+      "verified": {
+        "title": ["যাচাইকৃত বিক্রেতা", "Verified sellers"],
+        "body": [
+          "ট্রেড লাইসেন্স ও TIN/BIN যাচাইয়ের পরেই তালিকাভুক্তি",
+          "Listed only after trade licence and TIN/BIN checks"
+        ]
+      },
+      "pricing": {
+        "title": ["স্বচ্ছ মূল্য", "Transparent pricing"],
+        "body": ["ভ্যাট, ছাড় ও ডেলিভারি আলাদা করে দেখানো হয়", "VAT, discount and delivery shown separately"]
+      },
+      "quantity": {
+        "title": ["সঠিক পরিমাণ", "Right quantity"],
+        "body": ["অপচয়সহ বক্সের হিসাব আগেই জানুন", "Know the boxes needed, wastage included"]
+      },
+      "lot": {
+        "title": ["একই লট, একই শেড", "One lot, one shade"],
+        "body": [
+          "পুরো অর্ডার একটি লট থেকে — শেড মিসম্যাচ নেই",
+          "Every order ships from a single lot — no shade mismatch"
+        ]
+      }
+    },
+    "sections": {
+      "categories": ["ক্যাটাগরি", "Categories"],
+      "categoriesSub": ["টাইলস থেকে ইনস্টলেশন সরঞ্জাম", "From tiles to installation accessories"],
+      "spaces": ["জায়গা অনুযায়ী কিনুন", "Shop by space"],
+      "how": ["কেন ডিজিটাইলস", "Why DigiTiles"],
+      "design_colour": ["ডিজাইন ও রং", "Design & colour"],
+      "featured": ["বাছাই করা পণ্য", "Featured products"],
+      "trending": ["এখন জনপ্রিয়", "Trending now"],
+      "image_search": ["ছবি দিয়ে খুঁজুন", "Search by image"],
+      "reels": ["ভিডিও আইডিয়া", "Video ideas"],
+      "calculator": ["টাইলস ক্যালকুলেটর", "Tile calculator"],
+      "visualizer": ["ঘরে কেমন দেখাবে", "See it in your room"],
+      "essentials": ["ইনস্টলেশনের প্রয়োজনীয়", "Installation essentials"],
+      "dealers": ["যাচাইকৃত ডিলার", "Verified dealers"],
+      "professionals": ["যাচাইকৃত পেশাজীবী", "Verified professionals"],
+      "market": ["বাজারের তথ্য", "Market at a glance"],
+      "testimonials": ["গ্রাহকের কথা", "What customers say"],
+      "ai": ["এআই সহকারী", "AI assistant"],
+      "resources": ["গাইড ও পরামর্শ", "Guides & advice"],
+      "onboarding": ["ডিজিটাইলসে যোগ দিন", "Join DigiTiles"],
+      "callback": ["কলব্যাক অনুরোধ", "Request a callback"]
+    },
+    "directoryTitle": ["ডিরেক্টরি", "Directory"],
+    "directory": {
+      "dealers": ["ডিলার", "Dealers"],
+      "engineers": ["ইঞ্জিনিয়ার", "Engineers"],
+      "contractors": ["কন্ট্রাক্টর", "Contractors"],
+      "mistri": ["মিস্ত্রি", "Mistri"],
+      "skilled": ["দক্ষ কর্মী", "Skilled workers"],
+      "suppliers": ["সাপ্লায়ার", "Suppliers"],
+      "manufacturers": ["প্রস্তুতকারক", "Manufacturers"],
+      "transport": ["ট্রান্সপোর্ট", "Transport"]
+    },
+    "trendingSub": [
+      "গত ৩০ দিনে সবচেয়ে বেশি দেখা ও কোটেশন চাওয়া",
+      "Most viewed and quoted in the last 30 days"
+    ],
+    "reelsSub": ["ইনস্টলেশন ও ডিজাইনের ছোট ভিডিও", "Short installation and design videos"],
+    "reels": {
+      "placeholder": ["ভিডিও শীঘ্রই যোগ হবে", "Videos will be added soon"],
+      "play": ["ভিডিও চালান", "Play video"],
+      "taggedProduct": ["ভিডিওর পণ্য", "Product in video"]
+    },
+    "imageSearch": {
+      "title": ["একটি ছবি থেকে মিল খুঁজুন", "Find matches from a photo"],
+      "body": ["পছন্দের টাইলসের ছবি তুলুন বা আপলোড করুন।", "Take or upload a photo of a tile you like."],
+      "capture": ["ছবি তুলুন", "Take photo"],
+      "upload": ["ছবি আপলোড", "Upload photo"]
+    },
+    "testimonials": {
+      "video": ["ভিডিও রিভিউ", "Video review"]
+    },
+    "calcBody": [
+      "ঘরের মাপ দিন — অপচয়সহ কত বক্স লাগবে ও আনুমানিক খরচ জানুন।",
+      "Enter room size — get boxes needed with wastage and an estimated cost."
+    ],
+    "calcCta": ["হিসাব করুন", "Calculate"],
+    "viz": {
+      "2d": {
+        "title": ["২ডি প্ল্যান", "2D plan"],
+        "body": ["ঘরের মাপে টাইলসের প্যাটার্ন দেখুন", "See the tile pattern at room scale"]
+      },
+      "3d": {
+        "title": ["৩ডি রুম", "3D room"],
+        "body": ["আলো ও কোণ থেকে মেঝে দেখুন", "View the floor in perspective"]
+      },
+      "ar": {
+        "title": ["এআর প্রিভিউ", "AR preview"],
+        "body": ["ক্যামেরায় নিজের ঘরে দেখুন", "Preview in your room with the camera"]
+      }
+    },
+    "essentials": {
+      "tot": ["পুরোনো টাইলসের ওপর নতুন টাইলস", "Tile over existing tiles"],
+      "totBody": ["ভাঙচুর ছাড়া মেঝে নতুন করার গাইড", "A guide to renewing floors without demolition"],
+      "adhesive": ["আঠা ও গ্রাউট", "Adhesive & grout"],
+      "spacers": ["স্পেসার ও লেভেলিং", "Spacers & levelling"],
+      "shop": ["দেখুন", "Shop now"]
+    },
+    "statSource": ["সূত্র", "Source"],
+    "aiBody": [
+      "টাইলস বাছাই, পরিমাণ বা দাম নিয়ে প্রশ্ন করুন — উত্তরে উৎস দেখানো হয়।",
+      "Ask about choosing tiles, quantities or prices — answers cite their sources."
+    ],
+    "aiCta": ["প্রশ্ন করুন", "Ask a question"],
+    "onboard": {
+      "partnerTitle": ["ডিলার, সাপ্লায়ার বা প্রস্তুতকারক?", "Dealer, supplier or manufacturer?"],
+      "partnerBody": [
+        "যাচাইয়ের পর পণ্য তালিকাভুক্ত করুন, ইনকোয়ারি পান ও কোটেশন পাঠান।",
+        "After verification, list products, receive inquiries and send quotations."
+      ],
+      "partnerCta": ["পার্টনার হিসেবে যোগ দিন", "Become a partner"],
+      "proTitle": ["ইঞ্জিনিয়ার, কন্ট্রাক্টর বা মিস্ত্রি?", "Engineer, contractor or mistri?"],
+      "proBody": [
+        "প্রোফাইল তৈরি করে আপনার এলাকার বুকিং পান।",
+        "Create a profile and get bookings in your area."
+      ],
+      "proCta": ["পেশাজীবী হিসেবে যোগ দিন", "Join as a professional"]
+    }
+  },
+  "market": {
+    "title": ["মার্কেটপ্লেস", "Marketplace"],
+    "subtitle": ["যাচাইকৃত বিক্রেতার টাইলস ও নির্মাণসামগ্রী", "Tiles and materials from verified sellers"],
+    "resultsFor": ["“{q}”-এর ফলাফল", "Results for “{q}”"],
+    "filters": ["ফিল্টার", "Filters"],
+    "category": ["ক্যাটাগরি", "Category"],
+    "all": ["সব", "All"],
+    "allDistricts": ["সব জেলা", "All districts"],
+    "space": ["জায়গা", "Space"],
+    "brand": ["ব্র্যান্ড", "Brand"],
+    "size": ["সাইজ", "Size"],
+    "finish": ["ফিনিশ", "Finish"],
+    "colour": ["রং", "Colour"],
+    "design": ["ডিজাইন", "Design"],
+    "origin": ["উৎপত্তি দেশ", "Origin"],
+    "price": ["দাম (৳/বক্স)", "Price (৳/box)"],
+    "priceMin": ["সর্বনিম্ন", "Min"],
+    "priceMax": ["সর্বোচ্চ", "Max"],
+    "location": ["বিক্রেতার জেলা", "Seller district"],
+    "verified": ["শুধু যাচাইকৃত", "Verified only"],
+    "inStock": ["স্টকে আছে", "In stock"],
+    "antiSkid": ["অ্যান্টি-স্কিড", "Anti-skid"],
+    "count": ["{n}টি পণ্য", "{n} products"],
+    "sort": ["সাজান", "Sort"],
+    "sorts": {
+      "relevance": ["প্রাসঙ্গিকতা", "Relevance"],
+      "price_asc": ["দাম: কম থেকে বেশি", "Price: low to high"],
+      "price_desc": ["দাম: বেশি থেকে কম", "Price: high to low"],
+      "newest": ["নতুন", "Newest"],
+      "trending": ["জনপ্রিয়", "Trending"]
+    },
+    "layout": ["দেখার ধরন", "Layout"],
+    "grid": ["গ্রিড", "Grid"],
+    "list": ["তালিকা", "List"],
+    "clearAll": ["সব মুছুন", "Clear all"],
+    "compare": ["তুলনা", "Compare"],
+    "compareThis": ["{name} তুলনায় যোগ করুন", "Add {name} to compare"],
+    "compareCount": ["{n}টি পণ্য তুলনার জন্য বাছাই", "{n} products selected to compare"],
+    "compareNow": ["তুলনা করুন", "Compare now"]
+  },
+  "product": {
+    "perUnit": ["প্রতি {unit}", "per {unit}"],
+    "coverage": ["{sqft} বর্গফুট/বক্স", "{sqft} sq ft/box"],
+    "inStock": ["স্টকে আছে", "In stock"],
+    "outOfStock": ["স্টক নেই", "Out of stock"],
+    "verifiedSeller": ["যাচাইকৃত বিক্রেতা", "Verified seller"],
+    "requestQuote": ["কোটেশন চান", "Request quotation"],
+    "vatNote": ["{rate}% ভ্যাট আলাদা", "Excl. {rate}% VAT"],
+    "variant": ["ভ্যারিয়েন্ট", "Variant"],
+    "areaLabel": ["কত বর্গফুট?", "How many sq ft?"],
+    "areaResult": [
+      "{pct}% অপচয়সহ {tiles}টি টাইলস = {boxes} বক্স",
+      "{tiles} tiles with {pct}% wastage = {boxes} boxes"
+    ],
+    "quantity": ["পরিমাণ (বক্স)", "Quantity (boxes)"],
+    "subtotal": ["সাবটোটাল", "Subtotal"],
+    "lotTitle": ["লট ও শেড", "Lot & shade"],
+    "lotOk": [
+      "লট {lot} (শেড {shade}) থেকে পুরো পরিমাণ পাওয়া যাবে — {n} বক্স প্রাপ্য।",
+      "Full quantity available from lot {lot} (shade {shade}) — {n} boxes available."
+    ],
+    "lotNone": [
+      "একটি লটে এই পরিমাণ নেই (সর্বোচ্চ {n} বক্স)। পরিমাণ কমান বা কোটেশন চান।",
+      "No single lot has this quantity (max {n} boxes). Reduce the quantity or request a quotation."
+    ],
+    "totalStock": ["মোট স্টক: {n} বক্স", "Total stock: {n} boxes"],
+    "addToCart": ["কার্টে যোগ করুন", "Add to cart"],
+    "customerOnly": ["কেনাকাটার জন্য গ্রাহক অ্যাকাউন্ট প্রয়োজন।", "A customer account is required to buy."],
+    "visualize": ["ঘরে কেমন দেখাবে", "Visualize in a room"],
+    "showContact": ["যোগাযোগের তথ্য দেখুন", "Show contact details"],
+    "contactSignIn": ["যোগাযোগের তথ্য দেখতে লগইন করুন।", "Log in to see contact details."],
+    "contactHidden": [
+      "এই বিক্রেতার যোগাযোগ এখন দেখানো যাচ্ছে না। কোটেশন চেয়ে যোগাযোগ করুন।",
+      "This seller's contact is not available right now. Request a quotation instead."
+    ],
+    "antiSkid": ["অ্যান্টি-স্কিড", "Anti-skid"],
+    "specs": ["স্পেসিফিকেশন", "Specifications"],
+    "spec": {
+      "size": ["সাইজ", "Size"],
+      "finish": ["ফিনিশ", "Finish"],
+      "piecesPerBox": ["প্রতি বক্সে পিস", "Pieces per box"],
+      "coverage": ["বক্স প্রতি কভারেজ", "Coverage per box"],
+      "weight": ["বক্সের ওজন", "Box weight"],
+      "origin": ["উৎপত্তি", "Origin"],
+      "usage": ["ব্যবহার", "Usage"],
+      "water": ["পানি শোষণ", "Water absorption"],
+      "pei": ["PEI গ্রেড", "PEI rating"],
+      "slip": ["স্লিপ রেজিস্ট্যান্স", "Slip resistance"],
+      "thickness": ["পুরুত্ব", "Thickness"],
+      "sku": ["SKU", "SKU"]
+    },
+    "lotsTitle": ["লটভিত্তিক স্টক", "Stock by lot"],
+    "lotsSub": [
+      "প্রতিটি অর্ডার একটি লট থেকেই পাঠানো হয়, তাই শেড মেলে।",
+      "Every order ships from one lot so shades match."
+    ],
+    "otherSellers": ["অন্য বিক্রেতার দাম", "Other sellers"],
+    "reviews": ["রিভিউ", "Reviews"],
+    "noReviews": ["এখনো কোনো রিভিউ নেই।", "No reviews yet."],
+    "related": ["সম্পর্কিত পণ্য", "Related products"],
+    "soldBy": ["বিক্রেতা:", "Sold by"]
+  },
+  "compare": {
+    "title": ["পণ্য তুলনা", "Compare products"],
+    "subtitle": ["সর্বোচ্চ ৪টি পণ্য পাশাপাশি", "Up to 4 products side by side"],
+    "empty": ["তুলনার জন্য কমপক্ষে ২টি পণ্য বাছুন", "Pick at least 2 products to compare"],
+    "emptyBody": [
+      "মার্কেটপ্লেসে পণ্যের নিচে “তুলনা” চেক করুন।",
+      "Tick “Compare” under products in the marketplace."
+    ],
+    "attribute": ["বৈশিষ্ট্য", "Attribute"],
+    "price": ["দাম", "Price"],
+    "brand": ["ব্র্যান্ড", "Brand"],
+    "stock": ["স্টক", "Stock"],
+    "inStock": ["আছে", "In stock"],
+    "outOfStock": ["নেই", "Out of stock"],
+    "seller": ["বিক্রেতা", "Seller"]
+  },
+  "directory": {
+    "search": ["নাম বা এলাকা দিয়ে খুঁজুন", "Search by name or area"],
+    "empty": ["এই ফিল্টারে কাউকে পাওয়া যায়নি", "No one matches these filters"],
+    "dealer": {
+      "title": ["যাচাইকৃত ডিলার", "Verified dealers"],
+      "subtitle": ["আপনার এলাকার শোরুম ও ডিলার", "Showrooms and dealers near you"]
+    },
+    "showroom": {
+      "title": ["শোরুম", "Showrooms"],
+      "subtitle": ["যাচাইকৃত শোরুম", "Verified showrooms"]
+    },
+    "supplier": {
+      "title": ["সাপ্লায়ার", "Suppliers"],
+      "subtitle": ["পাইকারি ও প্রকল্পভিত্তিক সরবরাহকারী", "Wholesale and project suppliers"]
+    },
+    "manufacturer": {
+      "title": ["প্রস্তুতকারক", "Manufacturers"],
+      "subtitle": ["দেশীয় প্রস্তুতকারক", "Local manufacturers"]
+    },
+    "transport": {
+      "title": ["ট্রান্সপোর্ট পার্টনার", "Transport partners"],
+      "subtitle": ["নির্মাণসামগ্রী পরিবহনে যাচাইকৃত ট্রান্সপোর্ট", "Verified transport for building materials"]
+    }
+  },
+  "storefront": {
+    "products": ["পণ্য", "Products"],
+    "joined": ["যোগদান", "Joined"],
+    "brands": ["ব্র্যান্ড", "Brands"],
+    "coverage": ["ডেলিভারি এলাকা", "Delivery coverage"],
+    "branches": ["শাখা", "Branches"],
+    "contact": ["যোগাযোগ", "Contact"]
+  },
+  "pinboard": {
+    "title": ["পিনবোর্ড", "Pinboard"],
+    "subtitle": ["আপনার সংরক্ষিত পণ্য ও আইডিয়া", "Your saved products and ideas"],
+    "empty": ["এখনো কিছু সংরক্ষণ করেননি", "Nothing saved yet"],
+    "emptyBody": ["পণ্যের ♥ চাপলে এখানে জমা হবে।", "Tap ♥ on a product to save it here."],
+    "kind": {
+      "product": ["পণ্য", "Product"],
+      "visualization": ["ভিজ্যুয়ালাইজেশন", "Visualization"],
+      "inspiration": ["অনুপ্রেরণা", "Inspiration"],
+      "calculation": ["হিসাব", "Calculation"]
+    }
+  },
+  "imageSearch": {
+    "title": ["ছবি দিয়ে খুঁজুন", "Search by image"],
+    "subtitle": [
+      "একটি টাইলসের ছবি দিন — কাছাকাছি পণ্য দেখাব",
+      "Upload a tile photo — we will show similar products"
+    ],
+    "drop": ["ছবি তুলুন বা বেছে নিন", "Take or choose a photo"],
+    "limits": [
+      "JPG, PNG বা WEBP, ১০ MB পর্যন্ত। ছবিটি শুধু খোঁজার জন্য ব্যবহৃত হয়।",
+      "JPG, PNG or WEBP up to 10 MB. The photo is used only for this search."
+    ],
+    "preview": ["আপলোড করা ছবি", "Uploaded photo"],
+    "stagedTitle": ["ছবি-খোঁজা এখনো চালু হয়নি", "Image matching is not live yet"],
+    "stagedBody": [
+      "আপাতত জনপ্রিয় পণ্য দেখানো হচ্ছে। মডেল চালু হলে আসল মিল দেখাবে।",
+      "Popular products are shown for now. Real matches appear once the model launches."
+    ],
+    "browse": ["মার্কেটপ্লেস দেখুন", "Browse the marketplace"]
+  },
+  "viz": {
+    "title": ["টাইলস ভিজ্যুয়ালাইজার", "Tile visualizer"],
+    "subtitle": ["ঘরের মাপে টাইলস কেমন দেখাবে দেখুন", "See how tiles look at room scale"],
+    "room": ["ঘর", "Room"],
+    "length": ["দৈর্ঘ্য (ফুট)", "Length (ft)"],
+    "width": ["প্রস্থ (ফুট)", "Width (ft)"],
+    "tile": ["টাইলস", "Tile"],
+    "grout": ["গ্রাউটের রং", "Grout colour"],
+    "grouts": {
+      "white": ["সাদা", "White"],
+      "grey": ["ধূসর", "Grey"],
+      "black": ["কালো", "Black"]
+    },
+    "rotate": ["ঘোরান", "Rotate"],
+    "scale": ["স্কেল", "Scale"],
+    "estimate": [
+      "{area} বর্গফুট → প্রায় {boxes} বক্স, আনুমানিক {cost}",
+      "{area} sq ft → about {boxes} boxes, roughly {cost}"
+    ],
+    "save": ["সংরক্ষণ করুন", "Save"],
+    "saved": ["ভিজ্যুয়ালাইজেশন সংরক্ষিত", "Visualization saved"],
+    "signInToSave": ["সংরক্ষণে লগইন করুন", "Log in to save"],
+    "share": ["লিংক কপি করুন", "Copy share link"],
+    "linkCopied": ["লিংক কপি হয়েছে", "Link copied"],
+    "tryAr": ["এআর-এ দেখুন", "Try AR"],
+    "disclaimer": [
+      "স্ক্রিনে রং আসল টাইলস থেকে কিছুটা ভিন্ন হতে পারে।",
+      "On-screen colours can differ slightly from real tiles."
+    ]
+  },
+  "ar": {
+    "title": ["এআর প্রিভিউ", "AR preview"],
+    "subtitle": ["ক্যামেরা দিয়ে নিজের মেঝেতে টাইলস দেখুন", "Preview tiles on your own floor with the camera"],
+    "intro": [
+      "ক্যামেরা চালু করে মেঝের দিকে ধরুন। আপনার ছবি কোথাও পাঠানো হয় না।",
+      "Turn on the camera and point it at the floor. Your video never leaves the device."
+    ],
+    "start": ["ক্যামেরা চালু করুন", "Start camera"],
+    "checking": ["ডিভাইস যাচাই হচ্ছে…", "Checking your device…"],
+    "camera": ["ক্যামেরা প্রিভিউ", "Camera preview"],
+    "fallback": ["৩ডি ভিউ ব্যবহার করুন", "Use the 3D view instead"],
+    "states": {
+      "unsupported": {
+        "title": ["এই ডিভাইসে এআর চলবে না", "AR is not supported on this device"],
+        "body": [
+          "ক্যামেরা সাপোর্ট করে এমন মোবাইল ব্রাউজার ব্যবহার করুন, অথবা ৩ডি ভিউ দেখুন।",
+          "Use a mobile browser with camera support, or try the 3D view."
+        ]
+      },
+      "insecure": {
+        "title": ["নিরাপদ সংযোগ প্রয়োজন", "A secure connection is required"],
+        "body": [
+          "ক্যামেরা শুধু HTTPS বা localhost-এ চালু হয়।",
+          "The camera only works over HTTPS or on localhost."
+        ]
+      },
+      "denied": {
+        "title": ["ক্যামেরার অনুমতি দেওয়া হয়নি", "Camera permission was denied"],
+        "body": [
+          "ব্রাউজারের সাইট সেটিংস থেকে ক্যামেরা অনুমতি দিন, তারপর আবার চেষ্টা করুন।",
+          "Allow camera access in your browser's site settings, then try again."
+        ]
+      },
+      "no_camera": {
+        "title": ["কোনো ক্যামেরা পাওয়া যায়নি", "No camera found"],
+        "body": ["ক্যামেরাযুক্ত ডিভাইস ব্যবহার করুন।", "Use a device with a camera."]
+      },
+      "scanning": {
+        "title": ["মেঝে খোঁজা হচ্ছে…", "Looking for the floor…"],
+        "body": [
+          "ফোনটি ধীরে ধীরে নাড়ান যাতে মেঝে চেনা যায়।",
+          "Move the phone slowly so the floor can be detected."
+        ]
+      },
+      "no_surface": {
+        "title": ["মেঝে শনাক্ত হয়নি", "No floor detected"],
+        "body": [
+          "সারফেস শনাক্তকরণ এখনো চালু হয়নি (শীঘ্রই আসছে)। আপাতত ৩ডি ভিউ ব্যবহার করুন।",
+          "Surface detection is not live yet (coming soon). Use the 3D view for now."
+        ]
+      },
+      "offline": {
+        "title": ["ইন্টারনেট সংযোগ নেই", "You are offline"],
+        "body": ["সংযোগ ফিরে এলে আবার চেষ্টা করুন।", "Try again when you are back online."]
+      }
+    }
+  },
+  "calc": {
+    "title": ["টাইলস ক্যালকুলেটর", "Tile calculator"],
+    "subtitle": [
+      "অপচয়সহ টাইলস ও বক্সের হিসাব — এটি অনুমান, কোটেশন নয়",
+      "Tiles and boxes with wastage — an estimate, not a quotation"
+    ],
+    "unit": ["মাপের একক", "Unit"],
+    "feet": ["ফুট", "Feet"],
+    "metres": ["মিটার", "Metres"],
+    "patternLabel": ["বসানোর প্যাটার্ন", "Laying pattern"],
+    "pattern": {
+      "straight": ["সোজা", "Straight"],
+      "offset": ["অফসেট", "Offset"],
+      "diagonal": ["কোনাকুনি", "Diagonal"],
+      "herringbone": ["হেরিংবোন", "Herringbone"]
+    },
+    "wastageRange": ["সাধারণ অপচয় {min}–{max}%", "Typical wastage {min}–{max}%"],
+    "length": ["দৈর্ঘ্য", "Length"],
+    "width": ["প্রস্থ", "Width"],
+    "deductions": ["বাদ যাবে এমন জায়গা", "Area to deduct"],
+    "deductionsHint": ["দরজা, ফিক্সচার ইত্যাদি (বর্গ একক)", "Doors, fixtures etc. (square units)"],
+    "wastage": ["অপচয় (%)", "Wastage (%)"],
+    "tileWidth": ["টাইলসের প্রস্থ (মিমি)", "Tile width (mm)"],
+    "tileLength": ["টাইলসের দৈর্ঘ্য (মিমি)", "Tile length (mm)"],
+    "piecesPerBox": ["প্রতি বক্সে পিস", "Pieces per box"],
+    "product": ["পণ্য থেকে মাপ নিন", "Use a product's size"],
+    "productHint": ["বেছে নিলে বাজেটও দেখাবে", "Pick one to see a budget too"],
+    "result": ["ফলাফল", "Result"],
+    "boxes": ["{n} বক্স", "{n} boxes"],
+    "netArea": ["নিট এলাকা", "Net area"],
+    "withWastage": ["অপচয়সহ", "With wastage"],
+    "tiles": ["টাইলস (পিস)", "Tiles (pieces)"],
+    "spare": ["অতিরিক্ত পিস", "Spare pieces"],
+    "coverage": ["বক্স প্রতি কভারেজ", "Coverage per box"],
+    "fixInputs": ["সব ঘর সঠিকভাবে পূরণ করুন।", "Complete all fields correctly."],
+    "budget": ["আনুমানিক বাজেট", "Estimated budget"],
+    "tileCost": ["টাইলস", "Tiles"],
+    "adhesive": ["আঠা ({n} ব্যাগ)", "Adhesive ({n} bags)"],
+    "grout": ["গ্রাউট ({n} কেজি)", "Grout ({n} kg)"],
+    "vat": ["ভ্যাট", "VAT"],
+    "total": ["মোট", "Total"],
+    "estimateOnly": [
+      "এটি অনুমান। চূড়ান্ত দাম বিক্রেতার কোটেশনে।",
+      "This is an estimate. Final prices come from seller quotations."
+    ],
+    "requestQuote": ["এই পরিমাণে কোটেশন চান", "Request a quotation for this quantity"]
+  },
+  "ai": {
+    "title": ["এআই সহকারী", "AI assistant"],
+    "beta": ["বেটা", "Beta"],
+    "subtitle": [
+      "টাইলস বাছাই, পরিমাণ ও দাম নিয়ে প্রশ্ন করুন",
+      "Ask about choosing tiles, quantities and prices"
+    ],
+    "disclaimer": [
+      "উত্তর ক্যাটালগের তথ্য থেকে তৈরি এবং উৎস দেখানো হয়। দাম ও স্টক চূড়ান্ত নয় — কোটেশন নিন।",
+      "Answers are built from catalogue records and cite sources. Prices and stock are not final — request a quotation."
+    ],
+    "samples": {
+      "q1": ["৫০০ বর্গফুট মেঝেতে কত বক্স লাগবে?", "How many boxes for a 500 sq ft floor?"],
+      "q2": ["বাথরুমের জন্য অ্যান্টি-স্কিড টাইলস কোনটা?", "Which anti-skid tiles suit a bathroom?"],
+      "q3": ["৬০০×৬০০ ম্যাট টাইলসের দাম কত?", "What do 600×600 matt tiles cost?"]
+    },
+    "thinking": ["উত্তর তৈরি হচ্ছে…", "Preparing an answer…"],
+    "errorTitle": ["সহকারী এখন উত্তর দিতে পারছে না", "The assistant cannot answer right now"],
+    "errorBody": [
+      "কিছুক্ষণ পর আবার চেষ্টা করুন, অথবা সরাসরি মার্কেটপ্লেসে খুঁজুন।",
+      "Try again shortly, or search the marketplace directly."
+    ],
+    "refused": ["এই প্রশ্নের উত্তর দেওয়া যাবে না", "Cannot answer this question"],
+    "estimate": ["{area} বর্গফুট, {pct}% অপচয় → {boxes} বক্স।", "{area} sq ft, {pct}% wastage → {boxes} boxes."],
+    "openCalc": ["ক্যালকুলেটরে খুলুন", "Open in calculator"],
+    "sources": ["উৎস", "Sources"],
+    "chunk": {
+      "record": ["পণ্যের তথ্য", "product record"],
+      "spec": ["স্পেসিফিকেশন", "specification"],
+      "price": ["দাম", "price"]
+    },
+    "models": ["ব্যবহৃত মডেল", "Models used"],
+    "placeholder": ["আপনার প্রশ্ন লিখুন…", "Type your question…"],
+    "send": ["পাঠান", "Send"]
+  },
+  "services": {
+    "title": ["সার্ভিস", "Services"],
+    "subtitle": ["কেনা থেকে বসানো পর্যন্ত সব সহায়তা", "Help from buying to installation"],
+    "items": {
+      "rfq": {
+        "title": ["কোটেশন অনুরোধ", "Request quotations"],
+        "body": [
+          "একটি অনুরোধে একাধিক যাচাইকৃত বিক্রেতার দাম পান",
+          "Get prices from several verified sellers with one request"
+        ]
+      },
+      "pros": {
+        "title": ["পেশাজীবী বুকিং", "Book professionals"],
+        "body": ["ইঞ্জিনিয়ার, কন্ট্রাক্টর ও মিস্ত্রি", "Engineers, contractors and mistri"]
+      },
+      "calculator": {
+        "title": ["পরিমাণ ক্যালকুলেটর", "Quantity calculator"],
+        "body": ["অপচয়সহ বক্সের হিসাব", "Boxes with wastage"]
+      },
+      "visualizer": {
+        "title": ["ভিজ্যুয়ালাইজার", "Visualizer"],
+        "body": ["কেনার আগে ঘরে দেখে নিন", "See it in the room before you buy"]
+      },
+      "transport": {
+        "title": ["ট্রান্সপোর্ট", "Transport"],
+        "body": ["যাচাইকৃত পরিবহন পার্টনার", "Verified transport partners"]
+      },
+      "ai": {
+        "title": ["এআই সহকারী", "AI assistant"],
+        "body": ["উৎসসহ উত্তর", "Answers with sources"]
+      }
+    }
+  },
+  "guide": {
+    "title": ["গাইড ও ব্লগ", "Guides & blog"],
+    "subtitle": ["টাইলস বাছাই, বসানো ও যত্নের পরামর্শ", "Advice on choosing, laying and caring for tiles"],
+    "readMinutes": ["{n} মিনিটে পড়ুন", "{n} min read"],
+    "kind": {
+      "guide": ["গাইড", "Guide"],
+      "blog": ["ব্লগ", "Blog"],
+      "faq": ["প্রশ্নোত্তর", "FAQ"]
+    }
+  },
+  "inspiration": {
+    "title": ["অনুপ্রেরণা", "Inspiration"],
+    "subtitle": ["জায়গা ও ডিজাইন অনুযায়ী আইডিয়া", "Ideas by space and design"],
+    "looks": {
+      "calm-bath": ["শান্ত নীল বাথরুম", "Calm blue bathroom"],
+      "warm-living": ["উষ্ণ কাঠের লিভিং রুম", "Warm wood living room"],
+      "marble-hall": ["মার্বেল ফিনিশ হলরুম", "Marble-finish hall"],
+      "terrazzo-kitchen": ["টেরাজো রান্নাঘর", "Terrazzo kitchen"],
+      "stone-balcony": ["পাথরের বারান্দা", "Stone balcony"],
+      "brick-outdoor": ["ইটের আউটডোর", "Brick outdoor"]
+    }
+  },
+  "help": {
+    "title": ["সহায়তা কেন্দ্র", "Help centre"],
+    "subtitle": ["সাধারণ প্রশ্নের উত্তর ও সহায়তা টিম", "Answers to common questions and our support team"],
+    "faq": ["সাধারণ প্রশ্ন", "Frequently asked questions"],
+    "contactSupport": ["সহায়তা টিমকে লিখুন", "Write to support"]
+  },
+  "contact": {
+    "title": ["যোগাযোগ", "Contact us"],
+    "subtitle": [
+      "প্রশ্ন, অভিযোগ বা পার্টনারশিপ — আমাদের জানান",
+      "Questions, complaints or partnerships — let us know"
+    ],
+    "write": ["বার্তা পাঠান", "Send a message"],
+    "address": ["ঢাকা, বাংলাদেশ", "Dhaka, Bangladesh"],
+    "hours": ["সপ্তাহে ৭ দিন, সকাল ৯টা–রাত ৯টা", "7 days a week, 9am–9pm"],
+    "placeholderNote": [
+      "চূড়ান্ত ঠিকানা ও নম্বর চালুর আগে যোগ করা হবে।",
+      "The final address and phone number will be added before launch."
+    ]
+  },
+  "support": {
+    "topic": ["বিষয়", "Topic"],
+    "topics": {
+      "order": ["অর্ডার", "Order"],
+      "rfq": ["কোটেশন", "Quotation"],
+      "account": ["অ্যাকাউন্ট", "Account"],
+      "partner": ["পার্টনারশিপ", "Partnership"],
+      "other": ["অন্যান্য", "Other"]
+    },
+    "subject": ["শিরোনাম", "Subject"],
+    "message": ["বার্তা", "Message"],
+    "submit": ["পাঠান", "Send"],
+    "sent": ["বার্তা পাঠানো হয়েছে", "Message sent"],
+    "ticket": ["টিকিট নম্বর: {id}", "Ticket number: {id}"]
+  },
+  "pages": {
+    "terms": {
+      "title": ["শর্তাবলি", "Terms of use"],
+      "subtitle": ["ডিজিটাইলস ব্যবহারের নিয়ম", "The rules for using DigiTiles"],
+      "sections": {
+        "s1": {
+          "h": ["প্ল্যাটফর্মের ভূমিকা", "Our role"],
+          "p": [
+            "ডিজিটাইলস ক্রেতা, যাচাইকৃত বিক্রেতা ও পেশাজীবীদের সংযোগ করে। পণ্য ও সেবার দায় সংশ্লিষ্ট বিক্রেতা বা পেশাজীবীর।",
+            "DigiTiles connects buyers with verified sellers and professionals. Sellers and professionals are responsible for their goods and services."
+          ]
+        },
+        "s2": {
+          "h": ["কোটেশন ও অর্ডার", "Quotations and orders"],
+          "p": [
+            "গৃহীত কোটেশনের সংস্করণ অপরিবর্তনীয় থাকে এবং অর্ডারের সাথে সংরক্ষিত হয়। পরিবর্তন হলে নতুন সংস্করণ তৈরি হয়।",
+            "An accepted quotation version is immutable and stored with the order. Any change creates a new version."
+          ]
+        },
+        "s3": {
+          "h": ["লট ও শেড", "Lots and shades"],
+          "p": [
+            "প্রতিটি অর্ডার একটি লট থেকে পূরণ করা হয়। একটি লটে পর্যাপ্ত স্টক না থাকলে অর্ডার গ্রহণ করা হয় না।",
+            "Each order is fulfilled from a single lot. Orders are not accepted when no single lot has enough stock."
+          ]
+        },
+        "s4": {
+          "h": ["অ্যাকাউন্ট ও রোল", "Accounts and roles"],
+          "p": [
+            "পার্টনার ও পেশাজীবী রোল যাচাইয়ের পরেই চালু হয়। ভুল তথ্য দিলে রোল সাসপেন্ড হতে পারে।",
+            "Partner and professional roles open only after verification. False information can lead to suspension."
+          ]
+        },
+        "s5": {
+          "h": ["খসড়া", "Draft"],
+          "p": [
+            "এই শর্তাবলি চালুর আগে আইনি পর্যালোচনা করা হবে।",
+            "These terms will be legally reviewed before launch."
+          ]
+        }
+      }
+    },
+    "privacy": {
+      "title": ["গোপনীয়তা নীতি", "Privacy policy"],
+      "subtitle": ["আমরা কী তথ্য রাখি ও কেন", "What we keep and why"],
+      "sections": {
+        "s1": {
+          "h": ["আমরা যা সংগ্রহ করি", "What we collect"],
+          "p": [
+            "নাম, যোগাযোগ, ঠিকানা এবং অর্ডার ও কোটেশনের তথ্য — শুধু সেবা দিতে যতটুকু প্রয়োজন।",
+            "Name, contact, address and order and quotation records — only what is needed to provide the service."
+          ]
+        },
+        "s2": {
+          "h": ["পাবলিক পাতায় ব্যক্তিগত তথ্য নেই", "No personal data on public pages"],
+          "p": [
+            "পাবলিক পাতায় কোনো ব্যক্তিগত যোগাযোগ দেখানো হয় না। বিক্রেতার যোগাযোগ শুধু লগইন করা ব্যবহারকারী দেখতে পান।",
+            "Public pages never show personal contact details. Seller contacts are shown only to signed-in users."
+          ]
+        },
+        "s3": {
+          "h": ["কাগজপত্র", "Documents"],
+          "p": [
+            "যাচাইয়ের কাগজ শুধু অনুমোদিত অ্যাডমিন সীমিত মেয়াদের লিংকে দেখতে পারেন।",
+            "Verification documents are visible only to authorised admins through short-lived links."
+          ]
+        },
+        "s4": {
+          "h": ["কুকি", "Cookies"],
+          "p": [
+            "শুধু ভাষা, থিম ও সেশনের জন্য প্রয়োজনীয় কুকি ব্যবহার হয়।",
+            "Only essential cookies for language, theme and session are used."
+          ]
+        },
+        "s5": {
+          "h": ["অডিট", "Audit"],
+          "p": [
+            "গুরুত্বপূর্ণ প্রতিটি পরিবর্তন একটি অপরিবর্তনীয় অডিট লগে লেখা হয়।",
+            "Every important change is written to an append-only audit log."
+          ]
+        },
+        "s6": {
+          "h": ["আপনার অধিকার", "Your rights"],
+          "p": [
+            "তথ্য দেখা, সংশোধন বা মুছে ফেলার অনুরোধ সহায়তা পাতায় করতে পারেন।",
+            "You can request access, correction or deletion from the help page."
+          ]
+        }
+      }
+    },
+    "about": {
+      "title": ["আমাদের সম্পর্কে", "About DigiTiles"],
+      "subtitle": [
+        "নির্মাণসামগ্রী কেনা সহজ ও নির্ভরযোগ্য করা",
+        "Making building-material buying simple and trustworthy"
+      ],
+      "sections": {
+        "s1": {
+          "h": ["আমাদের লক্ষ্য", "Our mission"],
+          "p": [
+            "বাংলাদেশে টাইলস ও নির্মাণসামগ্রী কেনায় স্বচ্ছ দাম ও যাচাইকৃত বিক্রেতা নিশ্চিত করা।",
+            "Transparent prices and verified sellers for tiles and building materials in Bangladesh."
+          ]
+        },
+        "s2": {
+          "h": ["যাচাই", "Verification"],
+          "p": [
+            "প্রতিটি বিক্রেতা ও পেশাজীবী কাগজপত্র যাচাইয়ের পরেই তালিকাভুক্ত হন।",
+            "Every seller and professional is listed only after document checks."
+          ]
+        },
+        "s3": {
+          "h": ["বাংলা প্রথমে", "Bangla first"],
+          "p": [
+            "পুরো প্ল্যাটফর্ম বাংলায় ও ইংরেজিতে সমানভাবে ব্যবহারযোগ্য।",
+            "The whole platform works equally in Bangla and English."
+          ]
+        },
+        "s4": {
+          "h": ["যোগাযোগ", "Get in touch"],
+          "p": [
+            "পার্টনারশিপ বা মতামতের জন্য যোগাযোগ পাতা ব্যবহার করুন।",
+            "Use the contact page for partnerships or feedback."
+          ]
+        }
+      }
+    },
+    "careers": {
+      "title": ["ক্যারিয়ার", "Careers"],
+      "subtitle": ["আমাদের টিমে যোগ দিন", "Join our team"],
+      "sections": {
+        "s1": {
+          "h": ["আমরা কেমন", "How we work"],
+          "p": [
+            "ছোট টিম, বড় দায়িত্ব, ব্যবহারকারীর সমস্যা সমাধানে মনোযোগ।",
+            "A small team with big ownership, focused on real user problems."
+          ]
+        },
+        "s2": {
+          "h": ["খোলা পদ", "Open roles"],
+          "p": [
+            "এই মুহূর্তে কোনো খোলা পদ নেই। পরে আবার দেখুন।",
+            "There are no open roles right now. Please check back later."
+          ]
+        },
+        "s3": {
+          "h": ["আবেদন", "Apply"],
+          "p": [
+            "আগ্রহী হলে যোগাযোগ পাতা থেকে আমাদের লিখুন।",
+            "If you are interested, write to us through the contact page."
+          ]
+        }
+      }
+    }
+  }
+}
