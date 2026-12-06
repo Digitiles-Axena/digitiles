@@ -1,0 +1,350 @@
+import { resolveLanding } from '@/domain/access';
+import { commit, getDb, nextId, notify, writeAudit } from '../db';
+import { buildSession, encodeSession, parseSession, readCookie, writeCookie } from '../session';
+import { E, HttpError, currentUser, route, str } from '../http';
+
+const normalise = (id: string) =>
+  id
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]/g, '')
+    .replace(/^\+?880/, '0');
+
+export const authHandlers = [
+  route('get', '/auth/session', ({ request }) => {
+    const s = parseSession(readCookie(request));
+    if (!s) return { session: null };
+    if (s.expiresAt < Date.now()) throw E.expired();
+    const session = buildSession(s.userId, s.expiresAt, s.mfaPending);
+    return { session };
+  }),
+
+  route('post', '/auth/login', ({ body }) => {
+    const db = getDb();
+    const id = normalise(str(body.identifier));
+    const user = db.users.find((u) => normalise(u.email ?? '') === id || normalise(u.phone ?? '') === id);
+    if (!user || user.password !== str(body.password)) {
+      throw new HttpError(
+        401,
+        'UNAUTHENTICATED',
+        'ইমেইল/মোবাইল বা পাসওয়ার্ড সঠিক নয়।',
+        'Email/mobile or password is incorrect.',
+      );
+    }
+    const isAdmin = user.roles.some((r) => r.role === 'admin' && r.status === 'approved');
+    if (body.admin && !isAdmin) throw E.denied();
+    if (!body.admin && isAdmin)
+      throw new HttpError(
+        403,
+        'PERMISSION_DENIED',
+        'অ্যাডমিন অ্যাকাউন্ট আলাদা লগইন ব্যবহার করে।',
+        'Admin accounts use the separate admin login.',
+      );
+    if (user.status === 'suspended')
+      throw new HttpError(
+        403,
+        'PERMISSION_DENIED',
+        'এই অ্যাকাউন্ট সাসপেন্ড করা হয়েছে।',
+        'This account is suspended.',
+      );
+    const mfa = !!body.admin && db.systemConfig.mfaRequiredForAdmins;
+    const cookie = encodeSession(user.id, mfa);
+    writeCookie(cookie);
+    const p = parseSession(cookie)!;
+    writeAudit({
+      actorId: user.id,
+      actorName: user.name,
+      action: body.admin ? 'admin.login' : 'auth.login',
+      objectType: 'user',
+      objectId: user.id,
+      detail: mfa ? 'MFA step pending' : 'Signed in',
+    });
+    commit();
+    return {
+      session: buildSession(user.id, p.expiresAt, mfa),
+      redirectTo: mfa ? '/admin/mfa' : resolveLanding(user.roles, user.defaultWorkspace, user.status),
+    };
+  }),
+
+  route('post', '/auth/mfa', ({ request, body }) => {
+    const user = currentUser(request, { allowMfaPending: true });
+    if (str(body.code) !== '123456') throw E.validation('কোডটি সঠিক নয়।', 'The code is incorrect.');
+    writeCookie(encodeSession(user.id, false));
+    return { ok: true, redirectTo: '/admin' };
+  }),
+
+  route('post', '/auth/logout', ({ request }) => {
+    const s = parseSession(readCookie(request));
+    writeCookie(null);
+    if (s)
+      writeAudit({
+        actorId: s.userId,
+        actorName: s.userId,
+        action: 'auth.logout',
+        objectType: 'user',
+        objectId: s.userId,
+        detail: 'Signed out',
+      });
+    return { ok: true };
+  }),
+
+  /** Dev-only: the "Sign in as" panel. Absent in production builds (handlers only load when mocks are on). */
+  route('post', '/auth/demo-login', ({ body }) => {
+    const user = getDb().users.find((u) => u.id === str(body.userId));
+    if (!user) throw E.notFound();
+    const admin = user.roles.some((r) => r.role === 'admin');
+    const cookie = encodeSession(user.id, false);
+    writeCookie(cookie);
+    const p = parseSession(cookie)!;
+    return {
+      session: buildSession(user.id, p.expiresAt, false),
+      redirectTo: admin ? '/admin' : resolveLanding(user.roles, user.defaultWorkspace, user.status),
+    };
+  }),
+
+  /** Dev-only: force the current session to expire to show DT-211. */
+  route('post', '/auth/expire', ({ request }) => {
+    const s = parseSession(readCookie(request));
+    if (s) writeCookie(encodeSession(s.userId, false, null, Date.now() - 1000));
+    return { ok: true };
+  }),
+
+  route('post', '/auth/register', ({ body }) => {
+    const db = getDb();
+    const identifier = normalise(str(body.identifier));
+    if (
+      db.users.some((u) => normalise(u.email ?? '') === identifier || normalise(u.phone ?? '') === identifier)
+    ) {
+      throw E.conflict(
+        'এই ইমেইল/মোবাইল দিয়ে আগেই অ্যাকাউন্ট আছে।',
+        'An account already exists with this email/mobile.',
+      );
+    }
+    const role = str(body.role) as 'customer' | 'partner' | 'professional';
+    const userId = nextId('u');
+    const isEmail = identifier.includes('@');
+    db.users.push({
+      id: userId,
+      name: str(body.name),
+      email: isEmail ? identifier : undefined,
+      phone: isEmail ? undefined : identifier,
+      district: str(body.district),
+      status: 'unverified',
+      roles: [
+        {
+          role,
+          status: role === 'customer' ? 'approved' : 'pending',
+          subtype: str(body.subtype) || undefined,
+        },
+      ],
+      defaultWorkspace: role === 'customer' ? 'customer' : null,
+      createdAt: new Date().toISOString(),
+      password: str(body.password),
+    });
+    db.pendingOtp[userId] = '123456';
+    if (role !== 'customer') {
+      db.roleApplications.unshift({
+        id: nextId('ra'),
+        userId,
+        applicantName: str(body.name),
+        role,
+        subtype: str(body.subtype),
+        kind: 'initial',
+        status: 'pending',
+        profile: Object.fromEntries(
+          Object.entries((body.business as Record<string, unknown>) ?? {}).map(([k, v]) => [k, String(v)]),
+        ),
+        documents: [],
+        submittedAt: new Date().toISOString(),
+        decisions: [],
+      });
+    }
+    writeAudit({
+      actorId: userId,
+      actorName: str(body.name),
+      action: 'user.register',
+      objectType: 'user',
+      objectId: userId,
+      detail: `Registered as ${role}`,
+    });
+    commit();
+    const masked = isEmail
+      ? identifier.replace(/(.).+(@.+)/, '$1•••$2')
+      : identifier.replace(/\d(?=\d{3})/g, '•');
+    return { userId, verificationChannel: isEmail ? 'email' : 'sms', maskedTarget: masked };
+  }),
+
+  route('post', '/auth/verify-otp', ({ body }) => {
+    const db = getDb();
+    const userId = str(body.userId);
+    if (db.pendingOtp[userId] !== str(body.code))
+      throw E.validation('কোডটি সঠিক নয়। ডেমো কোড: ১২৩৪৫৬', 'Incorrect code. Demo code: 123456');
+    const user = db.users.find((u) => u.id === userId);
+    if (!user) throw E.notFound();
+    user.status = 'active';
+    delete db.pendingOtp[userId];
+    const cookie = encodeSession(user.id);
+    writeCookie(cookie);
+    if (user.roles.some((r) => r.status === 'pending')) {
+      notify(
+        user.id,
+        'verification',
+        { bn: 'আবেদন জমা হয়েছে', en: 'Application submitted' },
+        { bn: 'অ্যাডমিন রিভিউর পর জানানো হবে।', en: 'We will notify you after admin review.' },
+      );
+    }
+    commit();
+    const p = parseSession(cookie)!;
+    return {
+      session: buildSession(user.id, p.expiresAt, false),
+      redirectTo: resolveLanding(user.roles, user.defaultWorkspace, user.status),
+    };
+  }),
+
+  route('post', '/auth/forgot', () => ({ ok: true, maskedTarget: '•••@•••', demoCode: '123456' })),
+  route('post', '/auth/reset', ({ body }) => {
+    if (str(body.code) !== '123456') throw E.validation('কোডটি সঠিক নয়।', 'The code is incorrect.');
+    return { ok: true };
+  }),
+
+  route('post', '/auth/switch-workspace', ({ request, body }) => {
+    const user = currentUser(request);
+    const ws = str(body.workspace);
+    const m = user.roles.find((r) => r.role === ws);
+    if (!m || m.status !== 'approved') throw E.denied();
+    return {
+      ok: true,
+      redirectTo: { customer: '/account', partner: '/partner', professional: '/pro', admin: '/admin' }[ws],
+    };
+  }),
+
+  route('get', '/me/notifications', ({ request }) => {
+    const user = currentUser(request);
+    return {
+      items: getDb()
+        .notifications.filter((n) => n.userId === user.id)
+        .slice(0, 30),
+    };
+  }),
+  route('post', '/me/notifications/read', ({ request }) => {
+    const user = currentUser(request);
+    getDb().notifications.forEach((n) => {
+      if (n.userId === user.id) n.read = true;
+    });
+    commit();
+    return { ok: true };
+  }),
+  route('patch', '/me/profile', ({ request, body }) => {
+    const user = currentUser(request);
+    if (body.name) user.name = str(body.name);
+    if (body.district) user.district = str(body.district);
+    commit();
+    return { ok: true };
+  }),
+  route('get', '/me/addresses', ({ request }) => ({
+    items: getDb().addresses[currentUser(request).id] ?? [],
+  })),
+  route('post', '/me/addresses', ({ request, body }) => {
+    const user = currentUser(request);
+    const db = getDb();
+    const list = (db.addresses[user.id] ??= []);
+    const a = {
+      id: nextId('ad'),
+      label: str(body.label),
+      recipient: str(body.recipient),
+      phone: str(body.phone),
+      district: str(body.district),
+      area: str(body.area),
+      line: str(body.line),
+    };
+    list.push(a);
+    commit();
+    return a;
+  }),
+  route('delete', '/me/addresses/:id', ({ request, params }) => {
+    const user = currentUser(request);
+    const db = getDb();
+    db.addresses[user.id] = (db.addresses[user.id] ?? []).filter((a) => a.id !== params.id);
+    commit();
+    return { ok: true };
+  }),
+  route('get', '/me/applications', ({ request }) => ({
+    items: getDb().roleApplications.filter((a) => a.userId === currentUser(request).id),
+  })),
+  route('post', '/me/applications', ({ request, body }) => {
+    const user = currentUser(request);
+    const db = getDb();
+    const role = str(body.role) as 'partner' | 'professional';
+    const existing = user.roles.find((r) => r.role === role);
+    if (existing && existing.status !== 'rejected' && existing.status !== 'needs_info') {
+      throw E.conflict(
+        'এই রোলের জন্য আবেদন আগেই আছে।',
+        'You already have this role or an open application for it.',
+      );
+    }
+    const docIds = (body.documentIds as string[]) ?? [];
+    const app = {
+      id: nextId('ra'),
+      userId: user.id,
+      applicantName: user.name,
+      role,
+      subtype: str(body.subtype),
+      kind: 'extension' as const,
+      status: 'pending' as const,
+      profile: (body.profile as Record<string, string>) ?? {},
+      documents: docIds.map((id, i) => ({
+        id,
+        name: `document-${i + 1}.pdf`,
+        kind: 'other' as const,
+        sizeKb: 500,
+        mime: 'application/pdf',
+        uploadedAt: new Date().toISOString(),
+        scan: 'clean' as const,
+      })),
+      submittedAt: new Date().toISOString(),
+      decisions: [],
+    };
+    db.roleApplications.unshift(app);
+    if (existing) existing.status = 'pending';
+    else user.roles.push({ role, status: 'pending', subtype: str(body.subtype) });
+    writeAudit({
+      actorId: user.id,
+      actorName: user.name,
+      action: 'role_application.submit',
+      objectType: 'role_application',
+      objectId: app.id,
+      detail: `Extension to ${role}`,
+    });
+    commit();
+    return app;
+  }),
+
+  route('post', '/uploads', async ({ body }) => {
+    const name = str(body.name);
+    const size = Number(body.size ?? 0);
+    if (size > getDb().systemConfig.maxUploadMb * 1024 * 1024)
+      throw E.validation('ফাইল খুব বড়।', 'File is too large.');
+    if (/virus|eicar/i.test(name))
+      throw new HttpError(
+        422,
+        'VALIDATION',
+        'ম্যালওয়্যার স্ক্যানে ফাইলটি আটকে গেছে।',
+        'The file failed the malware scan.',
+      );
+    return { id: nextId('doc'), name, sizeKb: Math.round(size / 1024), scan: 'clean' };
+  }),
+
+  route('get', '/me/stats', ({ request }) => {
+    const user = currentUser(request);
+    const db = getDb();
+    const rfqIds = db.rfqs.filter((r) => r.customerId === user.id).map((r) => r.id);
+    return {
+      inquiries: rfqIds.length,
+      newQuotations: db.quotations.filter((q) => rfqIds.includes(q.rfqId) && q.status === 'sent').length,
+      activeOrders: db.orders.filter(
+        (o) => o.customerId === user.id && !['delivered', 'cancelled', 'refunded'].includes(o.status),
+      ).length,
+      saved: (db.saved[user.id] ?? []).length,
+    };
+  }),
+];

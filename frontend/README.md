@@ -4,20 +4,35 @@ Bengali-first marketplace for verified tiles and building materials: customers, 
 supplier, manufacturer, transport), professionals (engineer, contractor, mistri, skilled worker) and a separate,
 protected admin console. **Frontend only** — every API call is served by a typed mock API until the real backend exists.
 
-## Try it on your computer
+## Deploy to Cloudflare (Workers)
 
-You need [Node.js 18.18 or newer](https://nodejs.org) (the LTS version is fine).
+The app runs on Cloudflare Workers through the [OpenNext adapter](https://opennext.js.org/cloudflare)
+(`open-next.config.ts`, `wrangler.jsonc`). No R2 bucket, KV namespace or secret is needed: the mock API runs inside
+the Worker and demo data lives in the visitor's browser.
 
-| System  | Do this                                                                     |
-| ------- | --------------------------------------------------------------------------- |
-| Windows | Double-click **`Start-DigiTiles.bat`**                                      |
-| macOS   | Double-click **`Start-DigiTiles.command`** (first time: right-click → Open) |
-| Linux   | `./start-digitiles.sh`                                                      |
+**From the dashboard (Workers & Pages → Create → Import a repository):**
 
-The launcher creates `.env.local`, installs dependencies on the first run (a few minutes), starts the dev server and
-opens <http://localhost:3000/bn> once it answers. Close the window (or press Ctrl+C) to stop it.
+| Setting        | Value                                                        |
+| -------------- | ------------------------------------------------------------ |
+| Root directory | _(empty — repository root)_                                  |
+| Build command  | `npm run cf:build`                                           |
+| Deploy command | `npx opennextjs-cloudflare deploy`                           |
+| Worker name    | `digitiles-frontend` (must match `name` in `wrangler.jsonc`) |
 
-Manual alternative:
+Node 22 is selected by `.nvmrc`. No environment variables are required; to point at a real API set
+`NEXT_PUBLIC_API_BASE_URL` and `NEXT_PUBLIC_USE_MOCKS=false` as **build** variables (they are inlined at build time).
+
+**From your computer:**
+
+```bash
+npx wrangler login
+npm run deploy          # build + deploy
+npm run preview         # build + run locally in the Workers runtime (http://localhost:8787)
+```
+
+## Run locally
+
+You need [Node.js 20 or newer](https://nodejs.org).
 
 ```bash
 cp .env.example .env.local

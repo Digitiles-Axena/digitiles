@@ -6,3 +6,5 @@ package-lock.json
 docs/openapi.json
 src/messages/bn.json
 src/messages/en.json
+.open-next
+.wrangler
