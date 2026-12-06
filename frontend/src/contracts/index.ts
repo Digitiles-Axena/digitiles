@@ -7,3 +7,4 @@ export * from './admin';
 export * from './ai';
 export * from './partner';
 export * from './forms';
+export * from './vendor';

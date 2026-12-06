@@ -76,6 +76,10 @@ src/
   mocks/       MSW handlers + fixtures implementing the domain rules
   messages/    source/*.json holds [bn, en] pairs; bn.json / en.json are generated
   components/  ui/ (primitives), domain/, layout/, and per-area components
+  components/vendors/  Catalogues section: vendor grid, catalogue cards, page viewer (no vendor-specific code)
+vendors/       one folder per curated vendor: vendors/<slug>/vendor.json (see vendors/README.md)
+public/vendors/  catalogue page images: <slug>/<id>/p-001.jpg …
+scripts/vendors/ vendor:import — validates, places images, merges vendor.json, regenerates src/lib/vendors.ts
 design/        the Figma kit: 31 SVGs, inventory spreadsheet, flows
 docs/          inventory status, OpenAPI file, design tokens
 tests/         unit/ (Vitest) and e2e/ (Playwright)
@@ -130,9 +134,46 @@ The API contract is in `docs/openapi.json` (regenerate with `npm run openapi`): 
 | `npm run messages`                                            | Regenerate `src/messages/bn.json` and `en.json` from `src/messages/source`                                       |
 | `npm run openapi`                                             | Regenerate `docs/openapi.json`                                                                                   |
 | `npm run inventory`                                           | Print coverage of the 213-row screen inventory                                                                   |
+| `npm run vendor:import <slug> <folder> [--move]`              | Import a vendor's converted catalogues (see [Catalogues](#catalogues))                                           |
 
 To add or change copy, edit `src/messages/source/*.json` (each entry is `["বাংলা", "English"]`) and run
 `npm run messages`. `node scripts/check-messages.mjs` lists any key used in code but missing from the messages.
+
+## Catalogues
+
+**Catalogues** is a top-level nav item (desktop and mobile). `/catalogues` lists curated dealers and partners
+(`featured` vendors, sorted by `order`); `/catalogues/<slug>` shows a vendor's catalogue cards (cover, title, page
+count, **View** and **Download**) with a title search; `/catalogues/<slug>/<id>` is a simple page-by-page viewer
+(arrows, ← → keys, swipe, `?page=N` deep links, thumbnail grid). Pages are images converted from the PDFs ahead of
+time: no PDF rendering, zoom code or viewer library. Each vendor is also a verified partner of its type in the mock
+API, and its partner profile links to its catalogues.
+
+**Data layout**
+
+```
+vendors/<slug>/vendor.json                      name, partnerType, featured, order, logo, about, catalogues[]
+public/vendors/<slug>/<id>/p-001.jpg …          full pages, 1200 px wide (p-001 = cover and grid tile)
+src/lib/vendors.ts                              generated static imports (Workers have no filesystem at runtime)
+```
+
+**Add a vendor or catalogues**
+
+1. Convert each PDF to page images with Poppler's `pdftoppm` into the layout above (an input folder with
+   `converted/catalogues.csv` and one `converted/<id>/` folder per catalogue with its `p-NNN.jpg` pages).
+2. `npm run vendor:import <slug> <path-to-converted-folder>` — validates everything first, then copies the images,
+   creates or merges `vendors/<slug>/vendor.json` and regenerates `src/lib/vendors.ts`. Use `--move` for data that
+   is already committed in this repository.
+3. Reorder or retitle catalogues (and set name, logo, about, `featured`, `order`) in `vendor.json`; re-imports keep
+   these edits.
+4. Commit. Full details and options: [`vendors/README.md`](vendors/README.md).
+
+**Downloads:** `downloadUrl` currently points to Google Drive direct-download links. To self-host later (for example
+in Cloudflare R2), replace that field; an empty value hides the Download button.
+
+The tile-size (`Resolution`) column in the source CSVs is intentionally not imported or shown.
+
+**Vendors:** Probity (manufacturer) is the first vendor, with 46 catalogues. Its logo and about text are placeholders
+(`TODO` values in `vendors/probity/vendor.json`, hidden on the site) until Probity supplies them.
 
 ## Status
 
@@ -140,6 +181,8 @@ To add or change copy, edit `src/messages/source/*.json` (each entry is `["ব�
   201 in QA, 11 in development (AR surface detection and placement, AI assistant pipeline, image storage, product
   photo gallery — all need backend or engine work), 1 not started (DT-112 team/staff access, "if supported").
 - **Tests:** 68 unit tests and 42 Playwright tests (12 flows + role access + admin-link check, at two widths) pass locally.
+- **Catalogues:** new top-level section with Probity's 46 catalogues (2,323 pages) and a generic import for more
+  vendors; covered by its own unit and Playwright tests.
 - **Not done here:** no Vercel preview deployment was created; screenshot comparison against the SVGs and axe checks
   in CI are not wired yet.
 

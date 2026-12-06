@@ -80,10 +80,14 @@ export function PartnerDirectory({ type }: { type: PartnerType }) {
                           </Badge>
                         )}
                       </p>
-                      <p className="flex items-center gap-1 text-sm text-text-muted">
-                        <MapPin className="size-3.5" aria-hidden />
-                        {p.area}, {districtName(p.district, f.locale)}
-                      </p>
+                      {(p.area || p.district) && (
+                        <p className="flex items-center gap-1 text-sm text-text-muted">
+                          <MapPin className="size-3.5" aria-hidden />
+                          {[p.area, p.district && districtName(p.district, f.locale)]
+                            .filter(Boolean)
+                            .join(', ')}
+                        </p>
+                      )}
                       <Stars value={p.rating} count={p.reviewCount} />
                       {p.brands.length > 0 && (
                         <p className="text-sm text-text-muted">{p.brands.slice(0, 4).join(' • ')}</p>

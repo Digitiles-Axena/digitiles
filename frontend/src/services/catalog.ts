@@ -39,7 +39,7 @@ export const catalogService = {
 };
 
 export const directoryService = {
-  partners: (q: { type?: string; district?: string; q?: string; page?: number } = {}) =>
+  partners: (q: { type?: string; district?: string; q?: string; page?: number; pageSize?: number } = {}) =>
     api('/partners', paged(Partner), { query: q }),
   partner: (slug: string) => api(`/partners/${encodeURIComponent(slug)}`, PartnerStorefront),
   partnerContact: (id: string) =>

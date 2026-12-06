@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { MapPin } from 'lucide-react';
+import { BookOpen, MapPin } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
 import { directoryService } from '@/services/catalog';
 import { PageHeader, Section, Stars, KeyValue } from '@/components/domain/blocks';
 import { ProductCard } from '@/components/domain/product-card';
@@ -11,6 +12,8 @@ import { ContactReveal } from '@/components/directory/contact-reveal';
 import { districtName } from '@/lib/geo';
 import { formatDate, formatNumber, type AppLocale } from '@/domain/format';
 import { tx } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { vendorService } from '@/services/vendors';
 
 const DIR_HREF: Record<string, string> = {
   dealer: '/dealers',
@@ -41,6 +44,7 @@ export default async function PartnerPage({ params }: { params: Promise<{ locale
   const d = await load(slug);
   if (!d) notFound();
   const p = d.partner;
+  const vendor = vendorService.vendor(p.slug);
   return (
     <div className="container pb-20 pt-6">
       <div className="mb-6 h-32 overflow-hidden rounded-card border border-border md:h-44">
@@ -60,7 +64,12 @@ export default async function PartnerPage({ params }: { params: Promise<{ locale
         subtitle={
           <span className="inline-flex items-center gap-1">
             <MapPin className="size-4" aria-hidden />
-            {p.area}, {districtName(p.district, l)} • {t(`partnerType.${p.type}`)}
+            {[
+              [p.area, p.district && districtName(p.district, l)].filter(Boolean).join(', '),
+              t(`partnerType.${p.type}`),
+            ]
+              .filter(Boolean)
+              .join(' • ')}
           </span>
         }
         crumbs={[
@@ -68,6 +77,16 @@ export default async function PartnerPage({ params }: { params: Promise<{ locale
           { label: t(`directory.${p.type}.title`), href: DIR_HREF[p.type] },
           { label: p.name },
         ]}
+        actions={
+          vendor && vendor.catalogues.length > 0 ? (
+            <Button asChild>
+              <Link href={`/catalogues/${vendor.slug}`}>
+                <BookOpen aria-hidden />
+                {t('catalogues.viewCatalogues')}
+              </Link>
+            </Button>
+          ) : undefined
+        }
       />
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="space-y-6">

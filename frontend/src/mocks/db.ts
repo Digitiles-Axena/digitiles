@@ -246,6 +246,9 @@ export function getDb(): DB {
       const parsed = JSON.parse(raw) as DB;
       if (parsed.version === 1) {
         db = parsed;
+        // Partners added to the fixtures later (e.g. curated catalogue vendors) join saved demo data.
+        for (const p of partners)
+          if (!db.partners.some((x) => x.id === p.id)) db.partners.push(JSON.parse(JSON.stringify(p)));
         return db;
       }
     } catch {
