@@ -1,0 +1,494 @@
+{
+  "brand": {
+    "description": [
+      "যাচাইকৃত টাইলস ও নির্মাণসামগ্রীর মার্কেটপ্লেস — দাম তুলনা, কোটেশন, একই লটে ডেলিভারি।",
+      "A verified marketplace for tiles and building materials — compare prices, get quotations, single-lot delivery."
+    ],
+    "tagline": ["নির্মাণের সব সমাধান, এক জায়গায়", "Every building solution, in one place"]
+  },
+  "a11y": {
+    "bottomNav": ["নিচের নেভিগেশন", "Bottom navigation"],
+    "darkTheme": ["ডার্ক থিম চালু করুন", "Switch to dark theme"],
+    "lightTheme": ["লাইট থিম চালু করুন", "Switch to light theme"],
+    "mainNav": ["প্রধান নেভিগেশন", "Main navigation"],
+    "openMenu": ["মেনু খুলুন", "Open menu"],
+    "pagination": ["পৃষ্ঠা নেভিগেশন", "Pagination"],
+    "skip": ["মূল বিষয়বস্তুতে যান", "Skip to main content"],
+    "workspaceTop": ["ওয়ার্কস্পেস নেভিগেশন", "Workspace navigation"]
+  },
+  "actions": {
+    "add": ["যোগ করুন", "Add"],
+    "back": ["পেছনে", "Back"],
+    "cancel": ["বাতিল", "Cancel"],
+    "clear": ["মুছুন", "Clear"],
+    "clearFilters": ["ফিল্টার মুছুন", "Clear filters"],
+    "close": ["বন্ধ করুন", "Close"],
+    "continue": ["এগিয়ে যান", "Continue"],
+    "edit": ["সম্পাদনা", "Edit"],
+    "goHome": ["হোমে যান", "Go home"],
+    "next": ["পরবর্তী", "Next"],
+    "prev": ["আগের", "Previous"],
+    "remove": ["সরান", "Remove"],
+    "reset": ["রিসেট", "Reset"],
+    "retry": ["আবার চেষ্টা করুন", "Try again"],
+    "save": ["সংরক্ষণ করুন", "Save"],
+    "search": ["খুঁজুন", "Search"],
+    "submit": ["জমা দিন", "Submit"],
+    "unsave": ["সংরক্ষণ থেকে সরান", "Remove from saved"],
+    "viewAll": ["সব দেখুন", "View all"]
+  },
+  "nav": {
+    "home": ["হোম", "Home"],
+    "marketplace": ["মার্কেটপ্লেস", "Marketplace"],
+    "marketplaceMenu": ["মার্কেটপ্লেস মেনু", "Marketplace menu"],
+    "visualize": ["ভিজ্যুয়ালাইজ", "Visualize"],
+    "services": ["সার্ভিস", "Services"],
+    "guide": ["গাইড", "Guide"],
+    "pinboard": ["পিনবোর্ড", "Pinboard"],
+    "dealers": ["ডিলার", "Dealers"],
+    "professionals": ["পেশাজীবী", "Professionals"],
+    "calculator": ["ক্যালকুলেটর", "Calculator"],
+    "assistant": ["এআই সহকারী", "AI assistant"],
+    "help": ["সহায়তা", "Help"],
+    "searchTab": ["খুঁজুন", "Search"],
+    "saved": ["সংরক্ষিত", "Saved"],
+    "account": ["অ্যাকাউন্ট", "Account"],
+    "cart": ["কার্ট", "Cart"],
+    "login": ["লগইন", "Log in"],
+    "loginEnter": ["লগইন / নিবন্ধন", "Log in / Register"],
+    "logout": ["লগআউট", "Log out"],
+    "notifications": ["নোটিফিকেশন", "Notifications"],
+    "profile": ["প্রোফাইল", "Profile"],
+    "switchWorkspace": ["ওয়ার্কস্পেস বদলান", "Switch workspace"]
+  },
+  "mega": {
+    "bySpace": ["জায়গা অনুযায়ী", "By space"],
+    "byType": ["ধরন অনুযায়ী", "By type"],
+    "byDesign": ["ডিজাইন অনুযায়ী", "By design"],
+    "bySizeColour": ["সাইজ ও রং", "Size & colour"],
+    "more": ["আরও সামগ্রী", "More materials"]
+  },
+  "taxonomy": {
+    "space": {
+      "bathroom": ["বাথরুম", "Bathroom"],
+      "kitchen": ["রান্নাঘর", "Kitchen"],
+      "living": ["লিভিং রুম", "Living room"],
+      "bedroom": ["বেডরুম", "Bedroom"],
+      "balcony": ["বারান্দা", "Balcony"],
+      "rooftop": ["ছাদ", "Rooftop"],
+      "outdoor": ["বাইরের অংশ", "Outdoor"],
+      "commercial": ["বাণিজ্যিক", "Commercial"]
+    },
+    "finish": {
+      "glossy": ["গ্লসি", "Glossy"],
+      "matt": ["ম্যাট", "Matt"],
+      "satin": ["সাটিন", "Satin"],
+      "rustic": ["রাস্টিক", "Rustic"],
+      "polished": ["পলিশড", "Polished"],
+      "textured": ["টেক্সচার্ড", "Textured"],
+      "powder": ["পাউডার", "Powder"],
+      "paste": ["পেস্ট", "Paste"],
+      "plastic": ["প্লাস্টিক", "Plastic"]
+    },
+    "colour": {
+      "white": ["সাদা", "White"],
+      "grey": ["ধূসর", "Grey"],
+      "beige": ["বেইজ", "Beige"],
+      "brown": ["বাদামি", "Brown"],
+      "black": ["কালো", "Black"],
+      "blue": ["নীল", "Blue"],
+      "green": ["সবুজ", "Green"],
+      "multi": ["মিশ্র", "Multi"]
+    },
+    "design": {
+      "marble": ["মার্বেল", "Marble"],
+      "wood": ["কাঠ", "Wood"],
+      "stone": ["পাথর", "Stone"],
+      "concrete": ["কংক্রিট", "Concrete"],
+      "plain": ["প্লেইন", "Plain"],
+      "mosaic": ["মোজাইক", "Mosaic"],
+      "terrazzo": ["টেরাজো", "Terrazzo"],
+      "brick": ["ইট", "Brick"]
+    },
+    "type": {
+      "porcelain": ["পোর্সেলিন", "Porcelain"],
+      "gvt": ["জিভিটি", "GVT"],
+      "mosaic": ["মোজাইক", "Mosaic"],
+      "ceramic": ["সিরামিক", "Ceramic"],
+      "vitrified": ["ভিট্রিফায়েড", "Vitrified"]
+    },
+    "cat": {
+      "floor-tiles": ["ফ্লোর টাইলস", "Floor tiles"],
+      "wall-tiles": ["ওয়াল টাইলস", "Wall tiles"],
+      "cement-mortar": ["সিমেন্ট ও মর্টার", "Cement & mortar"],
+      "adhesive-grout": ["আঠা ও গ্রাউট", "Adhesive & grout"],
+      "sanitary-ware": ["স্যানিটারি ওয়্যার", "Sanitary ware"],
+      "stone-brick-cladding": ["স্টোন ও ব্রিক ক্ল্যাডিং", "Stone & brick cladding"],
+      "wall-panels": ["ওয়াল প্যানেল", "Wall panels"],
+      "installation-accessories": ["ইনস্টলেশন সরঞ্জাম", "Installation accessories"]
+    },
+    "size": {
+      "600": ["৬০০×৬০০ মিমি", "600×600 mm"],
+      "800": ["৮০০×৮০০ মিমি", "800×800 mm"],
+      "300600": ["৩০০×৬০০ মিমি", "300×600 mm"],
+      "6001200": ["৬০০×১২০০ মিমি", "600×1200 mm"]
+    }
+  },
+  "footer": {
+    "col": {
+      "categories": ["ক্যাটাগরি", "Categories"],
+      "services": ["সার্ভিস", "Services"],
+      "guides": ["গাইড", "Guides"],
+      "company": ["প্রতিষ্ঠান", "Company"],
+      "policies": ["নীতিমালা", "Policies"]
+    },
+    "dealers": ["ডিলার খুঁজুন", "Find dealers"],
+    "professionals": ["পেশাজীবী খুঁজুন", "Find professionals"],
+    "calculator": ["টাইলস ক্যালকুলেটর", "Tile calculator"],
+    "visualizer": ["ভিজ্যুয়ালাইজার", "Visualizer"],
+    "transport": ["ট্রান্সপোর্ট", "Transport"],
+    "guideHub": ["গাইড হাব", "Guide hub"],
+    "blog": ["ব্লগ", "Blog"],
+    "inspiration": ["অনুপ্রেরণা", "Inspiration"],
+    "faq": ["প্রশ্নোত্তর", "FAQ"],
+    "about": ["আমাদের সম্পর্কে", "About us"],
+    "careers": ["ক্যারিয়ার", "Careers"],
+    "partner": ["পার্টনার হিসেবে যোগ দিন", "Become a partner"],
+    "pro": ["পেশাজীবী হিসেবে যোগ দিন", "Join as a professional"],
+    "terms": ["শর্তাবলি", "Terms"],
+    "privacy": ["গোপনীয়তা নীতি", "Privacy policy"],
+    "contact": ["যোগাযোগ", "Contact"],
+    "contactLine": ["সহায়তা: সপ্তাহে ৭ দিন, সকাল ৯টা–রাত ৯টা", "Support: 7 days a week, 9am–9pm"],
+    "rights": ["© ডিজিটাইলস। সর্বস্বত্ব সংরক্ষিত।", "© DigiTiles. All rights reserved."],
+    "verifiedNote": [
+      "শুধু যাচাইকৃত বিক্রেতা ও পেশাজীবী তালিকাভুক্ত হন।",
+      "Only verified sellers and professionals are listed."
+    ]
+  },
+  "cookie": {
+    "title": ["কুকি", "Cookies"],
+    "body": [
+      "আমরা শুধু প্রয়োজনীয় কুকি (ভাষা, থিম, সেশন) ব্যবহার করি।",
+      "We only use essential cookies (language, theme, session)."
+    ],
+    "accept": ["ঠিক আছে", "OK"],
+    "more": ["বিস্তারিত", "Learn more"]
+  },
+  "search": {
+    "label": ["পণ্য, ব্র্যান্ড বা ডিলার খুঁজুন", "Search products, brands or dealers"],
+    "placeholder": ["যেমন: ৬০০×৬০০ ম্যাট টাইলস", "e.g. 600×600 matt tiles"],
+    "hint": [
+      "বাংলা বা ইংরেজিতে লিখুন — বানান ভুলেও খুঁজে পাবেন",
+      "Type in Bangla or English — typos are tolerated"
+    ],
+    "byImage": ["ছবি দিয়ে খুঁজুন", "Search by image"],
+    "allResults": ["“{q}”-এর সব ফলাফল", "All results for “{q}”"],
+    "kind": {
+      "product": ["পণ্য", "Product"],
+      "category": ["ক্যাটাগরি", "Category"],
+      "partner": ["ডিলার", "Dealer"],
+      "professional": ["পেশাজীবী", "Professional"],
+      "query": ["খুঁজুন", "Search"]
+    }
+  },
+  "states": {
+    "loading": ["লোড হচ্ছে…", "Loading…"],
+    "empty": ["এখানে এখনো কিছু নেই।", "Nothing here yet."],
+    "emptyTitle": ["কিছু পাওয়া যায়নি", "Nothing found"],
+    "error": ["কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।", "Something went wrong. Please try again."],
+    "errorTitle": ["ত্রুটি হয়েছে", "Something went wrong"],
+    "noResults": ["ফিল্টার বদলে বা মুছে আবার চেষ্টা করুন।", "Try changing or clearing the filters."],
+    "noResultsTitle": ["কোনো ফলাফল নেই", "No results"],
+    "denied": ["এই পাতা দেখার অনুমতি আপনার নেই।", "You do not have permission to view this page."],
+    "deniedTitle": ["প্রবেশাধিকার নেই", "Access denied"],
+    "signIn": ["চালিয়ে যেতে লগইন করুন।", "Log in to continue."],
+    "signInTitle": ["লগইন প্রয়োজন", "Login required"],
+    "notFoundTitle": ["পাওয়া যায়নি", "Not found"],
+    "offlineTitle": ["ইন্টারনেট সংযোগ নেই", "You are offline"],
+    "contractTitle": ["তথ্যের গঠন মেলেনি", "Unexpected data"]
+  },
+  "status": {
+    "pending": ["পেন্ডিং", "Pending"],
+    "approved": ["অনুমোদিত", "Approved"],
+    "rejected": ["প্রত্যাখ্যাত", "Rejected"],
+    "needs_info": ["তথ্য প্রয়োজন", "Needs info"],
+    "suspended": ["সাসপেন্ডেড", "Suspended"],
+    "draft": ["খসড়া", "Draft"],
+    "submitted": ["জমা দেওয়া", "Submitted"],
+    "in_review": ["রিভিউ চলছে", "In review"],
+    "published": ["প্রকাশিত", "Published"],
+    "needs_changes": ["সংশোধন প্রয়োজন", "Needs changes"],
+    "unpublished": ["অপ্রকাশিত", "Unpublished"],
+    "open": ["খোলা", "Open"],
+    "quoted": ["কোটেশন এসেছে", "Quoted"],
+    "accepted": ["গৃহীত", "Accepted"],
+    "closed": ["বন্ধ", "Closed"],
+    "expired": ["মেয়াদোত্তীর্ণ", "Expired"],
+    "sent": ["পাঠানো", "Sent"],
+    "superseded": ["পুরোনো সংস্করণ", "Superseded"],
+    "placed": ["অর্ডার হয়েছে", "Placed"],
+    "confirmed": ["নিশ্চিত", "Confirmed"],
+    "preparing": ["প্রস্তুত হচ্ছে", "Preparing"],
+    "picked_up": ["পিকআপ হয়েছে", "Picked up"],
+    "in_transit": ["পথে আছে", "In transit"],
+    "delivered": ["ডেলিভারি হয়েছে", "Delivered"],
+    "cancelled": ["বাতিল", "Cancelled"],
+    "return_requested": ["রিটার্ন অনুরোধ", "Return requested"],
+    "issue_open": ["সমস্যা চলমান", "Issue open"],
+    "refunded": ["রিফান্ড হয়েছে", "Refunded"],
+    "requested": ["অনুরোধ এসেছে", "Requested"],
+    "declined": ["প্রত্যাখ্যাত", "Declined"],
+    "scheduled": ["নির্ধারিত", "Scheduled"],
+    "in_progress": ["চলমান", "In progress"],
+    "completed": ["সম্পন্ন", "Completed"],
+    "reviewed": ["রিভিউ দেওয়া", "Reviewed"],
+    "active": ["সক্রিয়", "Active"],
+    "unverified": ["যাচাই হয়নি", "Unverified"],
+    "on_hold": ["স্থগিত", "On hold"],
+    "new": ["নতুন", "New"],
+    "review": ["দেখা হয়েছে", "Reviewed"],
+    "contacted": ["যোগাযোগ হয়েছে", "Contacted"],
+    "resolved": ["সমাধান হয়েছে", "Resolved"],
+    "low": ["কম", "Low"],
+    "medium": ["মাঝারি", "Medium"],
+    "high": ["বেশি", "High"],
+    "clean": ["নিরাপদ", "Clean"],
+    "infected": ["ঝুঁকিপূর্ণ", "Infected"]
+  },
+  "units": {
+    "box": ["বক্স", "box"],
+    "bag": ["ব্যাগ", "bag"],
+    "piece": ["পিস", "piece"],
+    "kg": ["কেজি", "kg"],
+    "sqft": ["বর্গফুট", "sq ft"],
+    "visit": ["ভিজিট", "visit"],
+    "day": ["দিন", "day"],
+    "project": ["প্রকল্প", "project"]
+  },
+  "slot": {
+    "morning": ["সকাল (৯–১২টা)", "Morning (9–12)"],
+    "afternoon": ["দুপুর (১২–৪টা)", "Afternoon (12–4)"],
+    "evening": ["বিকেল (৪–৭টা)", "Evening (4–7)"]
+  },
+  "days": {
+    "0": ["রবি", "Sun"],
+    "1": ["সোম", "Mon"],
+    "2": ["মঙ্গল", "Tue"],
+    "3": ["বুধ", "Wed"],
+    "4": ["বৃহঃ", "Thu"],
+    "5": ["শুক্র", "Fri"],
+    "6": ["শনি", "Sat"]
+  },
+  "workspace": {
+    "customer": ["গ্রাহক", "Customer"],
+    "partner": ["পার্টনার", "Partner"],
+    "professional": ["পেশাজীবী", "Professional"],
+    "admin": ["অ্যাডমিন", "Admin"],
+    "rail": {
+      "customer": ["অ্যাকাউন্ট", "ACCOUNT"],
+      "partner": ["পার্টনার ওয়ার্কস্পেস", "PARTNER WORKSPACE"],
+      "professional": ["পেশাজীবী ওয়ার্কস্পেস", "PRO WORKSPACE"],
+      "admin": ["অ্যাডমিন কনসোল", "ADMIN CONSOLE"]
+    }
+  },
+  "ws": {
+    "overview": ["ওভারভিউ", "Overview"],
+    "products": ["পণ্য", "Products"],
+    "inventory": ["স্টক ও লট", "Inventory & lots"],
+    "inquiries": ["ইনকোয়ারি", "Inquiries"],
+    "quotations": ["কোটেশন", "Quotations"],
+    "orders": ["অর্ডার", "Orders"],
+    "deliveries": ["ডেলিভারি", "Deliveries"],
+    "analytics": ["অ্যানালিটিক্স", "Analytics"],
+    "demand": ["চাহিদা ও স্টক ঝুঁকি", "Demand & stock risk"],
+    "profile": ["প্রোফাইল", "Profile"],
+    "settings": ["সেটিংস", "Settings"],
+    "requests": ["বুকিং অনুরোধ", "Booking requests"],
+    "projects": ["প্রকল্প", "Projects"],
+    "services": ["সার্ভিস", "Services"],
+    "portfolio": ["পোর্টফোলিও", "Portfolio"],
+    "reviews": ["রিভিউ", "Reviews"],
+    "users": ["ব্যবহারকারী", "Users"],
+    "applications": ["রোল আবেদন", "Role applications"],
+    "verification": ["যাচাই", "Verification"],
+    "moderation": ["পণ্য মডারেশন", "Product moderation"],
+    "catalog": ["ক্যাটালগ", "Catalogue"],
+    "oversight": ["আরএফকিউ ও অর্ডার", "RFQs & orders"],
+    "reports": ["রিপোর্ট", "Reports"],
+    "content": ["হোমপেজ কনটেন্ট", "Homepage content"],
+    "leads": ["কলব্যাক লিড", "Callback leads"],
+    "audit": ["অডিট লগ", "Audit log"],
+    "notifications": ["নোটিফিকেশন", "Notifications"]
+  },
+  "gateway": {
+    "reason": ["কারণ", "Reason"],
+    "pending": {
+      "title": ["{ws} আবেদন রিভিউ চলছে", "Your {ws} application is under review"],
+      "body": [
+        "যাচাই শেষ হলে আমরা জানাব। অনুমোদনের আগে {ws} ওয়ার্কস্পেস খোলা যাবে না।",
+        "We will notify you once verification is complete. The {ws} workspace opens after approval."
+      ]
+    },
+    "needs_info": {
+      "title": ["আরও তথ্য প্রয়োজন", "More information needed"],
+      "body": [
+        "আপনার {ws} আবেদনে কিছু তথ্য বা কাগজ বাকি। নিচের কারণ দেখে আবার জমা দিন।",
+        "Your {ws} application is missing information. Check the reason below and resubmit."
+      ]
+    },
+    "rejected": {
+      "title": ["{ws} আবেদন প্রত্যাখ্যাত", "{ws} application rejected"],
+      "body": [
+        "কারণ দেখে সংশোধিত তথ্যসহ আবার আবেদন করতে পারেন।",
+        "You can review the reason and apply again with corrected information."
+      ]
+    },
+    "suspended": {
+      "title": ["{ws} অ্যাক্সেস সাসপেন্ড করা হয়েছে", "{ws} access is suspended"],
+      "body": ["বিস্তারিত জানতে সহায়তা টিমের সাথে যোগাযোগ করুন।", "Contact support for details."]
+    },
+    "no_role": {
+      "title": ["{ws} ওয়ার্কস্পেস চালু নেই", "No {ws} workspace yet"],
+      "body": [
+        "এই অ্যাকাউন্টে {ws} রোল নেই। আবেদন করলে যাচাইয়ের পর চালু হবে।",
+        "This account has no {ws} role. Apply and it opens after verification."
+      ]
+    },
+    "unauthenticated": {
+      "title": ["লগইন প্রয়োজন", "Login required"],
+      "body": ["{ws} ওয়ার্কস্পেসে যেতে লগইন করুন।", "Log in to open the {ws} workspace."]
+    },
+    "step": {
+      "submitted": ["আবেদন জমা", "Application submitted"],
+      "review": ["কাগজপত্র যাচাই", "Document review"],
+      "decision": ["সিদ্ধান্ত", "Decision"]
+    },
+    "apply": {
+      "partner": ["পার্টনার হিসেবে আবেদন করুন", "Apply as a partner"],
+      "pro": ["পেশাজীবী হিসেবে আবেদন করুন", "Apply as a professional"]
+    },
+    "resubmit": ["তথ্য হালনাগাদ করে আবার জমা দিন", "Update and resubmit"]
+  },
+  "trust": {
+    "verified": ["যাচাইকৃত", "Verified"],
+    "verifiedSeller": ["যাচাইকৃত বিক্রেতা", "Verified seller"]
+  },
+  "toast": {
+    "saved": ["সংরক্ষিত হয়েছে", "Saved"],
+    "unsaved": ["সংরক্ষিত তালিকা থেকে সরানো হয়েছে", "Removed from saved"],
+    "addedToCart": ["কার্টে যোগ হয়েছে", "Added to cart"]
+  },
+  "upload": {
+    "drop": ["ফাইল টেনে আনুন বা বেছে নিন", "Drag files here or choose"],
+    "browse": ["ফাইল বেছে নিন", "Choose files"],
+    "limits": [
+      "সর্বোচ্চ {max}টি ফাইল, প্রতিটি {mb} MB পর্যন্ত (JPG, PNG, WEBP, PDF, CSV, XLSX)",
+      "Up to {max} files, {mb} MB each (JPG, PNG, WEBP, PDF, CSV, XLSX)"
+    ],
+    "badType": ["এই ধরনের ফাইল গ্রহণযোগ্য নয়।", "This file type is not accepted."],
+    "tooBig": ["ফাইলটি {mb} MB-এর বেশি।", "The file is larger than {mb} MB."],
+    "tooLarge": ["ফাইলটি অনেক বড়।", "The file is too large."],
+    "failed": ["আপলোড ব্যর্থ হয়েছে।", "Upload failed."],
+    "done": ["আপলোড হয়েছে", "Uploaded"]
+  },
+  "validation": {
+    "required": ["এই ঘরটি পূরণ করুন।", "This field is required."],
+    "identifier": ["সঠিক ইমেইল বা মোবাইল নম্বর দিন।", "Enter a valid email or mobile number."],
+    "mobile": [
+      "সঠিক বাংলাদেশি মোবাইল নম্বর দিন (০১XXXXXXXXX)।",
+      "Enter a valid Bangladeshi mobile number (01XXXXXXXXX)."
+    ],
+    "passwordMin": ["পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।", "Password must be at least 8 characters."],
+    "passwordMatch": ["পাসওয়ার্ড মেলেনি।", "Passwords do not match."],
+    "nameMin": ["নাম কমপক্ষে ২ অক্ষরের হতে হবে।", "Name must be at least 2 characters."],
+    "acceptTerms": ["শর্তাবলি গ্রহণ করতে হবে।", "You must accept the terms."],
+    "otp": ["৬ সংখ্যার কোড দিন।", "Enter the 6-digit code."],
+    "tinBin": ["৯ থেকে ১৩ সংখ্যার TIN/BIN দিন।", "Enter a 9–13 digit TIN/BIN."],
+    "positive": ["শূন্যের বেশি সংখ্যা দিন।", "Enter a number greater than zero."],
+    "tooLong": ["লেখাটি অনেক বড়।", "This text is too long."],
+    "futureDate": ["আজ বা পরের কোনো তারিখ দিন।", "Choose today or a later date."],
+    "leadRange": [
+      "সর্বোচ্চ সময় সর্বনিম্ন সময়ের চেয়ে কম হতে পারে না।",
+      "Maximum lead time cannot be less than the minimum."
+    ],
+    "documentsRequired": ["কমপক্ষে একটি কাগজ আপলোড করুন।", "Upload at least one document."],
+    "wastageMax": ["অপচয় ৪০%-এর বেশি হতে পারে না।", "Wastage cannot exceed 40%."],
+    "reviewMin": ["কমপক্ষে ১০ অক্ষর লিখুন।", "Write at least 10 characters."],
+    "reasonRequired": ["কমপক্ষে ৫ অক্ষরের কারণ লিখুন।", "Write a reason of at least 5 characters."]
+  },
+  "form": {
+    "name": ["নাম", "Name"],
+    "businessName": ["ব্যবসার নাম", "Business name"],
+    "mobile": ["মোবাইল নম্বর", "Mobile number"],
+    "email": ["ইমেইল", "Email"],
+    "identifier": ["ইমেইল বা মোবাইল", "Email or mobile"],
+    "identifierPh": ["name@example.com বা 01XXXXXXXXX", "name@example.com or 01XXXXXXXXX"],
+    "identifierHint": ["এই ঠিকানায় যাচাইকরণ কোড পাঠানো হবে।", "We will send a verification code here."],
+    "password": ["পাসওয়ার্ড", "Password"],
+    "newPassword": ["নতুন পাসওয়ার্ড", "New password"],
+    "confirmPassword": ["পাসওয়ার্ড আবার লিখুন", "Confirm password"],
+    "passwordHint": ["কমপক্ষে ৮ অক্ষর", "At least 8 characters"],
+    "district": ["জেলা", "District"],
+    "area": ["এলাকা", "Area"],
+    "choose": ["বেছে নিন", "Choose"]
+  },
+  "staged": {
+    "badge": ["শীঘ্রই আসছে", "Coming soon"]
+  },
+  "partnerType": {
+    "showroom": ["শোরুম", "Showroom"],
+    "dealer": ["ডিলার", "Dealer"],
+    "supplier": ["সাপ্লায়ার", "Supplier"],
+    "manufacturer": ["প্রস্তুতকারক", "Manufacturer"],
+    "transport": ["ট্রান্সপোর্ট পার্টনার", "Transport partner"]
+  },
+  "profession": {
+    "engineer": ["ইঞ্জিনিয়ার", "Engineer"],
+    "contractor": ["কন্ট্রাক্টর", "Contractor"],
+    "mistri": ["মিস্ত্রি", "Mistri"],
+    "skilled_worker": ["দক্ষ কর্মী", "Skilled worker"]
+  },
+  "payment": {
+    "cod": ["ক্যাশ অন ডেলিভারি", "Cash on delivery"],
+    "bank_transfer": ["ব্যাংক ট্রান্সফার", "Bank transfer"],
+    "unpaid": ["অপরিশোধিত", "Unpaid"],
+    "recorded": ["পরিশোধ রেকর্ড হয়েছে", "Payment recorded"],
+    "refunded": ["রিফান্ড হয়েছে", "Refunded"]
+  },
+  "issue": {
+    "shade_mismatch": ["শেড মিলছে না", "Shade mismatch"],
+    "breakage": ["ভাঙা টাইলস", "Breakage"],
+    "short_delivery": ["কম ডেলিভারি", "Short delivery"],
+    "cancel": ["বাতিল", "Cancellation"],
+    "return": ["রিটার্ন", "Return"],
+    "other": ["অন্যান্য", "Other"]
+  },
+  "lot": {
+    "no": ["লট নম্বর", "Lot no."],
+    "shade": ["শেড", "Shade"],
+    "caliber": ["ক্যালিবার", "Caliber"],
+    "available": ["প্রাপ্য বক্স", "Available boxes"]
+  },
+  "common": {
+    "status": ["অবস্থা", "Status"]
+  },
+  "notFound": {
+    "title": ["পাতাটি পাওয়া যায়নি", "Page not found"],
+    "body": [
+      "লিংকটি পুরোনো হতে পারে, অথবা পণ্যটি আর প্রকাশিত নেই।",
+      "The link may be old, or the item is no longer published."
+    ]
+  },
+  "callback": {
+    "title": ["কলব্যাক অনুরোধ", "Request a callback"],
+    "subtitle": [
+      "নাম ও নম্বর দিন — আমাদের টিম আপনার পছন্দের সময়ে ফোন করবে।",
+      "Leave your name and number — our team will call at your preferred time."
+    ],
+    "time": ["পছন্দের সময়", "Preferred time"],
+    "submit": ["কল ব্যাক চাই", "Call me back"],
+    "thanks": ["ধন্যবাদ!", "Thank you!"],
+    "thanksBody": ["আমরা শীঘ্রই আপনাকে ফোন করব।", "We will call you shortly."],
+    "whatsapp": ["হোয়াটসঅ্যাপে কথা বলুন", "Chat on WhatsApp"]
+  }
+}
