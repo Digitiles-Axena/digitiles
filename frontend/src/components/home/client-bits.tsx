@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
 import { AnimatePresence, motion } from 'motion/react';
-import { Camera, ImageUp, Play } from 'lucide-react';
+import { Camera, ChevronLeft, ChevronRight, ImageUp, Play } from 'lucide-react';
 import type { PromoBanner, ProductCard as Card } from '@/contracts';
 import type { z } from 'zod';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -216,6 +216,169 @@ export function TestimonialRotator({
           </figcaption>
         </figure>
       ))}
+    </div>
+  );
+}
+
+const HERO_SLIDES = [
+  {
+    id: 'h1',
+    src: '/home/tile-collection.jpg',
+    href: '/marketplace',
+    title: { bn: 'সব ধরনের টাইলসের কালেকশন', en: 'Every kind of tile, in one place' },
+    body: { bn: 'রঙ, ডিজাইন ও ফিনিশ — পাশাপাশি দেখে বেছে নিন।', en: 'Compare colours, designs and finishes side by side.' },
+  },
+  {
+    id: 'h2',
+    src: '/home/faisal-waheed-NWG-vYPZDoM-unsplash.jpg',
+    href: '/marketplace?design=mosaic',
+    title: { bn: 'নকশা করা ওয়াল টাইলস', en: 'Patterned wall tiles' },
+    body: { bn: 'রান্নাঘর ও বাথরুমের দেয়ালে নতুন রূপ দিন।', en: 'Give kitchen and bathroom walls a fresh look.' },
+  },
+  {
+    id: 'h3',
+    src: '/home/sayless-studios-pKEfp-AAdS4-unsplash.jpg',
+    href: '/visualizer',
+    title: { bn: 'আপনার ঘরে কেমন দেখাবে', en: 'See how it looks in your room' },
+    body: { bn: 'কেনার আগে ফ্লোরে টাইলস সাজিয়ে দেখুন।', en: 'Try tiles on your floor before you buy.' },
+  },
+  {
+  id: 'h4',
+  src: '/home/onur-can-elma-CQQfUVOYum4-unsplash.jpg',
+  href: '/marketplace',
+  title: {
+    bn: 'মার্বেল টাইলস',
+    en: 'Imported marble tiles'
+  },
+  body: {
+    bn: 'আপনার ঘরের জন্য সুন্দর টাইলস।',
+    en: 'Discover beautiful tiles for your home.'
+  },
+},
+];
+
+/** Swipeable photo banner for the home page. Native scroll-snap, so touch, trackpad and keyboard swiping all work. */
+export function HeroSlider() {
+  const f = useFormat();
+  const t = useTranslations();
+  const trackRef = React.useRef<HTMLDivElement>(null);
+  const [active, setActive] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
+
+  const goTo = React.useCallback((index: number, smooth = true) => {
+    const el = trackRef.current;
+    const slide = el?.children[index] as HTMLElement | undefined;
+    if (!el || !slide) return;
+    el.scrollTo({
+      left: slide.offsetLeft - (el.clientWidth - slide.clientWidth) / 2,
+      behavior: smooth ? 'smooth' : 'auto',
+    });
+  }, []);
+
+  const onScroll = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const center = el.scrollLeft + el.clientWidth / 2;
+    let best = 0;
+    let bestDist = Infinity;
+    Array.from(el.children).forEach((c, i) => {
+      const s = c as HTMLElement;
+      const d = Math.abs(s.offsetLeft + s.clientWidth / 2 - center);
+      if (d < bestDist) {
+        bestDist = d;
+        best = i;
+      }
+    });
+    setActive(best);
+  };
+
+  React.useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => goTo((active + 1) % HERO_SLIDES.length), 5000);
+    return () => clearInterval(id);
+  }, [active, paused, goTo]);
+
+  const step = (dir: 1 | -1) => goTo((active + dir + HERO_SLIDES.length) % HERO_SLIDES.length);
+
+  return (
+    <div
+      className="relative"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={f.tx({ bn: 'টাইলসের ছবি', en: 'Tile photos' })}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+    >
+      <div
+        ref={trackRef}
+        onScroll={onScroll}
+        className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 [scrollbar-width:none] md:mx-0 md:gap-4 md:px-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {HERO_SLIDES.map((s, i) => (
+          <Link
+            key={s.id}
+            href={s.href}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} / ${HERO_SLIDES.length}: ${f.tx(s.title)}`}
+            className={cn(
+              'group relative h-[240px] w-[86%] shrink-0 snap-center overflow-hidden rounded-card border border-border sm:h-[320px] md:w-[72%] lg:h-[400px]',
+              'transition-opacity duration-calm',
+              i === active ? 'opacity-100' : 'opacity-70',
+            )}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={s.src}
+              alt={f.tx(s.title)}
+              draggable={false}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <span className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/10 to-transparent" />
+            <span className="absolute inset-x-4 bottom-4 text-white md:inset-x-6 md:bottom-6">
+              <span className="block text-lg font-bold md:text-xl">{f.tx(s.title)}</span>
+              <span className="mt-1 block text-sm opacity-90">{f.tx(s.body)}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        onClick={() => step(-1)}
+        aria-label={t('actions.prev')}
+        className="absolute left-2 top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-card/90 text-text shadow-overlay hover:bg-card md:grid"
+      >
+        <ChevronLeft className="size-5" aria-hidden />
+      </button>
+      <button
+        type="button"
+        onClick={() => step(1)}
+        aria-label={t('actions.next')}
+        className="absolute right-2 top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-card/90 text-text shadow-overlay hover:bg-card md:grid"
+      >
+        <ChevronRight className="size-5" aria-hidden />
+      </button>
+
+      <div className="mt-3 flex justify-center gap-2">
+        {HERO_SLIDES.map((s, i) => (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => goTo(i)}
+            aria-label={`${i + 1} / ${HERO_SLIDES.length}`}
+            aria-current={i === active}
+            className={cn(
+              'h-2 rounded-pill transition-all duration-calm',
+              i === active ? 'w-6 bg-primary' : 'w-2 bg-border hover:bg-text-muted',
+            )}
+          />
+        ))}
+      </div>
     </div>
   );
 }
