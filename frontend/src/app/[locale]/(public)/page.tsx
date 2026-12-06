@@ -29,6 +29,7 @@ import {
   Reels,
   TestimonialRotator,
   Carousel,
+  HeroSlider,
 } from '@/components/home/client-bits';
 import { formatMoney, formatNumber, type AppLocale } from '@/domain/format';
 import { districtName } from '@/lib/geo';
@@ -77,6 +78,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const blocks: Record<string, React.ReactNode> = {
     hero: (
       <section className="pt-6 md:pt-10" key="hero">
+        <div className="mb-6">
+          <HeroSlider />
+        </div>
         <h1 className="text-[22px] md:text-2xl">{t('home.headline')}</h1>
         <p className="mt-1 text-base text-text-muted">{t('home.subline')}</p>
         <div className="mt-5 grid gap-4 lg:grid-cols-[1fr_420px]">
