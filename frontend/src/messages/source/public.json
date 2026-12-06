@@ -746,5 +746,58 @@
         }
       }
     }
+  },
+  "catalogues": {
+    "title": ["ক্যাটালগ", "Catalogues"],
+    "subtitle": [
+      "যাচাইকৃত প্রস্তুতকারক ও ডিলারদের প্রোডাক্ট ক্যাটালগ — পাতা উল্টে দেখুন বা ডাউনলোড করুন।",
+      "Product catalogues from verified manufacturers and dealers — flip through them or download."
+    ],
+    "metaDescription": [
+      "যাচাইকৃত প্রস্তুতকারক ও ডিলারদের টাইলস ক্যাটালগ দেখুন ও ডাউনলোড করুন।",
+      "View and download tile catalogues from verified manufacturers and dealers."
+    ],
+    "emptyTitle": ["এখনো কোনো ক্যাটালগ নেই", "No catalogues yet"],
+    "emptyBody": [
+      "নতুন পার্টনারের ক্যাটালগ যোগ হলে এখানে দেখা যাবে।",
+      "Catalogues from partners will appear here as they are added."
+    ],
+    "count": [
+      "{count, plural, one {{n}টি ক্যাটালগ} other {{n}টি ক্যাটালগ}}",
+      "{count, plural, one {{n} catalogue} other {{n} catalogues}}"
+    ],
+    "pages": [
+      "{count, plural, one {{n}টি পাতা} other {{n}টি পাতা}}",
+      "{count, plural, one {{n} page} other {{n} pages}}"
+    ],
+    "verified": ["যাচাইকৃত", "Verified"],
+    "view": ["দেখুন", "View"],
+    "viewTitle": ["{title} দেখুন", "View {title}"],
+    "download": ["ডাউনলোড", "Download"],
+    "downloadTitle": ["{title} ডাউনলোড করুন (নতুন ট্যাবে খুলবে)", "Download {title} (opens in a new tab)"],
+    "search": ["ক্যাটালগের নাম খুঁজুন", "Search catalogue titles"],
+    "noMatch": ["এই নামে কোনো ক্যাটালগ নেই", "No catalogue matches that title"],
+    "showing": ["{shown} / {total}টি ক্যাটালগ", "{shown} of {total} catalogues"],
+    "all": ["সব ক্যাটালগ", "All catalogues"],
+    "backTo": ["{name}-এর ক্যাটালগে ফিরুন", "Back to {name} catalogues"],
+    "viewCatalogues": ["ক্যাটালগ দেখুন", "View catalogues"],
+    "coverAlt": ["{title} — প্রচ্ছদ", "{title} — cover"],
+    "logoAlt": ["{name} লোগো", "{name} logo"],
+    "viewer": {
+      "prev": ["আগের পাতা", "Previous page"],
+      "next": ["পরের পাতা", "Next page"],
+      "counter": ["{page} / {total}", "{page} / {total}"],
+      "pageAlt": ["{title}, পাতা {page} / {total}", "{title}, page {page} of {total}"],
+      "thumbAlt": ["পাতা {page}", "Page {page}"],
+      "goTo": ["পাতা {page}-এ যান", "Go to page {page}"],
+      "grid": ["সব পাতা", "All pages"],
+      "gridOpen": ["সব পাতার ছোট ছবি দেখুন", "Show all page thumbnails"],
+      "loadError": ["এই পাতাটি লোড করা যায়নি।", "This page could not be loaded."],
+      "retry": ["আবার চেষ্টা করুন", "Try again"],
+      "hint": [
+        "তীর-বোতাম, কিবোর্ডের ← → বা সোয়াইপ করে পাতা বদলান।",
+        "Use the arrows, the ← → keys or swipe to turn pages."
+      ]
+    }
   }
 }

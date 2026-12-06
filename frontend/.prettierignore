@@ -8,3 +8,4 @@ src/messages/bn.json
 src/messages/en.json
 .open-next
 .wrangler
+public/vendors

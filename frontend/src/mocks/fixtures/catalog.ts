@@ -10,6 +10,7 @@ import type {
   Review,
 } from '@/contracts';
 import { daysAgo } from './time';
+import { withVendorPartners } from './vendor-partners';
 
 const sw = (base: string, accent: string, pattern: Swatch['pattern']): Swatch => ({ base, accent, pattern });
 
@@ -1047,7 +1048,7 @@ const partner = (
 });
 const contact = (n: string) => ({ phone: `+880 17${n}-XXXXXX`, email: `sales@${n}.example` });
 
-export const partners: Partner[] = [
+export const partners: Partner[] = withVendorPartners([
   partner({
     id: 'pa-gulshan',
     slug: 'gulshan-tiles-gallery',
@@ -1262,7 +1263,7 @@ export const partners: Partner[] = [
     swatch: sw('#EEF1F4', '#657080', 'plain'),
     ago: 3,
   }),
-];
+]);
 
 const svc = (
   id: string,

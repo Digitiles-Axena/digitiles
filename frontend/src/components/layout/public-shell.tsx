@@ -24,6 +24,7 @@ const NAV = [
   { key: 'services', href: '/services' },
   { key: 'guide', href: '/guide' },
   { key: 'pinboard', href: '/pinboard' },
+  { key: 'catalogues', href: '/catalogues' },
 ] as const;
 
 const MEGA: { key: string; links: { key: string; href: string }[] }[] = [
@@ -238,9 +239,13 @@ function MobileDrawer() {
             <Link
               key={n.key}
               href={n.href}
+              aria-current={
+                (n.href === '/' ? pathname === '/' : pathname.startsWith(n.href)) ? 'page' : undefined
+              }
               className={cn(
                 'flex min-h-[44px] items-center rounded-ctl px-3 text-base hover:bg-fill-subtle',
-                pathname === n.href && 'bg-primary-tint font-semibold text-primary-on-tint',
+                (n.href === '/' ? pathname === '/' : pathname.startsWith(n.href)) &&
+                  'bg-primary-tint font-semibold text-primary-on-tint',
               )}
             >
               {t(`nav.${n.key}` as 'nav.home')}

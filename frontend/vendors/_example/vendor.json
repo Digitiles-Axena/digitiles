@@ -1,0 +1,18 @@
+{
+  "name": "Example",
+  "partnerType": "manufacturer",
+  "featured": false,
+  "order": 100,
+  "logo": "TODO: add /vendors/_example/logo.png (or .svg) and put its path here",
+  "about": "TODO: short company description supplied by the vendor",
+  "catalogues": [
+    {
+      "id": "sample-catalogue",
+      "title": "Sample Catalogue",
+      "downloadUrl": "https://example.com/sample-catalogue.pdf",
+      "pages": 3,
+      "pageWidth": 600,
+      "pageHeight": 848
+    }
+  ]
+}

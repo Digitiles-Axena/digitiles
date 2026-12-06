@@ -195,6 +195,7 @@
   "services": "Services",
   "guide": "Guide",
   "pinboard": "Pinboard",
+  "catalogues": "Catalogues",
   "dealers": "Dealers",
   "professionals": "Professionals",
   "calculator": "Calculator",
@@ -1510,6 +1511,41 @@
      "p": "If you are interested, write to us through the contact page."
     }
    }
+  }
+ },
+ "catalogues": {
+  "title": "Catalogues",
+  "subtitle": "Product catalogues from verified manufacturers and dealers — flip through them or download.",
+  "metaDescription": "View and download tile catalogues from verified manufacturers and dealers.",
+  "emptyTitle": "No catalogues yet",
+  "emptyBody": "Catalogues from partners will appear here as they are added.",
+  "count": "{count, plural, one {{n} catalogue} other {{n} catalogues}}",
+  "pages": "{count, plural, one {{n} page} other {{n} pages}}",
+  "verified": "Verified",
+  "view": "View",
+  "viewTitle": "View {title}",
+  "download": "Download",
+  "downloadTitle": "Download {title} (opens in a new tab)",
+  "search": "Search catalogue titles",
+  "noMatch": "No catalogue matches that title",
+  "showing": "{shown} of {total} catalogues",
+  "all": "All catalogues",
+  "backTo": "Back to {name} catalogues",
+  "viewCatalogues": "View catalogues",
+  "coverAlt": "{title} — cover",
+  "logoAlt": "{name} logo",
+  "viewer": {
+   "prev": "Previous page",
+   "next": "Next page",
+   "counter": "{page} / {total}",
+   "pageAlt": "{title}, page {page} of {total}",
+   "thumbAlt": "Page {page}",
+   "goTo": "Go to page {page}",
+   "grid": "All pages",
+   "gridOpen": "Show all page thumbnails",
+   "loadError": "This page could not be loaded.",
+   "retry": "Try again",
+   "hint": "Use the arrows, the ← → keys or swipe to turn pages."
   }
  },
  "pro": {
