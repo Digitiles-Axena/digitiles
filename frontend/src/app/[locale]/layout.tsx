@@ -39,7 +39,13 @@ export async function generateMetadata({
     description: t('brand.description'),
     alternates: { languages: { bn: '/bn', en: '/en', 'x-default': '/bn' } },
     openGraph: { siteName: 'DigiTiles', locale: locale === 'bn' ? 'bn_BD' : 'en_BD', type: 'website' },
-    icons: { icon: '/favicon.svg' },
+    icons: {
+      icon: [
+        { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
+        { url: '/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
+      ],
+      apple: '/brand/icon-192.png',
+    },
   };
 }
 export const viewport: Viewport = { themeColor: '#F7F6F2', width: 'device-width', initialScale: 1 };
