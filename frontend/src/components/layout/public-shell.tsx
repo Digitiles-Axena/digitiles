@@ -172,7 +172,7 @@ export function PublicHeader() {
       </a>
       <div className="container flex h-[60px] items-center gap-3 md:h-header">
         <MobileDrawer />
-        <Logo />
+        <Logo priority />
         <nav
           aria-label={t('a11y.mainNav')}
           className="ml-6 hidden flex-1 items-center justify-center gap-1 lg:flex xl:gap-4"
