@@ -1,4 +1,5 @@
 'use client';
+import { dealerLogo } from '@/lib/dealer-logos';
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
 import { MapPin, Truck } from 'lucide-react';
@@ -68,9 +69,16 @@ export function PartnerDirectory({ type }: { type: PartnerType }) {
                     href={`/dealers/${p.slug}`}
                     className="card block overflow-hidden hover:border-primary"
                   >
-                    <div className="h-20">
-                      <TileSwatch swatch={p.swatch} seed={p.id} />
-                    </div>
+                    {dealerLogo(p.id) ? (
+                      <div className="h-32 border-b border-border bg-white p-3">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={dealerLogo(p.id)!} alt="" className="size-full object-contain" />
+                      </div>
+                    ) : (
+                      <div className="h-20">
+                        <TileSwatch swatch={p.swatch} seed={p.id} />
+                      </div>
+                    )}
                     <div className="space-y-1.5 p-4">
                       <p className="flex flex-wrap items-center gap-2 font-semibold">
                         {p.name}

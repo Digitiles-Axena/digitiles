@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { dealerLogo } from '@/lib/dealer-logos';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BookOpen, MapPin } from 'lucide-react';
@@ -47,9 +48,16 @@ export default async function PartnerPage({ params }: { params: Promise<{ locale
   const vendor = vendorService.vendor(p.slug);
   return (
     <div className="container pb-20 pt-6">
-      <div className="mb-6 h-32 overflow-hidden rounded-card border border-border md:h-44">
-        <TileSwatch swatch={p.swatch} seed={p.id} tileSize={80} />
-      </div>
+      {dealerLogo(p.id) ? (
+        <div className="mb-6 h-40 rounded-card border border-border bg-white p-4 md:h-52">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={dealerLogo(p.id)!} alt="" className="size-full object-contain" />
+        </div>
+      ) : (
+        <div className="mb-6 h-32 overflow-hidden rounded-card border border-border md:h-44">
+          <TileSwatch swatch={p.swatch} seed={p.id} tileSize={80} />
+        </div>
+      )}
       <PageHeader
         title={
           <span className="flex flex-wrap items-center gap-2">
