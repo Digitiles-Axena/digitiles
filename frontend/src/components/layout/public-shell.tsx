@@ -350,11 +350,11 @@ export function Footer() {
   ];
   return (
     <footer className="mt-10 border-t border-border bg-card pb-20 md:pb-0">
-      <div className="container grid gap-8 py-10 md:grid-cols-6">
+      <div className="container grid gap-8 py-10 md:grid-cols-3 lg:grid-cols-6">
         <div className="md:col-span-1">
           <Logo />
           <p className="mt-3 text-sm text-text-muted">{t('footer.verifiedNote')}</p>
-          <div className="mt-3 flex gap-2 text-sm">
+          <div className="mt-3 grid w-fit grid-cols-2 gap-2 text-center text-sm">
             {['Facebook', 'YouTube', 'Instagram', 'LinkedIn'].map((s) => (
               <span key={s} className="rounded-pill bg-fill-subtle px-2.5 py-1 text-2xs text-text-muted">
                 {s}
