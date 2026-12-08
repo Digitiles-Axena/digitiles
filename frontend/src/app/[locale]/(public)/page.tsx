@@ -37,6 +37,18 @@ import { tx } from '@/lib/utils';
 
 export const revalidate = 60;
 
+// Photos in public/categories/<slug>.jpg; other categories fall back to a swatch.
+const CATEGORY_IMAGES = new Set([
+  'floor-tiles',
+  'wall-tiles',
+  'cement-mortar',
+  'adhesive-grout',
+  'sanitary-ware',
+  'stone-brick-cladding',
+  'wall-panels',
+  'installation-accessories',
+]);
+
 export async function generateMetadata({
   params,
 }: {
@@ -135,12 +147,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
           {(categories?.items ?? []).map((c) => (
             <Link key={c.id} href={`/marketplace?category=${c.slug}`} className="card group overflow-hidden">
-              <div className="h-20 overflow-hidden">
-                <TileSwatch
-                  swatch={c.swatch}
-                  seed={c.id}
-                  className="transition-transform group-hover:scale-105"
-                />
+              <div className="aspect-[4/3] overflow-hidden">
+                {CATEGORY_IMAGES.has(c.slug) ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={`/categories/${c.slug}.jpg`}
+                    alt=""
+                    width={480}
+                    height={360}
+                    loading="lazy"
+                    className="size-full object-cover transition-transform group-hover:scale-105"
+                  />
+                ) : (
+                  <TileSwatch
+                    swatch={c.swatch}
+                    seed={c.id}
+                    className="transition-transform group-hover:scale-105"
+                  />
+                )}
               </div>
               <p className="p-2.5 text-sm font-semibold">{tx(c.name, l)}</p>
             </Link>
