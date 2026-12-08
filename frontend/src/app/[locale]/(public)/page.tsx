@@ -541,8 +541,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     ),
     ai: (
       <Section key="ai" title={t('home.sections.ai')}>
-        <div className="card flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:p-8">
-          <div>
+        <div className="card flex flex-col items-center gap-4 p-5 text-center md:flex-row md:gap-8 md:p-8 md:text-left">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/ai-assistant.webp"
+            alt=""
+            width={361}
+            height={480}
+            loading="lazy"
+            className="h-40 w-auto shrink-0 md:h-48"
+          />
+          <div className="md:flex-1">
             <Badge tone="primary">{t('ai.beta')}</Badge>
             <p className="mt-2 text-base">{t('home.aiBody')}</p>
           </div>

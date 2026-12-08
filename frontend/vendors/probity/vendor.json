@@ -3,7 +3,7 @@
   "partnerType": "manufacturer",
   "featured": true,
   "order": 1,
-  "logo": "TODO: add the Probity logo as public/vendors/probity/logo.png (or .svg) and set this to /vendors/probity/logo.png",
+  "logo": "/vendors/probity/logo.png",
   "about": "TODO: short Probity company description (to be supplied by Probity)",
   "catalogues": [
     {

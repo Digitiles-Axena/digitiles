@@ -22,7 +22,7 @@ export function VendorGrid({ vendors }: { vendors: VendorWithSlug[] }) {
             href={`/catalogues/${v.slug}`}
             className="card flex items-center gap-4 p-4 transition-colors hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <VendorLogo vendor={v} alt={t('catalogues.logoAlt', { name: v.name })} />
+            <VendorLogo vendor={v} alt={t('catalogues.logoAlt', { name: v.name })} size={88} />
             <span className="min-w-0 space-y-1">
               <span className="flex flex-wrap items-center gap-2 text-md font-bold">
                 {v.name}

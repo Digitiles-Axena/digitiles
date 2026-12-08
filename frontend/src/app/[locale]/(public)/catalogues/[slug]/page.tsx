@@ -43,7 +43,7 @@ export default async function VendorCataloguesPage({
       <PageHeader
         title={
           <span className="flex flex-wrap items-center gap-3">
-            <VendorLogo vendor={v} alt={t('catalogues.logoAlt', { name: v.name })} size={48} />
+            <VendorLogo vendor={v} alt={t('catalogues.logoAlt', { name: v.name })} size={72} />
             {v.name}
             <Badge tone="verified" icon>
               {t('catalogues.verified')}
