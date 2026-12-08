@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { catalogService, directoryService } from '@/services/catalog';
 import { ApiError } from '@/services/http';
 import { TileSwatch } from '@/components/domain/tile-swatch';
+import { productPhoto } from '@/lib/product-photos';
 import { PageHeader, KeyValue, Section, Stars } from '@/components/domain/blocks';
 import { ProductCard } from '@/components/domain/product-card';
 import { Badge } from '@/components/ui/badge';
@@ -50,6 +51,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const d = await load(slug);
   if (!d) notFound();
   const p = d.product;
+  const photo = productPhoto(p.id);
   const v = p.variants[0];
   const reviews = await directoryService.reviews('product', p.id).catch(() => ({ items: [] }));
   // JSON-LD only for verified (public) products — this page 404s for anything else.
@@ -94,10 +96,21 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
         <div className="space-y-6">
           <div className="grid gap-3 sm:grid-cols-[1fr_120px]">
             <div className="h-72 overflow-hidden rounded-card border border-border md:h-96">
-              <TileSwatch swatch={p.swatch} seed={p.id} label={tx(p.name, l)} tileSize={90} />
+              {photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={photo} alt={tx(p.name, l)} className="size-full object-cover" />
+              ) : (
+                <TileSwatch swatch={p.swatch} seed={p.id} label={tx(p.name, l)} tileSize={90} />
+              )}
             </div>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-1">
-              {[30, 60, 140].map((z) => (
+              {photo && (
+                <div className="h-20 overflow-hidden rounded-ctl border border-border sm:h-[7.5rem]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photo} alt="" loading="lazy" className="size-full object-cover" />
+                </div>
+              )}
+              {(photo ? [60, 140] : [30, 60, 140]).map((z) => (
                 <div key={z} className="h-20 overflow-hidden rounded-ctl border border-border sm:h-[7.5rem]">
                   <TileSwatch swatch={p.swatch} seed={`${p.id}-${z}`} tileSize={z} />
                 </div>

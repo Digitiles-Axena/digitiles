@@ -8,6 +8,7 @@ import { Link } from '@/i18n/navigation';
 import { PageHeader } from '@/components/domain/blocks';
 import { EmptyState, GridSkeleton, Query, SignInRequired } from '@/components/domain/states';
 import { TileSwatch } from '@/components/domain/tile-swatch';
+import { productPhoto } from '@/lib/product-photos';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
@@ -51,7 +52,12 @@ export default function PinboardPage() {
                 <li key={x.id} className="card overflow-hidden">
                   <Link href={x.href}>
                     <div className="h-32">
-                      <TileSwatch swatch={x.swatch} seed={x.refId} />
+                      {x.kind === 'product' && productPhoto(x.refId) ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={productPhoto(x.refId)!} alt="" className="size-full object-cover" />
+                      ) : (
+                        <TileSwatch swatch={x.swatch} seed={x.refId} />
+                      )}
                     </div>
                   </Link>
                   <div className="space-y-1 p-3">

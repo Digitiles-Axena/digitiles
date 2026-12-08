@@ -11,15 +11,14 @@ import { useSession } from '@/hooks/use-session';
 import { useToast } from '@/components/ui/feedback';
 import { TileSwatch } from './tile-swatch';
 import { cn } from '@/lib/utils';
-
-// Photos in public/products/<id>.jpg; other products fall back to a swatch.
-const PRODUCT_IMAGES = new Set(['pr-alpine', 'pr-greymortar', 'pr-woodgrain', 'pr-archmatt']);
+import { productPhoto } from '@/lib/product-photos';
 
 /** Figma 01/02 card: size, brand, name, verified seller + stock note, coverage line, BDT price, কোটেশন চান, save heart. */
 export function ProductCard({ p, layout = 'grid' }: { p: Card; layout?: 'grid' | 'list' }) {
   const t = useTranslations();
   const f = useFormat();
   const unitKey = `units.${p.unit}` as 'units.box';
+  const photo = productPhoto(p.id);
   return (
     <motion.article
       layout="position"
@@ -36,10 +35,10 @@ export function ProductCard({ p, layout = 'grid' }: { p: Card; layout?: 'grid' |
         )}
         aria-label={f.tx(p.name)}
       >
-        {PRODUCT_IMAGES.has(p.id) ? (
+        {photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={`/products/${p.id}.jpg`}
+            src={photo}
             alt=""
             loading="lazy"
             className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105"
