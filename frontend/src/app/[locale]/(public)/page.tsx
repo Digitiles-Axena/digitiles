@@ -257,19 +257,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     design_colour: (
       <Section key="design_colour" title={t('home.sections.design_colour')}>
         <Carousel label={t('home.sections.design_colour')}>
-          {(
-            [
-              ['marble', '#F1EFEA', 'marble'],
-              ['wood', '#8B4A1E', 'wood'],
-              ['stone', '#4A4F57', 'stone'],
-              ['concrete', '#9A9EA3', 'concrete'],
-              ['terrazzo', '#E8E3DA', 'terrazzo'],
-              ['mosaic', '#5FA8B8', 'mosaic'],
-            ] as const
-          ).map(([d, c, p]) => (
+          {(['marble', 'wood', 'stone', 'concrete', 'terrazzo', 'mosaic'] as const).map((d) => (
             <Link key={d} href={`/marketplace?design=${d}`} className="card w-36 shrink-0 overflow-hidden">
               <div className="h-24">
-                <TileSwatch swatch={{ base: c, accent: '#6A6A6A', pattern: p }} seed={d} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/designs/${d}.jpg`}
+                  alt=""
+                  width={432}
+                  height={288}
+                  loading="lazy"
+                  className="size-full object-cover"
+                />
               </div>
               <p className="p-2.5 text-sm font-semibold">{t(`taxonomy.design.${d}`)}</p>
             </Link>
