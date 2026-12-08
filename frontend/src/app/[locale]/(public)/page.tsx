@@ -63,6 +63,8 @@ export async function generateMetadata({
   };
 }
 
+const GUIDE_IMAGES = new Set(['how-many-boxes', 'shade-and-caliber', 'tile-over-tile', 'bathroom-anti-skid']);
+
 const safe = async <T,>(p: Promise<T>): Promise<T | null> => p.catch(() => null);
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -568,8 +570,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="grid gap-3 md:grid-cols-4">
           {(posts?.items ?? []).slice(0, 4).map((p) => (
             <Link key={p.id} href={`/guide/${p.slug}`} className="card overflow-hidden hover:border-primary">
-              <div className="h-24">
-                <TileSwatch swatch={p.swatch} seed={p.id} />
+              <div className="aspect-video">
+                {GUIDE_IMAGES.has(p.slug) ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={`/guides/${p.slug}.jpg`}
+                    alt=""
+                    width={640}
+                    height={360}
+                    loading="lazy"
+                    className="size-full object-cover"
+                  />
+                ) : (
+                  <TileSwatch swatch={p.swatch} seed={p.id} />
+                )}
               </div>
               <div className="p-4">
                 <p className="font-semibold">{tx(p.title, l)}</p>
