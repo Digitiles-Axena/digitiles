@@ -92,15 +92,16 @@ export function ImageSearchTeaser() {
         </div>
       </div>
       <div className="grid grid-cols-3 gap-2" aria-hidden>
-        {['#F1EFEA', '#8B4A1E', '#5FA8B8', '#4A4F57', '#E8E3DA', '#A0563F'].map((c, i) => (
-          <div key={c} className="h-20 overflow-hidden rounded-ctl md:h-24">
-            <TileSwatch
-              swatch={{
-                base: c,
-                accent: i % 2 ? '#2F343B' : '#9C978E',
-                pattern: (['marble', 'wood', 'mosaic', 'stone', 'terrazzo', 'brick'] as const)[i],
-              }}
-              seed={c}
+        {[1, 2, 3, 4, 5, 6].map((n) => (
+          <div key={n} className="h-24 overflow-hidden rounded-ctl md:h-32">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/photo-match/${n}.jpg`}
+              alt=""
+              width={480}
+              height={320}
+              loading="lazy"
+              className="size-full object-cover"
             />
           </div>
         ))}
@@ -226,7 +227,10 @@ const HERO_SLIDES = [
     src: '/home/tile-collection.jpg',
     href: '/marketplace',
     title: { bn: 'সব ধরনের টাইলসের কালেকশন', en: 'Every kind of tile, in one place' },
-    body: { bn: 'রঙ, ডিজাইন ও ফিনিশ — পাশাপাশি দেখে বেছে নিন।', en: 'Compare colours, designs and finishes side by side.' },
+    body: {
+      bn: 'রঙ, ডিজাইন ও ফিনিশ — পাশাপাশি দেখে বেছে নিন।',
+      en: 'Compare colours, designs and finishes side by side.',
+    },
   },
   {
     id: 'h2',
@@ -243,18 +247,18 @@ const HERO_SLIDES = [
     body: { bn: 'কেনার আগে ফ্লোরে টাইলস সাজিয়ে দেখুন।', en: 'Try tiles on your floor before you buy.' },
   },
   {
-  id: 'h4',
-  src: '/home/onur-can-elma-CQQfUVOYum4-unsplash.jpg',
-  href: '/marketplace',
-  title: {
-    bn: 'মার্বেল টাইলস',
-    en: 'Imported marble tiles'
+    id: 'h4',
+    src: '/home/onur-can-elma-CQQfUVOYum4-unsplash.jpg',
+    href: '/marketplace',
+    title: {
+      bn: 'মার্বেল টাইলস',
+      en: 'Imported marble tiles',
+    },
+    body: {
+      bn: 'আপনার ঘরের জন্য সুন্দর টাইলস।',
+      en: 'Discover beautiful tiles for your home.',
+    },
   },
-  body: {
-    bn: 'আপনার ঘরের জন্য সুন্দর টাইলস।',
-    en: 'Discover beautiful tiles for your home.'
-  },
-},
 ];
 
 /** Swipeable photo banner for the home page. Native scroll-snap, so touch, trackpad and keyboard swiping all work. */
