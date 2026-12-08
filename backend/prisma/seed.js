@@ -9,6 +9,13 @@ const roles = [
   { name: 'ADMIN', description: 'Platform administrator' },
 ];
 
+const categories = [
+  { name: 'Floor Tiles', description: 'Tiles for floors, indoor and outdoor' },
+  { name: 'Wall Tiles', description: 'Tiles for walls, kitchens and bathrooms' },
+  { name: 'Sanitary Ware', description: 'Basins, toilets, faucets and bathroom fittings' },
+  { name: 'Adhesive & Grout', description: 'Tile adhesives, grouts and related materials' },
+];
+
 async function main() {
   for (const role of roles) {
     await prisma.role.upsert({
@@ -18,6 +25,15 @@ async function main() {
     });
   }
   console.log('Roles seeded');
+
+  for (const category of categories) {
+    await prisma.category.upsert({
+      where: { name: category.name },
+      update: { description: category.description },
+      create: category,
+    });
+  }
+  console.log('Categories seeded');
 }
 
 main()
