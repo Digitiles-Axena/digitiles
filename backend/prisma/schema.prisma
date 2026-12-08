@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleAssignmentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  userRoles        UserRole[]
+  roleApplications RoleApplication[] @relation("ApplicantUser")
+  reviewedRoleApps RoleApplication[] @relation("ReviewerUser")
+
+  @@map("users")
+}
+
+model Role {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String?
+
+  userRoles        UserRole[]
+  roleApplications RoleApplication[]
+
+  @@map("roles")
+}
+
+model UserRole {
+  id        Int                  @id @default(autoincrement())
+  userId    Int                  @map("user_id")
+  roleId    Int                  @map("role_id")
+  status    RoleAssignmentStatus @default(PENDING)
+  isDefault Boolean              @default(false) @map("is_default")
+  createdAt DateTime             @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id])
+
+  @@unique([userId, roleId])
+  @@map("user_roles")
+}
+
+model RoleApplication {
+  id            Int                  @id @default(autoincrement())
+  userId        Int                  @map("user_id")
+  appliedRoleId Int                  @map("applied_role_id")
+  status        RoleAssignmentStatus @default(PENDING)
+  note          String?
+  appliedAt     DateTime             @default(now()) @map("applied_at")
+  reviewedById  Int?                 @map("reviewed_by_id")
+  reviewedAt    DateTime?            @map("reviewed_at")
+
+  user      User  @relation("ApplicantUser", fields: [userId], references: [id], onDelete: Cascade)
+  reviewer  User? @relation("ReviewerUser", fields: [reviewedById], references: [id])
+  appliedRole Role @relation(fields: [appliedRoleId], references: [id])
+
+  @@map("role_applications")
+}
