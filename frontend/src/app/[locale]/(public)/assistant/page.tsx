@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
 import { useMutation } from '@tanstack/react-query';
-import { Send, Sparkles } from 'lucide-react';
+import { Send } from 'lucide-react';
 import type { AiAnswer } from '@/contracts';
 import { aiService } from '@/services/content';
 import { useFormat } from '@/hooks/use-format';
@@ -38,7 +38,8 @@ export default function AssistantPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-2">
-            <Sparkles className="size-6 text-primary" aria-hidden />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/ai-assistant.webp" alt="" width={361} height={480} className="h-16 w-auto" />
             {t('ai.title')}
             <Badge tone="primary">{t('ai.beta')}</Badge>
           </span>
