@@ -12,6 +12,9 @@ import { useToast } from '@/components/ui/feedback';
 import { TileSwatch } from './tile-swatch';
 import { cn } from '@/lib/utils';
 
+// Photos in public/products/<id>.jpg; other products fall back to a swatch.
+const PRODUCT_IMAGES = new Set(['pr-alpine', 'pr-greymortar', 'pr-woodgrain', 'pr-archmatt']);
+
 /** Figma 01/02 card: size, brand, name, verified seller + stock note, coverage line, BDT price, কোটেশন চান, save heart. */
 export function ProductCard({ p, layout = 'grid' }: { p: Card; layout?: 'grid' | 'list' }) {
   const t = useTranslations();
@@ -33,11 +36,21 @@ export function ProductCard({ p, layout = 'grid' }: { p: Card; layout?: 'grid' |
         )}
         aria-label={f.tx(p.name)}
       >
-        <TileSwatch
-          swatch={p.swatch}
-          seed={p.id}
-          className="transition-transform duration-300 group-hover:scale-105"
-        />
+        {PRODUCT_IMAGES.has(p.id) ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={`/products/${p.id}.jpg`}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <TileSwatch
+            swatch={p.swatch}
+            seed={p.id}
+            className="transition-transform duration-300 group-hover:scale-105"
+          />
+        )}
         <span className="absolute left-2.5 top-2.5 rounded-pill bg-card/95 px-2.5 py-1 text-xs font-semibold text-text">
           {f.digits(p.size)}
         </span>
