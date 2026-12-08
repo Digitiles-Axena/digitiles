@@ -366,14 +366,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               href={m === 'ar' ? '/visualizer/ar' : `/visualizer?mode=${m}`}
               className="card group overflow-hidden"
             >
-              <div className="relative h-36">
-                <TileSwatch
-                  swatch={{
-                    base: m === '2d' ? '#E6E2DA' : m === '3d' ? '#C49A6C' : '#5FA8B8',
-                    accent: '#6A6A6A',
-                    pattern: m === '2d' ? 'marble' : m === '3d' ? 'wood' : 'mosaic',
-                  }}
-                  seed={m}
+              <div className="relative aspect-video overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/visualizer/${m}.jpg`}
+                  alt=""
+                  width={960}
+                  height={540}
+                  loading="lazy"
+                  className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 <span className="absolute left-3 top-3 rounded-pill bg-card px-3 py-1 text-sm font-bold">
                   {m.toUpperCase()}
