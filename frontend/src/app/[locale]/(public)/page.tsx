@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { dealerLogo } from '@/lib/dealer-logos';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import {
   ArrowRight,
@@ -434,9 +435,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <Carousel label={t('home.sections.dealers')}>
           {(dealers?.items ?? []).map((d) => (
             <Link key={d.id} href={`/dealers/${d.slug}`} className="card w-64 shrink-0 overflow-hidden">
-              <div className="h-20">
-                <TileSwatch swatch={d.swatch} seed={d.id} />
-              </div>
+              {dealerLogo(d.id) ? (
+                <div className="h-32 border-b border-border bg-white p-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={dealerLogo(d.id)!} alt="" className="size-full object-contain" />
+                </div>
+              ) : (
+                <div className="h-20">
+                  <TileSwatch swatch={d.swatch} seed={d.id} />
+                </div>
+              )}
               <div className="p-4">
                 <p className="font-semibold">{d.name}</p>
                 <p className="text-sm text-text-muted">
