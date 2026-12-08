@@ -202,25 +202,29 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {(
             [
-              ['bathroom', '#5FA8B8', 'mosaic'],
-              ['kitchen', '#FBFBFA', 'ceramic'],
-              ['living', '#F1EFEA', 'marble'],
-              ['bedroom', '#C49A6C', 'wood'],
-              ['balcony', '#4A4F57', 'stone'],
-              ['rooftop', '#9A9EA3', 'concrete'],
-              ['outdoor', '#A0563F', 'brick'],
-              ['commercial', '#E8E3DA', 'terrazzo'],
+              'bathroom',
+              'kitchen',
+              'living',
+              'bedroom',
+              'balcony',
+              'rooftop',
+              'outdoor',
+              'commercial',
             ] as const
-          ).map(([s, c, p]) => (
+          ).map((s) => (
             <Link
               key={s}
               href={`/marketplace?space=${s}`}
               className="group relative h-28 overflow-hidden rounded-card border border-border md:h-36"
             >
-              <TileSwatch
-                swatch={{ base: c, accent: '#2F343B', pattern: p }}
-                seed={s}
-                className="transition-transform duration-300 group-hover:scale-105"
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/spaces/${s}.jpg`}
+                alt=""
+                width={720}
+                height={405}
+                loading="lazy"
+                className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/75 to-transparent p-3 text-base font-semibold text-white">
                 {t(`taxonomy.space.${s}`)}
