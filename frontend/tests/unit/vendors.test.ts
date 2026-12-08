@@ -122,9 +122,9 @@ describe('vendor contract', () => {
     expect(p.catalogues).toHaveLength(46);
     expect(new Set(p.catalogues.map((c) => c.title.toLowerCase())).size).toBe(46);
     expect(p.catalogues.reduce((s, c) => s + c.pages, 0)).toBe(2323);
-    // Placeholders are hidden from visitors.
-    expect(isPlaceholder(p.logo)).toBe(true);
-    expect(vendorLogo(p)).toBeNull();
+    // The logo is set; the about text is still a hidden placeholder.
+    expect(isPlaceholder(p.logo)).toBe(false);
+    expect(vendorLogo(p)).toBe('/vendors/probity/logo.png');
     expect(vendorAbout(p, 'en')).toBe('');
   });
   it('rejects bad ids, non-https downloads, empty titles and duplicate titles', () => {
