@@ -8,6 +8,7 @@ import { useFormat } from '@/hooks/use-format';
 import { PageHeader } from '@/components/domain/blocks';
 import { EmptyState, ListSkeleton } from '@/components/domain/states';
 import { TileSwatch } from '@/components/domain/tile-swatch';
+import { productPhoto } from '@/lib/product-photos';
 import { Button } from '@/components/ui/button';
 import { finishLabel } from '@/lib/geo';
 import { Link } from '@/i18n/navigation';
@@ -72,7 +73,12 @@ function Compare() {
             {cards.map((c) => (
               <th key={c.id} scope="col" className="p-3 align-top">
                 <div className="h-24 overflow-hidden rounded-ctl">
-                  <TileSwatch swatch={c.swatch} seed={c.id} />
+                  {productPhoto(c.id) ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={productPhoto(c.id)!} alt="" className="size-full object-cover" />
+                  ) : (
+                    <TileSwatch swatch={c.swatch} seed={c.id} />
+                  )}
                 </div>
                 <Link href={`/marketplace/${c.slug}`} className="mt-2 block font-semibold hover:text-primary">
                   {f.tx(c.name)}
