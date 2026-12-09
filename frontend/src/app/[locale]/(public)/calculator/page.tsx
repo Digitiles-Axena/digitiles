@@ -22,6 +22,7 @@ import { Field } from '@/components/ui/field';
 import { Input, Select } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Alert } from '@/components/ui/feedback';
+import { AiAdvice } from '@/components/calculator/ai-advice';
 
 export default function CalculatorPage() {
   const t = useTranslations();
@@ -214,9 +215,11 @@ export default function CalculatorPage() {
                   </p>
                 )}
                 {calculatorService.live() && server.isError && !serverData && (
-                  <Alert tone="warning" className="mt-3" data-testid="calc-server-offline">
-                    {t('calc.serverOffline')}
-                  </Alert>
+                  <div data-testid="calc-server-offline">
+                    <Alert tone="warning" className="mt-3">
+                      {t('calc.serverOffline')}
+                    </Alert>
+                  </div>
                 )}
               </>
             ) : (
@@ -225,6 +228,7 @@ export default function CalculatorPage() {
               </Alert>
             )}
           </div>
+          {calculatorService.adviceLive() && <AiAdvice request={serverReq} />}
           {budget && (
             <div className="card p-5">
               <h2 className="text-lg">{t('calc.budget')}</h2>

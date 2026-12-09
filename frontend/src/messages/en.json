@@ -1308,6 +1308,33 @@
   "estimateOnly": "This is an estimate. Final prices come from seller quotations.",
   "serverChecked": "Quantity confirmed by the DigiTiles server",
   "serverOffline": "Could not reach the server — showing the in-browser estimate.",
+  "ai": {
+   "title": "AI installation advice",
+   "intro": "Pick the room and surface to get suitable tile type, adhesive, grout and practical tips.",
+   "roomType": "Room type",
+   "room": {
+    "bathroom": "Bathroom",
+    "kitchen": "Kitchen",
+    "bedroom": "Bedroom",
+    "living_room": "Living room",
+    "balcony": "Balcony",
+    "outdoor": "Outdoor",
+    "commercial": "Commercial"
+   },
+   "surface": "Surface",
+   "surfaceType": {
+    "floor": "Floor",
+    "wall": "Wall"
+   },
+   "ask": "Get AI advice",
+   "needInputs": "Complete the calculation above first.",
+   "signIn": "Sign in to get AI advice.",
+   "signInLink": "Sign in",
+   "limited": "You can ask for advice up to 10 times an hour. Please try again later.",
+   "unavailable": "AI advice is not available right now. Your box count is still correct.",
+   "stale": "Your inputs changed — ask again for advice that matches them.",
+   "disclaimer": "AI-generated advice. Check with your dealer or an engineer before buying."
+  },
   "requestQuote": "Request a quotation for this quantity"
  },
  "ai": {

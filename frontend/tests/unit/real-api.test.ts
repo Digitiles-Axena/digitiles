@@ -82,6 +82,7 @@ describe('error mapping', () => {
     [403, 'PERMISSION_DENIED'],
     [404, 'NOT_FOUND'],
     [409, 'CONFLICT'],
+    [429, 'RATE_LIMITED'],
     [500, 'SERVER_ERROR'],
   ])('maps %i to %s and keeps the backend text', (status, code) => {
     const e = mapBackendError(status, { error: 'Backend says no' }, false);

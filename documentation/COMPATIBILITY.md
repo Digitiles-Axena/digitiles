@@ -38,6 +38,7 @@ Areas not listed below keep using the mock API (MSW), in the browser and on the 
 | `admin-catalog` | catalogue screen | `GET/POST/PATCH/DELETE /api/admin/categories`, `GET /api/categories` | Add, edit and delete categories. Deleting one that still has products is refused by the backend and the reason is shown. Adding a brand is not supported (brand is a text field on a product). |
 | `admin-catalog` | catalogue screen | `POST/PATCH/DELETE /api/admin/products` | Add, edit and delete products. Edits send only the changed fields. Deleting a product also deletes its dealer listings (the dialog says how many). |
 | `calculator` | tile calculator | `POST /api/calculator/tiles` | Sends net area (after deductions), coverage per box, wastage %, pieces per box. Public, no token. |
+| `calculator` + `auth` | tile calculator, "AI installation advice" | `POST /api/calculator/advice` | Shown only when both areas are live (it needs the backend token). Asked on a button press: room type, surface, language and the same numbers as above. Signed-out users get a sign-in link. 429 (10 per hour per user) shows a "try again later" message; `advice: null` (Gemini not configured or failing) shows "not available right now". Backend needs `GEMINI_API_KEY` and `GEMINI_MODEL`. |
 
 Roles: `CUSTOMER`/`PARTNER`/`PROFESSIONAL`/`ADMIN` map to lower-case workspaces; `LOGISTICS` maps to a partner with
 subtype `transport`. After an admin approves a role, the user must log in again (the role is in the token).
@@ -45,7 +46,7 @@ subtype `transport`. After an admin approves a role, the user must log in again 
 ## Known gaps with the live backend
 
 - **Not in the backend yet** (stay on mocks): RFQs, quotations, cart, checkout, orders, bookings, projects, professional
-  dashboard, notifications, uploads, reviews, partner directory/storefront, CMS, AI, visualizer, admin stats/moderation/audit.
+  dashboard, notifications, uploads, reviews, partner directory/storefront, CMS, AI assistant (`/assistant`), visualizer, admin stats/moderation/audit.
   In mixed mode these screens use mock data and a mock session, which does not know the real signed-in user, so signed-in
   mock pages (cart, orders…) can show empty or error states. Use mock mode for demos of those flows.
 - **Not available live:** MFA, OTP, forgot/reset password, demo accounts. Their screens are hidden or answer with a clear
@@ -53,7 +54,7 @@ subtype `transport`. After an admin approves a role, the user must log in again 
 - **Product data the backend lacks** is filled with neutral defaults: placeholder swatch, rating 0, VAT 0, 1 piece per box,
   no lots. Because the backend tracks availability per dealer listing and not per lot, the stock box on a product page
   can read "out of stock" even when a dealer lists it as in stock. A product with no dealer listing has price 0 (no price yet).
-- **Calculator:** it still computes in the browser first (instant preview). With the `calculator` area on, the page also calls `POST /api/calculator/tiles` (net area, box coverage, wastage) and shows the server's box count; if the server cannot be reached it keeps the in-browser result and says so.
+- **Calculator:** it still computes in the browser first (instant preview). With the `calculator` area on, the page also calls `POST /api/calculator/tiles` (net area, box coverage, wastage) and shows the server's box count; if the server cannot be reached it keeps the in-browser result and says so. AI advice is a separate button (see the table) and is never requested automatically.
 
 ## Moving forward
 

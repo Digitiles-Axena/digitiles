@@ -107,3 +107,12 @@ export const BackendTileCalc = z.object({
   tilesNeeded: z.number().optional(),
 });
 export type BackendTileCalc = z.infer<typeof BackendTileCalc>;
+
+/** POST /api/calculator/advice: the box calculation plus Gemini's installation advice (null when unavailable). */
+export const BackendTileAdvice = z.object({
+  calculation: BackendTileCalc,
+  advice: z.string().nullable(),
+  adviceError: z.string().nullable().optional(),
+  language: z.enum(['en', 'bn']),
+});
+export type BackendTileAdvice = z.infer<typeof BackendTileAdvice>;
