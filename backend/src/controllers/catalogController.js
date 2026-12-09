@@ -5,6 +5,7 @@ const listingSelect = {
   select: {
     id: true,
     pricePerBox: true,
+    stockBoxes: true,
     availability: true,
     partner: { select: { id: true, username: true } },
   },
@@ -14,12 +15,19 @@ const listingSelect = {
 // Prisma returns Decimal values as strings; convert them to plain numbers
 const toNum = (v) => (v === null || v === undefined ? null : Number(v));
 
-const shapeProduct = (p) => ({
-  ...p,
-  sqftPerBox: toNum(p.sqftPerBox),
-  listings: p.listings.map((l) => ({ ...l, pricePerBox: toNum(l.pricePerBox) })),
-  lowestPrice: p.listings.length ? toNum(p.listings[0].pricePerBox) : null,
-});
+const shapeProduct = (p) => {
+  const hasListings = p.listings.length > 0;
+  const reference = toNum(p.referencePricePerBox);
+
+  return {
+    ...p,
+    sqftPerBox: toNum(p.sqftPerBox),
+    referencePricePerBox: reference,
+    listings: p.listings.map((l) => ({ ...l, pricePerBox: toNum(l.pricePerBox) })),
+    lowestPrice: hasListings ? toNum(p.listings[0].pricePerBox) : reference,
+    priceSource: hasListings ? 'dealer' : reference !== null ? 'reference' : null,
+  };
+};
 
 exports.getCategories = async (req, res, next) => {
   try {
@@ -35,22 +43,36 @@ exports.getProducts = async (req, res, next) => {
     const limit = Math.min(Math.max(parseInt(req.query.limit) || 20, 1), 100);
 
     const where = {};
+    const and = [];
+
     if (q) {
-      where.OR = [
-        { name: { contains: q, mode: 'insensitive' } },
-        { description: { contains: q, mode: 'insensitive' } },
-        { brand: { contains: q, mode: 'insensitive' } },
-        { sku: { contains: q, mode: 'insensitive' } },
-      ];
+      and.push({
+        OR: [
+          { name: { contains: q, mode: 'insensitive' } },
+          { description: { contains: q, mode: 'insensitive' } },
+          { brand: { contains: q, mode: 'insensitive' } },
+          { sku: { contains: q, mode: 'insensitive' } },
+        ],
+      });
     }
     if (category) where.category = { name: { equals: category, mode: 'insensitive' } };
     if (brand) where.brand = { equals: brand, mode: 'insensitive' };
+
     if (minPrice || maxPrice) {
       const price = {};
       if (minPrice) price.gte = Number(minPrice);
       if (maxPrice) price.lte = Number(maxPrice);
-      where.listings = { some: { pricePerBox: price } };
+      and.push({
+        OR: [
+          // a dealer listing is in the price range
+          { listings: { some: { pricePerBox: price } } },
+          // no dealer listing, so the reference price is used instead
+          { listings: { none: {} }, referencePricePerBox: price },
+        ],
+      });
     }
+
+    if (and.length) where.AND = and;
 
     const [products, total] = await Promise.all([
       prisma.product.findMany({

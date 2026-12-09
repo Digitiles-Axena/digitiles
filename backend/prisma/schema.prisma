@@ -97,6 +97,7 @@ model Product {
   size        String?
   finish      String?
   sqftPerBox  Decimal? @map("sqft_per_box") @db.Decimal(10, 2)
+  referencePricePerBox Decimal? @map("reference_price_per_box") @db.Decimal(12, 2)
   imageUrl    String?  @map("image_url")
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
@@ -112,6 +113,7 @@ model PartnerProduct {
   partnerId    Int                 @map("partner_id")
   productId    Int                 @map("product_id")
   pricePerBox  Decimal             @map("price_per_box") @db.Decimal(12, 2)
+  stockBoxes   Int                 @default(0) @map("stock_boxes")
   availability ListingAvailability @default(IN_STOCK)
   createdAt    DateTime            @default(now()) @map("created_at")
   updatedAt    DateTime            @updatedAt @map("updated_at")
