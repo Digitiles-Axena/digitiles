@@ -23,7 +23,7 @@ import {
 } from '@/contracts';
 import { isReal } from './real/config';
 import { realRoles } from './real/roles';
-import { realAdminCatalog } from './real/admin-catalog';
+import { realAdminCatalog, type AdminProductInput } from './real/admin-catalog';
 import { api, OkSchema } from './http';
 
 export const adminService = {
@@ -79,6 +79,8 @@ export const adminService = {
     isReal('admin-catalog')
       ? realAdminCatalog.addBrand(body)
       : api('/admin/brands', Brand, { method: 'POST', body }),
+  /** Live backend only: POST /api/admin/products. The mock API has no equivalent screen. */
+  addProduct: (body: AdminProductInput) => realAdminCatalog.createProduct(body),
   addCategory: (body: { slug: string; nameBn: string; nameEn: string }) =>
     isReal('admin-catalog')
       ? realAdminCatalog.addCategory(body)

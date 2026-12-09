@@ -2,6 +2,8 @@
 import { useTranslations } from 'next-intl';
 import { useMutation } from '@tanstack/react-query';
 import { partnerService } from '@/services/partner';
+import { isReal } from '@/services/real/config';
+import { LiveListingForm } from '@/components/partner/live-listing-form';
 import { ApiError } from '@/services/http';
 import { useFormat } from '@/hooks/use-format';
 import { useRouter } from '@/i18n/navigation';
@@ -37,11 +39,15 @@ export default function NewProduct() {
           {m.error instanceof ApiError ? f.tx(m.error.text) : t('states.error')}
         </Alert>
       )}
-      <ProductEditor
-        onSubmit={(v) => m.mutate(v)}
-        pending={m.isPending}
-        submitLabel={t('partner.saveDraft')}
-      />
+      {isReal('partner-listings') ? (
+        <LiveListingForm />
+      ) : (
+        <ProductEditor
+          onSubmit={(v) => m.mutate(v)}
+          pending={m.isPending}
+          submitLabel={t('partner.saveDraft')}
+        />
+      )}
     </div>
   );
 }
