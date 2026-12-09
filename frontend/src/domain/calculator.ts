@@ -43,6 +43,14 @@ export interface CalcResult {
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
+/** Unrounded net area (sq ft) and one tile's area, shared by calculate() and the server request. */
+export function netAreaSqft(input: CalcInput): number {
+  const toSqft = input.unit === 'm' ? SQFT_PER_SQM : 1;
+  return Math.max(0, input.length * input.width * toSqft - Math.max(0, input.deductions) * toSqft);
+}
+export const tileAreaSqftOf = (input: Pick<CalcInput, 'tileWidthMm' | 'tileLengthMm'>) =>
+  (input.tileWidthMm / MM_PER_FT) * (input.tileLengthMm / MM_PER_FT);
+
 export function calculate(input: CalcInput): CalcResult {
   if (input.length <= 0 || input.width <= 0) throw new RangeError('Dimensions must be positive');
   if (input.tileWidthMm <= 0 || input.tileLengthMm <= 0 || input.piecesPerBox <= 0)

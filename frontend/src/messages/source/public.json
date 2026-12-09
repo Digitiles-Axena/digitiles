@@ -465,6 +465,14 @@
       "এটি অনুমান। চূড়ান্ত দাম বিক্রেতার কোটেশনে।",
       "This is an estimate. Final prices come from seller quotations."
     ],
+    "serverChecked": [
+      "সার্ভার দিয়ে যাচাই করা হিসাব",
+      "Quantity confirmed by the DigiTiles server"
+    ],
+    "serverOffline": [
+      "সার্ভারের সাথে সংযোগ হয়নি — আপনার ব্রাউজারের হিসাব দেখানো হচ্ছে।",
+      "Could not reach the server — showing the in-browser estimate."
+    ],
     "requestQuote": ["এই পরিমাণে কোটেশন চান", "Request a quotation for this quantity"]
   },
   "ai": {

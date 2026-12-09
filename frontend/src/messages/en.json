@@ -1306,6 +1306,8 @@
   "vat": "VAT",
   "total": "Total",
   "estimateOnly": "This is an estimate. Final prices come from seller quotations.",
+  "serverChecked": "Quantity confirmed by the DigiTiles server",
+  "serverOffline": "Could not reach the server — showing the in-browser estimate.",
   "requestQuote": "Request a quotation for this quantity"
  },
  "ai": {

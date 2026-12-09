@@ -463,11 +463,58 @@ describe('real services', () => {
     expect(published.total).toBe(1);
   });
 
+  it('calculator: posts the tile request to the backend and parses its answer', async () => {
+    const answer = {
+      areaSqft: 490,
+      wastagePercent: 6,
+      totalSqftNeeded: 519.4,
+      boxesNeeded: 34,
+      totalSqftPurchased: 527,
+      tilesNeeded: 136,
+    };
+    vi.stubGlobal('fetch', respond({ '/api/calculator/tiles': () => ({ body: answer }) }));
+    vi.resetModules();
+    vi.stubEnv('NEXT_PUBLIC_REAL_API_URL', 'http://localhost:5000');
+    const { calculatorService } = await import('@/services/calculator');
+    expect(calculatorService.live()).toBe(true);
+
+    const req = { areaSqft: 490, sqftPerBox: 15.5, wastagePercent: 6, tilesPerBox: 4 };
+    await expect(calculatorService.tiles(req)).resolves.toEqual(answer);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.url).toBe('http://localhost:5000/api/calculator/tiles');
+    expect(calls[0]!.init!.method).toBe('POST');
+    expect(JSON.parse(String(calls[0]!.init!.body))).toEqual(req);
+    // Public endpoint: no token stored, so no Authorization header.
+    expect((calls[0]!.init!.headers as Record<string, string>).Authorization).toBeUndefined();
+  });
+
+  it('calculator: a backend 400 becomes VALIDATION and a changed shape becomes CONTRACT_MISMATCH', async () => {
+    vi.resetModules();
+    vi.stubEnv('NEXT_PUBLIC_REAL_API_URL', 'http://localhost:5000');
+    const { calculatorService } = await import('@/services/calculator');
+    const req = { areaSqft: 490, sqftPerBox: 15.5, wastagePercent: 6, tilesPerBox: 4 };
+
+    vi.stubGlobal(
+      'fetch',
+      respond({
+        '/api/calculator/tiles': () => ({ status: 400, body: { error: 'sqftPerBox must be a positive number' } }),
+      }),
+    );
+    await expect(calculatorService.tiles(req)).rejects.toMatchObject({
+      code: 'VALIDATION',
+      text: { en: 'sqftPerBox must be a positive number' },
+    });
+
+    vi.stubGlobal('fetch', respond({ '/api/calculator/tiles': () => ({ body: { boxes: 34 } }) }));
+    await expect(calculatorService.tiles(req)).rejects.toMatchObject({ code: 'CONTRACT_MISMATCH' });
+  });
+
   it('keeps using the mocks when no backend URL is configured', async () => {
     vi.resetModules();
     vi.stubEnv('NEXT_PUBLIC_REAL_API_URL', '');
     const { isReal } = await import('@/services/real/config');
     expect(isReal('auth')).toBe(false);
     expect(isReal('catalog')).toBe(false);
+    expect(isReal('calculator')).toBe(false);
   });
 });

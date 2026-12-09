@@ -7,12 +7,15 @@ import { calculatorSchema, type CalculatorForm } from '@/contracts/forms';
 import {
   calculate,
   defaultWastage,
+  netAreaSqft,
+  tileAreaSqftOf,
   estimateBudget,
   WASTAGE_RANGES,
   type LayingPattern,
 } from '@/domain/calculator';
 import { useFormat } from '@/hooks/use-format';
-import { useProducts } from '@/hooks/use-api';
+import { useProducts, useServerTileCalc } from '@/hooks/use-api';
+import { calculatorService } from '@/services/calculator';
 import { Link } from '@/i18n/navigation';
 import { PageHeader, KeyValue } from '@/components/domain/blocks';
 import { Field } from '@/components/ui/field';
@@ -42,7 +45,41 @@ export default function CalculatorPage() {
   });
   const v = useWatch({ control: form.control });
   const parsed = calculatorSchema.safeParse(v);
-  const result = parsed.success ? calculate(parsed.data) : null;
+  const local = parsed.success ? calculate(parsed.data) : null;
+  // Live backend: POST /api/calculator/tiles gives the box count. The in-browser result stays as the instant
+  // preview and the fallback if the server cannot be reached.
+  const serverReq = React.useMemo(() => {
+    if (!parsed.success || !local) return null;
+    const area = netAreaSqft(parsed.data);
+    const sqftPerBox = tileAreaSqftOf(parsed.data) * parsed.data.piecesPerBox;
+    if (!(area > 0) || !(sqftPerBox > 0)) return null;
+    return {
+      areaSqft: area,
+      sqftPerBox,
+      wastagePercent: parsed.data.wastagePct,
+      tilesPerBox: parsed.data.piecesPerBox,
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [JSON.stringify(parsed.success ? parsed.data : null)]);
+  const [debouncedReq, setDebouncedReq] = React.useState(serverReq);
+  React.useEffect(() => {
+    const id = setTimeout(() => setDebouncedReq(serverReq), 350);
+    return () => clearTimeout(id);
+  }, [serverReq]);
+  const server = useServerTileCalc(calculatorService.live() ? debouncedReq : null);
+  // Only use the server's answer when it was computed from the inputs currently on screen.
+  const serverData = server.data && debouncedReq === serverReq ? server.data : null;
+  const piecesPerBox = parsed.success ? parsed.data.piecesPerBox : 1;
+  const result =
+    local && serverData
+      ? {
+          ...local,
+          boxes: serverData.boxesNeeded,
+          netAreaSqft: serverData.areaSqft,
+          areaWithWastageSqft: serverData.totalSqftNeeded,
+          spareTiles: Math.max(0, serverData.boxesNeeded * piecesPerBox - local.tiles),
+        }
+      : local;
   const product = products.data?.items.find((p) => p.id === productId);
   const budget =
     result && product
@@ -171,6 +208,16 @@ export default function CalculatorPage() {
                     [t('calc.coverage'), `${f.num(result.coveragePerBoxSqft)} ${t('units.sqft')}`],
                   ]}
                 />
+                {calculatorService.live() && serverData && (
+                  <p className="mt-2 text-sm text-text-muted" data-testid="calc-server-ok">
+                    {t('calc.serverChecked')}
+                  </p>
+                )}
+                {calculatorService.live() && server.isError && !serverData && (
+                  <Alert tone="warning" className="mt-3" data-testid="calc-server-offline">
+                    {t('calc.serverOffline')}
+                  </Alert>
+                )}
               </>
             ) : (
               <Alert tone="warning" className="mt-3">
