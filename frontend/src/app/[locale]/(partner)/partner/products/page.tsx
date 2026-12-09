@@ -4,6 +4,8 @@ import { useTranslations } from 'next-intl';
 import { useQuery } from '@tanstack/react-query';
 import { Plus } from 'lucide-react';
 import { partnerService } from '@/services/partner';
+import { isReal } from '@/services/real/config';
+import { LiveListings } from '@/components/partner/live-listings';
 import { useFormat } from '@/hooks/use-format';
 import { Link } from '@/i18n/navigation';
 import { PageHeader, DataTable } from '@/components/domain/blocks';
@@ -13,6 +15,11 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function PartnerProducts() {
+  // Live backend: dealers manage their listings (edit price/availability, delete) instead of mock drafts.
+  return isReal('partner-listings') ? <LiveListings /> : <MockPartnerProducts />;
+}
+
+function MockPartnerProducts() {
   const t = useTranslations();
   const f = useFormat();
   const [status, setStatus] = React.useState('all');

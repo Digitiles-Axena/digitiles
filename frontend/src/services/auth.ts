@@ -10,21 +10,31 @@ import {
   User,
 } from '@/contracts';
 import { api, items, OkSchema } from './http';
+import { isReal } from './real/config';
+import { realAuth } from './real/auth';
+import { realRoles } from './real/roles';
 
 const Redirect = z.object({ session: Session, redirectTo: z.string() });
 
 export const authService = {
-  session: () => api('/auth/session', SessionResponse),
+  session: () => (isReal('auth') ? realAuth.session() : api('/auth/session', SessionResponse)),
   login: (identifier: string, password: string, admin = false) =>
-    api('/auth/login', LoginResponse, { method: 'POST', body: { identifier, password, admin } }),
+    isReal('auth')
+      ? realAuth.login(identifier, password)
+      : api('/auth/login', LoginResponse, { method: 'POST', body: { identifier, password, admin } }),
   mfa: (code: string) =>
-    api('/auth/mfa', z.object({ ok: z.literal(true), redirectTo: z.string() }), {
-      method: 'POST',
-      body: { code },
-    }),
-  logout: () => api('/auth/logout', OkSchema, { method: 'POST' }),
-  demoLogin: (userId: string) => api('/auth/demo-login', Redirect, { method: 'POST', body: { userId } }),
-  expire: () => api('/auth/expire', OkSchema, { method: 'POST' }),
+    isReal('auth')
+      ? realAuth.mfa(code)
+      : api('/auth/mfa', z.object({ ok: z.literal(true), redirectTo: z.string() }), {
+          method: 'POST',
+          body: { code },
+        }),
+  logout: () => (isReal('auth') ? realAuth.logout() : api('/auth/logout', OkSchema, { method: 'POST' })),
+  demoLogin: (userId: string) =>
+    isReal('auth')
+      ? realAuth.demoLogin(userId)
+      : api('/auth/demo-login', Redirect, { method: 'POST', body: { userId } }),
+  expire: () => (isReal('auth') ? realAuth.expire() : api('/auth/expire', OkSchema, { method: 'POST' })),
   register: (body: {
     role: string;
     subtype?: string;
@@ -33,21 +43,36 @@ export const authService = {
     password: string;
     district?: string;
     business?: Record<string, unknown>;
-  }) => api('/auth/register', RegisterResponse, { method: 'POST', body }),
+  }) =>
+    isReal('auth')
+      ? realAuth.register(body)
+      : api('/auth/register', RegisterResponse, { method: 'POST', body }),
   verifyOtp: (userId: string, code: string) =>
-    api('/auth/verify-otp', Redirect, { method: 'POST', body: { userId, code } }),
+    isReal('auth')
+      ? realAuth.verifyOtp(userId, code)
+      : api('/auth/verify-otp', Redirect, { method: 'POST', body: { userId, code } }),
   forgot: (identifier: string) =>
-    api('/auth/forgot', z.object({ ok: z.literal(true), maskedTarget: z.string(), demoCode: z.string() }), {
-      method: 'POST',
-      body: { identifier },
-    }),
+    isReal('auth')
+      ? realAuth.forgot(identifier)
+      : api(
+          '/auth/forgot',
+          z.object({ ok: z.literal(true), maskedTarget: z.string(), demoCode: z.string() }),
+          {
+            method: 'POST',
+            body: { identifier },
+          },
+        ),
   reset: (code: string, password: string) =>
-    api('/auth/reset', OkSchema, { method: 'POST', body: { code, password } }),
+    isReal('auth')
+      ? realAuth.reset(code, password)
+      : api('/auth/reset', OkSchema, { method: 'POST', body: { code, password } }),
   switchWorkspace: (workspace: string) =>
-    api('/auth/switch-workspace', z.object({ ok: z.literal(true), redirectTo: z.string() }), {
-      method: 'POST',
-      body: { workspace },
-    }),
+    isReal('auth')
+      ? realAuth.switchWorkspace(workspace)
+      : api('/auth/switch-workspace', z.object({ ok: z.literal(true), redirectTo: z.string() }), {
+          method: 'POST',
+          body: { workspace },
+        }),
 };
 
 export const meService = {
@@ -58,13 +83,17 @@ export const meService = {
   addresses: () => api('/me/addresses', items(Address)),
   addAddress: (a: Omit<Address, 'id'>) => api('/me/addresses', Address, { method: 'POST', body: a }),
   removeAddress: (id: string) => api(`/me/addresses/${id}`, OkSchema, { method: 'DELETE' }),
-  applications: () => api('/me/applications', items(RoleApplication)),
+  applications: () =>
+    isReal('role-applications') ? realRoles.mine() : api('/me/applications', items(RoleApplication)),
   applyRole: (body: {
     role: 'partner' | 'professional';
     subtype: string;
     profile: Record<string, string>;
     documentIds: string[];
-  }) => api('/me/applications', RoleApplication, { method: 'POST', body }),
+  }) =>
+    isReal('role-applications')
+      ? realRoles.apply(body)
+      : api('/me/applications', RoleApplication, { method: 'POST', body }),
   stats: () =>
     api(
       '/me/stats',

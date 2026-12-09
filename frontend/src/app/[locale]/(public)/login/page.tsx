@@ -8,6 +8,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { loginSchema, type LoginForm } from '@/contracts/forms';
 import { authService } from '@/services/auth';
 import { ApiError } from '@/services/http';
+import { isReal } from '@/services/real/config';
 import { useFormat } from '@/hooks/use-format';
 import { Link, useRouter } from '@/i18n/navigation';
 import { AuthCard, PasswordInput, safeNext } from '@/components/auth/shared';
@@ -64,11 +65,13 @@ function Login() {
         <Field id="l-pw" label={t('form.password')} error={e.password?.message} required>
           <PasswordInput autoComplete="current-password" {...form.register('password')} />
         </Field>
-        <div className="flex justify-end">
-          <Link href="/forgot-password" className="text-sm font-semibold text-primary">
-            {t('auth.forgot')}
-          </Link>
-        </div>
+        {!isReal('auth') && (
+          <div className="flex justify-end">
+            <Link href="/forgot-password" className="text-sm font-semibold text-primary">
+              {t('auth.forgot')}
+            </Link>
+          </div>
+        )}
         {m.isError && (
           <Alert tone="error">{m.error instanceof ApiError ? f.tx(m.error.text) : t('states.error')}</Alert>
         )}
@@ -76,7 +79,7 @@ function Login() {
           {t('auth.login')}
         </Button>
       </form>
-      <p className="mt-4 text-sm text-text-muted">{t('auth.demoHint')}</p>
+      {!isReal('auth') && <p className="mt-4 text-sm text-text-muted">{t('auth.demoHint')}</p>}
     </AuthCard>
   );
 }

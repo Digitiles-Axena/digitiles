@@ -4,6 +4,11 @@ import createNextIntlPlugin from 'next-intl/plugin';
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 const isDev = process.env.NODE_ENV !== 'production';
 
+// Origins the browser may call: the configured API base URL and the live backend (if any).
+const connectOrigins = [process.env.NEXT_PUBLIC_API_BASE_URL, process.env.NEXT_PUBLIC_REAL_API_URL]
+  .filter((u): u is string => !!u && u.startsWith('http'))
+  .map((u) => new URL(u).origin);
+
 // Content Security Policy. 'unsafe-eval' only in dev (React refresh).
 const csp = [
   "default-src 'self'",
@@ -11,7 +16,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  `connect-src 'self' ${process.env.NEXT_PUBLIC_API_BASE_URL?.startsWith('http') ? new URL(process.env.NEXT_PUBLIC_API_BASE_URL).origin : ''}`.trim(),
+  `connect-src 'self' ${[...new Set(connectOrigins)].join(' ')}`.trim(),
   "media-src 'self' blob:",
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",

@@ -12,7 +12,16 @@ const partnerListingRoutes = require('./routes/partnerListingRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors({ origin: process.env.FRONTEND_URL }));
+// FRONTEND_URL may hold several origins separated by commas (e.g. localhost and the deployed site).
+const allowedOrigins = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map((s) => s.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+app.use(
+  cors({
+    origin: allowedOrigins.length > 1 ? allowedOrigins : allowedOrigins[0],
+  })
+);
 app.use(express.json());
 
 app.get('/api/health', (req, res) => {
