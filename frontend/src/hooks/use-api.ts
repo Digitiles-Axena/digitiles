@@ -12,6 +12,7 @@ import {
 } from '@/services/commerce';
 import { meService } from '@/services/auth';
 import { contentService } from '@/services/content';
+import { calculatorService, type TileCalcRequest } from '@/services/calculator';
 import type { ProductQuery } from '@/contracts';
 import { useSession } from './use-session';
 
@@ -35,6 +36,19 @@ export const useProducts = (
     queryFn: () => catalogService.products(q),
     placeholderData: (p) => p,
     ...opts,
+  });
+/**
+ * Server-side tile quantity (POST /api/calculator/tiles). Disabled unless the live backend is on and `req` is set.
+ * No placeholderData on purpose: keeping the previous answer while a new one loads would show the old box count
+ * as "confirmed by the server" for inputs it was not computed from.
+ */
+export const useServerTileCalc = (req: TileCalcRequest | null) =>
+  useQuery({
+    queryKey: ['tile-calc', req] as const,
+    queryFn: () => calculatorService.tiles(req as TileCalcRequest),
+    enabled: calculatorService.live() && req !== null,
+    staleTime: 60_000,
+    retry: false,
   });
 export const useHomepage = () => useQuery({ queryKey: ['homepage'], queryFn: contentService.homepage });
 

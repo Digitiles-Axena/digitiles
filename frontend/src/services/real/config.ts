@@ -4,7 +4,13 @@
  *
  * NEXT_PUBLIC_* values are inlined at build time: change them, then rebuild/redeploy.
  */
-export type RealArea = 'auth' | 'catalog' | 'role-applications' | 'partner-listings' | 'admin-catalog';
+export type RealArea =
+  | 'auth'
+  | 'catalog'
+  | 'role-applications'
+  | 'partner-listings'
+  | 'admin-catalog'
+  | 'calculator';
 
 export const REAL_API_URL = (process.env.NEXT_PUBLIC_REAL_API_URL ?? '').replace(/\/+$/, '');
 
@@ -14,6 +20,7 @@ const DEFAULT_AREAS: RealArea[] = [
   'role-applications',
   'partner-listings',
   'admin-catalog',
+  'calculator',
 ];
 
 const configured = (process.env.NEXT_PUBLIC_REAL_AREAS ?? '')

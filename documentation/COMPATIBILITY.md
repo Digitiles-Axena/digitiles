@@ -37,6 +37,7 @@ Areas not listed below keep using the mock API (MSW), in the browser and on the 
 | `partner-listings` | dealer products page | `GET/PATCH/DELETE /api/partner/listings`, `POST /api/partner/listings` | Dealer's own listings: add (pick an existing product + price), edit price/availability, delete (with confirmation). A dealer does not create products; an admin does. |
 | `admin-catalog` | catalogue screen | `GET/POST/PATCH/DELETE /api/admin/categories`, `GET /api/categories` | Add, edit and delete categories. Deleting one that still has products is refused by the backend and the reason is shown. Adding a brand is not supported (brand is a text field on a product). |
 | `admin-catalog` | catalogue screen | `POST/PATCH/DELETE /api/admin/products` | Add, edit and delete products. Edits send only the changed fields. Deleting a product also deletes its dealer listings (the dialog says how many). |
+| `calculator` | tile calculator | `POST /api/calculator/tiles` | Sends net area (after deductions), coverage per box, wastage %, pieces per box. Public, no token. |
 
 Roles: `CUSTOMER`/`PARTNER`/`PROFESSIONAL`/`ADMIN` map to lower-case workspaces; `LOGISTICS` maps to a partner with
 subtype `transport`. After an admin approves a role, the user must log in again (the role is in the token).
@@ -52,7 +53,7 @@ subtype `transport`. After an admin approves a role, the user must log in again 
 - **Product data the backend lacks** is filled with neutral defaults: placeholder swatch, rating 0, VAT 0, 1 piece per box,
   no lots. Because the backend tracks availability per dealer listing and not per lot, the stock box on a product page
   can read "out of stock" even when a dealer lists it as in stock. A product with no dealer listing has price 0 (no price yet).
-- **Calculator:** it runs in the browser from tile size and laying pattern; it does not call `POST /api/calculator/tiles`.
+- **Calculator:** it still computes in the browser first (instant preview). With the `calculator` area on, the page also calls `POST /api/calculator/tiles` (net area, box coverage, wastage) and shows the server's box count; if the server cannot be reached it keeps the in-browser result and says so.
 
 ## Moving forward
 

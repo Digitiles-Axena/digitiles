@@ -115,3 +115,25 @@ describe('tile calculator', () => {
     expect(parseTileSize('n/a')).toBeNull();
   });
 });
+
+describe('server request helpers', () => {
+  it('netAreaSqft and coverage per box agree with calculate() and the backend formula', async () => {
+    const { netAreaSqft, tileAreaSqftOf } = await import('@/domain/calculator');
+    const input = {
+      unit: 'ft' as const,
+      length: 20,
+      width: 25,
+      deductions: 10,
+      tileWidthMm: 600,
+      tileLengthMm: 600,
+      piecesPerBox: 4,
+      wastagePct: 6,
+    };
+    const local = calculate(input);
+    const area = netAreaSqft(input);
+    const sqftPerBox = tileAreaSqftOf(input) * input.piecesPerBox;
+    // same maths as backend/src/controllers/calculatorController.js
+    const serverBoxes = Math.ceil((area * (1 + input.wastagePct / 100)) / sqftPerBox);
+    expect(serverBoxes).toBe(local.boxes);
+  });
+});

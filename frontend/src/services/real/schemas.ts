@@ -96,3 +96,14 @@ export const BackendMyListing = z.object({
 export type BackendMyListing = z.infer<typeof BackendMyListing>;
 
 export const BackendDeleted = z.object({ id: z.number(), deleted: z.literal(true) });
+
+/** POST /api/calculator/tiles (documentation/api.md, "Tile calculator"). */
+export const BackendTileCalc = z.object({
+  areaSqft: z.number(),
+  wastagePercent: z.number(),
+  totalSqftNeeded: z.number(),
+  boxesNeeded: z.number(),
+  totalSqftPurchased: z.number(),
+  tilesNeeded: z.number().optional(),
+});
+export type BackendTileCalc = z.infer<typeof BackendTileCalc>;
