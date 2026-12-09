@@ -360,6 +360,63 @@ describe('real services', () => {
     expect(r.items[0]!.decisions).toHaveLength(1);
   });
 
+  it('admin queue: "all" merges every status, needs_info sends nothing, kind is derived', async () => {
+    const user = (id: number) => ({ id, username: `u${id}`, email: `u${id}@x.com` });
+    const rows: Record<string, unknown[]> = {
+      PENDING: [
+        { id: 3, user: user(1), role: 'PROFESSIONAL', status: 'PENDING', appliedAt: '2026-12-03T00:00:00.000Z' },
+        { id: 4, user: user(2), role: 'PARTNER', status: 'PENDING', appliedAt: '2026-12-04T00:00:00.000Z' },
+      ],
+      APPROVED: [
+        { id: 1, user: user(1), role: 'PARTNER', status: 'APPROVED', appliedAt: '2026-12-01T00:00:00.000Z' },
+      ],
+      REJECTED: [
+        { id: 2, user: user(2), role: 'PARTNER', status: 'REJECTED', appliedAt: '2026-12-02T00:00:00.000Z' },
+      ],
+    };
+    // Route by the status query parameter.
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = new URL(String(input));
+        calls.push({ url: String(input), init });
+        return new Response(JSON.stringify(rows[url.searchParams.get('status') ?? ''] ?? []), { status: 200 });
+      }),
+    );
+    vi.resetModules();
+    vi.stubEnv('NEXT_PUBLIC_REAL_API_URL', 'http://localhost:5000');
+    const { adminService } = await import('@/services/admin');
+
+    // "All" tab: no status → every application, oldest first.
+    const all = await adminService.applications({});
+    expect(all.items.map((a) => [a.id, a.status, a.kind])).toEqual([
+      ['1', 'approved', 'initial'],
+      ['2', 'rejected', 'initial'],
+      ['3', 'pending', 'extension'], // user 1 already had an approved application
+      ['4', 'pending', 'initial'], // user 2's earlier one was rejected
+    ]);
+
+    // Status filter still works.
+    const pending = await adminService.applications({ status: 'pending' });
+    expect(pending.items.map((a) => a.id)).toEqual(['3', '4']);
+
+    // kind splits the verification and role-application pages.
+    const initial = await adminService.applications({ status: 'pending', kind: 'initial' });
+    expect(initial.items.map((a) => a.id)).toEqual(['4']);
+    const extension = await adminService.applications({ kind: 'extension' });
+    expect(extension.items.map((a) => a.id)).toEqual(['3']);
+
+    // needs_info has no backend status: empty, and no request is made.
+    calls.length = 0;
+    const needsInfo = await adminService.applications({ status: 'needs_info' });
+    expect(needsInfo.items).toEqual([]);
+    expect(calls).toHaveLength(0);
+
+    // A single application carries its derived kind too.
+    expect((await adminService.application('3')).kind).toBe('extension');
+    await expect(adminService.application('99')).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  });
+
   it('shows dealer listings as partner products (listing id, paisa price, stock from availability)', async () => {
     vi.stubGlobal(
       'fetch',
