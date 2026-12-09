@@ -6,7 +6,7 @@ const roleApplicationRoutes = require('./routes/roleApplicationRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const calculatorRoutes = require('./routes/calculatorRoutes');
 const catalogRoutes = require('./routes/catalogRoutes');
-
+const partnerListingRoutes = require('./routes/partnerListingRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -22,11 +22,14 @@ app.use('/api/auth', authRoutes);
 app.use('/api/role-applications', roleApplicationRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/calculator', calculatorRoutes);
+app.use('/api/partner/listings', partnerListingRoutes);
 app.use('/api', catalogRoutes);
+
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ error: 'Something went wrong' });
 });
+
 app.listen(PORT, (err) => {
   if (err) {
     console.error('Could not start server:', err.message);
