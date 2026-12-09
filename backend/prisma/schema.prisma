@@ -19,6 +19,17 @@ enum ListingAvailability {
   OUT_OF_STOCK
 }
 
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  COD
+}
+
 model User {
   id           Int      @id @default(autoincrement())
   username     String   @unique
@@ -31,6 +42,9 @@ model User {
   roleApplications RoleApplication[] @relation("ApplicantUser")
   reviewedRoleApps RoleApplication[] @relation("ReviewerUser")
   partnerProducts  PartnerProduct[]
+  cartItems        CartItem[]
+  orders           Order[]           @relation("CustomerOrders")
+  soldOrderItems   OrderItem[]       @relation("PartnerOrderItems")
 
   @@map("users")
 }
@@ -88,19 +102,19 @@ model Category {
 }
 
 model Product {
-  id          Int      @id @default(autoincrement())
-  categoryId  Int      @map("category_id")
-  name        String
-  description String?
-  sku         String?  @unique
-  brand       String?
-  size        String?
-  finish      String?
-  sqftPerBox  Decimal? @map("sqft_per_box") @db.Decimal(10, 2)
+  id                   Int      @id @default(autoincrement())
+  categoryId           Int      @map("category_id")
+  name                 String
+  description          String?
+  sku                  String?  @unique
+  brand                String?
+  size                 String?
+  finish               String?
+  sqftPerBox           Decimal? @map("sqft_per_box") @db.Decimal(10, 2)
   referencePricePerBox Decimal? @map("reference_price_per_box") @db.Decimal(12, 2)
-  imageUrl    String?  @map("image_url")
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
+  imageUrl             String?  @map("image_url")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
 
   category Category         @relation(fields: [categoryId], references: [id])
   listings PartnerProduct[]
@@ -118,9 +132,60 @@ model PartnerProduct {
   createdAt    DateTime            @default(now()) @map("created_at")
   updatedAt    DateTime            @updatedAt @map("updated_at")
 
-  partner User    @relation(fields: [partnerId], references: [id])
-  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  partner    User        @relation(fields: [partnerId], references: [id])
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  cartItems  CartItem[]
+  orderItems OrderItem[]
 
   @@unique([partnerId, productId])
   @@map("partner_products")
+}
+
+model CartItem {
+  id            Int      @id @default(autoincrement())
+  userId        Int      @map("user_id")
+  listingId     Int      @map("listing_id")
+  quantityBoxes Int      @map("quantity_boxes")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing PartnerProduct @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, listingId])
+  @@map("cart_items")
+}
+
+model Order {
+  id              Int           @id @default(autoincrement())
+  customerId      Int           @map("customer_id")
+  status          OrderStatus   @default(PENDING)
+  paymentMethod   PaymentMethod @default(COD) @map("payment_method")
+  totalAmount     Decimal       @map("total_amount") @db.Decimal(12, 2)
+  deliveryAddress String        @map("delivery_address")
+  phone           String
+  note            String?
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  customer User        @relation("CustomerOrders", fields: [customerId], references: [id])
+  items    OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id            Int     @id @default(autoincrement())
+  orderId       Int     @map("order_id")
+  listingId     Int?    @map("listing_id")
+  partnerId     Int     @map("partner_id")
+  productName   String  @map("product_name")
+  quantityBoxes Int     @map("quantity_boxes")
+  pricePerBox   Decimal @map("price_per_box") @db.Decimal(12, 2)
+
+  order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  listing PartnerProduct? @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  partner User            @relation("PartnerOrderItems", fields: [partnerId], references: [id])
+
+  @@map("order_items")
 }
