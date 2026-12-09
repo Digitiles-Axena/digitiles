@@ -19,17 +19,25 @@ function withTimeout(promise, ms) {
 exports.isConfigured = () =>
     Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_MODEL);
 
+// Gemini 2.5 models accept `thinkingBudget: 0` to turn thinking off (faster, cheaper answers).
+// Newer models (Gemini 3 and later) reject that setting with 400 INVALID_ARGUMENT, so they use their default.
+exports.thinkingConfigFor = (model) =>
+    /^gemini-2\.5-/.test(String(model || '').replace(/^models\//, ''))
+        ? { thinkingConfig: { thinkingBudget: 0 } }
+        : {};
+
 exports.generateText = async ({ systemInstruction, prompt }) => {
     const ai = await getClient();
+    const model = process.env.GEMINI_MODEL;
     const response = await withTimeout(
         ai.models.generateContent({
-            model: process.env.GEMINI_MODEL,
+            model,
             contents: prompt,
             config: {
                 systemInstruction,
                 maxOutputTokens: 4096,
                 temperature: 0.4,
-                thinkingConfig: { thinkingBudget: 0 },
+                ...exports.thinkingConfigFor(model),
             },
         }),
         30000
