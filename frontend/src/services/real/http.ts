@@ -22,6 +22,7 @@ const BN = {
   forbidden: 'এই কাজের অনুমতি আপনার নেই।',
   notFound: 'পাওয়া যায়নি।',
   conflict: 'এটি আগে থেকেই আছে বা আগেই প্রক্রিয়া হয়েছে।',
+  rateLimited: 'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।',
   invalid: 'ইনপুট সঠিক নয়।',
   server: 'কিছু ভুল হয়েছে। আবার চেষ্টা করুন।',
   notImplemented: 'এই সুবিধা এখনো চালু হয়নি।',
@@ -48,6 +49,8 @@ export function mapBackendError(status: number, body: unknown, hadToken: boolean
       return make('NOT_FOUND', BN.notFound, 'Not found.');
     case 409:
       return make('CONFLICT', BN.conflict, 'Conflict.');
+    case 429:
+      return make('RATE_LIMITED', BN.rateLimited, 'Too many requests. Please try again later.');
     case 501:
       return make('SERVER_ERROR', BN.notImplemented, 'This is not available yet.');
     default:

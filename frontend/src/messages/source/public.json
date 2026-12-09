@@ -473,6 +473,48 @@
       "সার্ভারের সাথে সংযোগ হয়নি — আপনার ব্রাউজারের হিসাব দেখানো হচ্ছে।",
       "Could not reach the server — showing the in-browser estimate."
     ],
+    "ai": {
+      "title": ["এআই পরামর্শ", "AI installation advice"],
+      "intro": [
+        "ঘরের ধরন ও জায়গা বেছে নিন — উপযুক্ত টাইলস, আঠা, গ্রাউট ও কাজের টিপস পাবেন।",
+        "Pick the room and surface to get suitable tile type, adhesive, grout and practical tips."
+      ],
+      "roomType": ["ঘরের ধরন", "Room type"],
+      "room": {
+        "bathroom": ["বাথরুম", "Bathroom"],
+        "kitchen": ["রান্নাঘর", "Kitchen"],
+        "bedroom": ["শোবার ঘর", "Bedroom"],
+        "living_room": ["বসার ঘর", "Living room"],
+        "balcony": ["বারান্দা", "Balcony"],
+        "outdoor": ["বাইরের জায়গা", "Outdoor"],
+        "commercial": ["বাণিজ্যিক জায়গা", "Commercial"]
+      },
+      "surface": ["কোথায় বসাবেন", "Surface"],
+      "surfaceType": {
+        "floor": ["মেঝে", "Floor"],
+        "wall": ["দেয়াল", "Wall"]
+      },
+      "ask": ["এআই পরামর্শ নিন", "Get AI advice"],
+      "needInputs": ["আগে উপরের হিসাবটি সঠিকভাবে পূরণ করুন।", "Complete the calculation above first."],
+      "signIn": ["এআই পরামর্শ পেতে সাইন ইন করুন।", "Sign in to get AI advice."],
+      "signInLink": ["সাইন ইন", "Sign in"],
+      "limited": [
+        "এক ঘণ্টায় সর্বোচ্চ ১০টি পরামর্শ নেওয়া যায়। কিছুক্ষণ পরে আবার চেষ্টা করুন।",
+        "You can ask for advice up to 10 times an hour. Please try again later."
+      ],
+      "unavailable": [
+        "এই মুহূর্তে এআই পরামর্শ পাওয়া যাচ্ছে না। আপনার বক্সের হিসাব ঠিক আছে।",
+        "AI advice is not available right now. Your box count is still correct."
+      ],
+      "stale": [
+        "হিসাব বদলেছে — নতুন পরামর্শের জন্য আবার চাপুন।",
+        "Your inputs changed — ask again for advice that matches them."
+      ],
+      "disclaimer": [
+        "এআই-তৈরি পরামর্শ। কেনার আগে ডিলার বা প্রকৌশলীর সাথে মিলিয়ে নিন।",
+        "AI-generated advice. Check with your dealer or an engineer before buying."
+      ]
+    },
     "requestQuote": ["এই পরিমাণে কোটেশন চান", "Request a quotation for this quantity"]
   },
   "ai": {
