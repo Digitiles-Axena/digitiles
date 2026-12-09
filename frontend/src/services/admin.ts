@@ -21,6 +21,9 @@ import {
   User,
   paged,
 } from '@/contracts';
+import { isReal } from './real/config';
+import { realRoles } from './real/roles';
+import { realAdminCatalog } from './real/admin-catalog';
 import { api, OkSchema } from './http';
 
 export const adminService = {
@@ -37,13 +40,18 @@ export const adminService = {
   setRoleStatus: (id: string, role: string, status: string, reason: string) =>
     api(`/admin/users/${id}/roles`, OkSchema, { method: 'POST', body: { role, status, reason } }),
   applications: (q: { role?: string; status?: string; kind?: string } = {}) =>
-    api('/admin/applications', paged(RoleApplication), { query: q }),
-  application: (id: string) => api(`/admin/applications/${id}`, RoleApplication),
+    isReal('role-applications')
+      ? realRoles.adminList(q)
+      : api('/admin/applications', paged(RoleApplication), { query: q }),
+  application: (id: string) =>
+    isReal('role-applications') ? realRoles.adminGet(id) : api(`/admin/applications/${id}`, RoleApplication),
   decide: (id: string, decision: string, reason: string, checklist: string[]) =>
-    api(`/admin/applications/${id}/decision`, RoleApplication, {
-      method: 'POST',
-      body: { decision, reason, checklist },
-    }),
+    isReal('role-applications')
+      ? realRoles.decide(id, decision)
+      : api(`/admin/applications/${id}/decision`, RoleApplication, {
+          method: 'POST',
+          body: { decision, reason, checklist },
+        }),
   documentUrl: (id: string) => api(`/admin/documents/${id}/url`, SignedUrl),
   moderation: (status?: string) => api('/admin/moderation', paged(ModerationCase), { query: { status } }),
   moderationCase: (id: string) =>
@@ -61,14 +69,20 @@ export const adminService = {
   moderate: (id: string, decision: string, reason: string) =>
     api(`/admin/moderation/${id}/decision`, Product, { method: 'POST', body: { decision, reason } }),
   catalog: () =>
-    api(
-      '/admin/catalog',
-      z.object({ categories: z.array(Category), brands: z.array(Brand), attributes: z.array(Attribute) }),
-    ),
+    isReal('admin-catalog')
+      ? realAdminCatalog.catalog()
+      : api(
+          '/admin/catalog',
+          z.object({ categories: z.array(Category), brands: z.array(Brand), attributes: z.array(Attribute) }),
+        ),
   addBrand: (body: { name: string; origin: string; verified: boolean }) =>
-    api('/admin/brands', Brand, { method: 'POST', body }),
+    isReal('admin-catalog')
+      ? realAdminCatalog.addBrand(body)
+      : api('/admin/brands', Brand, { method: 'POST', body }),
   addCategory: (body: { slug: string; nameBn: string; nameEn: string }) =>
-    api('/admin/categories', Category, { method: 'POST', body }),
+    isReal('admin-catalog')
+      ? realAdminCatalog.addCategory(body)
+      : api('/admin/categories', Category, { method: 'POST', body }),
   rfqs: () => api('/admin/rfqs', paged(Rfq.extend({ quotations: z.number() })), { query: { pageSize: 50 } }),
   orders: (status?: string) => api('/admin/orders', paged(Order), { query: { status, pageSize: 50 } }),
   reports: (period: string) => api('/admin/reports', ReportSeries, { query: { period } }),

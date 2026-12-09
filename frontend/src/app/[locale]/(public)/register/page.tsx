@@ -67,7 +67,15 @@ function Register() {
         password: v.password,
         district: v.district,
       }),
-    onSuccess: () => setStep(2),
+    onSuccess: async (r) => {
+      // Live backend: no code step, the account is signed in already.
+      if (r.verified && r.redirectTo) {
+        await qc.invalidateQueries();
+        router.replace(r.redirectTo);
+        return;
+      }
+      setStep(2);
+    },
   });
   const verify = useMutation({
     mutationFn: (code: string) => authService.verifyOtp(reg.data!.userId, code),

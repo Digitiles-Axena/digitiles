@@ -13,6 +13,8 @@ import {
   type ProductQuery,
 } from '@/contracts';
 import { api, items } from './http';
+import { isReal } from './real/config';
+import { realCatalog } from './real/catalog';
 
 export const ProductList = paged(ProductCard).extend({ facets: Facets });
 export type ProductList = z.infer<typeof ProductList>;
@@ -24,13 +26,22 @@ export const PartnerStorefront = z.object({
 export const ProfessionalProfile = z.object({ professional: Professional, reviews: z.array(Review) });
 
 export const catalogService = {
-  categories: () => api('/catalog/categories', items(Category)),
-  brands: () => api('/catalog/brands', items(Brand)),
+  categories: () =>
+    isReal('catalog') ? realCatalog.categories() : api('/catalog/categories', items(Category)),
+  brands: () => (isReal('catalog') ? realCatalog.brands() : api('/catalog/brands', items(Brand))),
   products: (q: ProductQuery = {}) =>
-    api('/catalog/products', ProductList, { query: q as Record<string, string> }),
-  product: (slug: string) => api(`/catalog/products/${encodeURIComponent(slug)}`, ProductDetail),
-  trending: () => api('/catalog/trending', items(ProductCard)),
-  suggest: (q: string) => api('/search/suggest', items(SearchSuggestion), { query: { q } }),
+    isReal('catalog')
+      ? realCatalog.products(q)
+      : api('/catalog/products', ProductList, { query: q as Record<string, string> }),
+  product: (slug: string) =>
+    isReal('catalog')
+      ? realCatalog.product(slug)
+      : api(`/catalog/products/${encodeURIComponent(slug)}`, ProductDetail),
+  trending: () => (isReal('catalog') ? realCatalog.trending() : api('/catalog/trending', items(ProductCard))),
+  suggest: (q: string) =>
+    isReal('catalog')
+      ? realCatalog.suggest(q)
+      : api('/search/suggest', items(SearchSuggestion), { query: { q } }),
   imageSearch: (name: string) =>
     api('/search/image', z.object({ status: z.enum(['staged', 'ok']), items: z.array(ProductCard) }), {
       method: 'POST',

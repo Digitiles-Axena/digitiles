@@ -16,6 +16,8 @@ import {
   paged,
 } from '@/contracts';
 import { api, items } from './http';
+import { isReal } from './real/config';
+import { realListings } from './real/listings';
 
 export const PartnerProduct = Product.extend({ stock: z.number(), missing: z.array(z.string()) });
 export const InboxRfq = Rfq.extend({ inbox: z.enum(['new', 'review', 'quoted']) });
@@ -31,7 +33,9 @@ export const partnerService = {
   updateProfile: (body: Record<string, unknown>) =>
     api('/partner/profile', Partner, { method: 'PATCH', body }),
   products: (status?: string) =>
-    api('/partner/products', paged(PartnerProduct), { query: { status, pageSize: 50 } }),
+    isReal('partner-listings')
+      ? realListings.list(status)
+      : api('/partner/products', paged(PartnerProduct), { query: { status, pageSize: 50 } }),
   product: (id: string) => api(`/partner/products/${id}`, Product.extend({ missing: z.array(z.string()) })),
   createProduct: (body: Record<string, unknown>) =>
     api('/partner/products', Product, { method: 'POST', body }),

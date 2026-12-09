@@ -75,6 +75,9 @@ export const RegisterResponse = z.object({
   userId: z.string(),
   verificationChannel: z.enum(['email', 'sms']),
   maskedTarget: z.string(),
+  /** Live backend: the account is usable straight away (no code step); go to `redirectTo`. */
+  verified: z.boolean().optional(),
+  redirectTo: z.string().optional(),
 });
 export const VerifyOtpRequest = z.object({ userId: z.string(), code: z.string() });
 
