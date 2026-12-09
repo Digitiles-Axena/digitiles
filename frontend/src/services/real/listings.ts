@@ -4,6 +4,7 @@ import { realApi } from './http';
 import { BackendDeleted, BackendMyListing } from './schemas';
 import { mapProductDetail, swatchFor, toPaisa, toTaka } from './mappers';
 
+export type { BackendMyListing };
 export type ListingInput = {
   productId: number;
   pricePerBox: number;
@@ -43,6 +44,8 @@ function listingToProduct(
 }
 
 export const realListings = {
+  /** Raw rows, with listing and product ids, for the edit/delete screen. */
+  raw: () => realApi('/partner/listings', Listings, { auth: true }),
   async list(status?: string) {
     const rows = await realApi('/partner/listings', Listings, { auth: true });
     let items = rows.map((l) => listingToProduct(l));

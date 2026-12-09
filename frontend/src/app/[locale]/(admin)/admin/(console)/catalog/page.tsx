@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { adminService } from '@/services/admin';
 import { isReal } from '@/services/real/config';
+import { LiveCatalogManager } from '@/components/admin/live-catalog-manager';
 import { ApiError } from '@/services/http';
 import { useFormat } from '@/hooks/use-format';
 import { PageHeader } from '@/components/domain/blocks';
@@ -69,14 +70,16 @@ export default function CatalogAdmin() {
           <div className="grid gap-6 lg:grid-cols-2">
             <section className="card p-5">
               <h2 className="mb-3 text-lg">{t('admin.categories')}</h2>
-              <ul className="mb-4 space-y-1 text-base">
-                {d.categories.map((c) => (
-                  <li key={c.id} className="flex justify-between">
-                    <span>{f.tx(c.name)}</span>
-                    <span className="text-sm text-text-muted">{c.slug}</span>
-                  </li>
-                ))}
-              </ul>
+              {!live && (
+                <ul className="mb-4 space-y-1 text-base">
+                  {d.categories.map((c) => (
+                    <li key={c.id} className="flex justify-between">
+                      <span>{f.tx(c.name)}</span>
+                      <span className="text-sm text-text-muted">{c.slug}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <form
                 className="grid gap-2 sm:grid-cols-3 sm:items-end"
                 onSubmit={(e) => {
@@ -254,6 +257,7 @@ export default function CatalogAdmin() {
               </section>
             )}
           </div>
+          {live && <LiveCatalogManager />}
           {!live && (
             <section className="card p-5">
               <h2 className="mb-3 text-lg">{t('admin.attributes')}</h2>

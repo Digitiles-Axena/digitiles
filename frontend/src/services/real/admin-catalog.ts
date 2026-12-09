@@ -1,5 +1,7 @@
+import { z } from 'zod';
 import { realApi, notImplemented } from './http';
-import { BackendCategory, BackendDeleted, BackendProduct } from './schemas';
+import { BackendCategory, BackendDeleted, BackendProduct, BackendProductPage } from './schemas';
+import type { CategoryPatch, ProductPatch } from './patches';
 import { realCatalog, _resetCategoryCache } from './catalog';
 
 export type AdminProductInput = {
@@ -35,13 +37,26 @@ export const realAdminCatalog = {
   addBrand: async (_b: { name: string; origin: string; verified: boolean }): Promise<never> => {
     throw notImplemented('Brand management');
   },
-  updateCategory: (id: number, b: { name?: string; description?: string | null }) =>
-    realApi(`/admin/categories/${id}`, BackendCategory, { method: 'PATCH', body: b, auth: true }),
-  deleteCategory: (id: number) =>
-    realApi(`/admin/categories/${id}`, BackendDeleted, { method: 'DELETE', auth: true }),
+  /** Raw backend rows for the management lists (the mapped ones lose description, sku and category ids). */
+  rawCategories: () => realApi('/categories', z.array(BackendCategory)),
+  rawProducts: async () => (await realApi('/products', BackendProductPage, { query: { limit: 100 } })).items,
+  async updateCategory(id: number, b: CategoryPatch) {
+    const r = await realApi(`/admin/categories/${id}`, BackendCategory, {
+      method: 'PATCH',
+      body: b,
+      auth: true,
+    });
+    _resetCategoryCache();
+    return r;
+  },
+  async deleteCategory(id: number) {
+    const r = await realApi(`/admin/categories/${id}`, BackendDeleted, { method: 'DELETE', auth: true });
+    _resetCategoryCache();
+    return r;
+  },
   createProduct: (b: AdminProductInput) =>
     realApi('/admin/products', BackendProductPlain, { method: 'POST', body: b, auth: true }),
-  updateProduct: (id: number, b: Partial<AdminProductInput>) =>
+  updateProduct: (id: number, b: ProductPatch) =>
     realApi(`/admin/products/${id}`, BackendProductPlain, { method: 'PATCH', body: b, auth: true }),
   deleteProduct: (id: number) =>
     realApi(`/admin/products/${id}`, BackendDeleted, { method: 'DELETE', auth: true }),

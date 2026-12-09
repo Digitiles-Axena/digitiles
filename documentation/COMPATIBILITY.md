@@ -34,8 +34,9 @@ Areas not listed below keep using the mock API (MSW), in the browser and on the 
 | `catalog` | brands | `GET /api/products` | No brands endpoint: distinct brands on the first 100 products. |
 | `role-applications` | apply, my applications | `POST /api/role-applications`, `GET …/mine` | |
 | `role-applications` | admin list, decide | `GET/PATCH /api/admin/role-applications` | Approve or reject only. |
-| `partner-listings` | partner product list | `GET /api/partner/listings` | Listings shown as products. Service helpers for create/update/delete exist in `services/real/listings.ts`; the partner create-product screen is not wired to them. |
-| `admin-catalog` | catalogue screen, add category | `GET /api/categories`, `POST /api/admin/categories` | Adding a brand is not supported (brand is a text field on a product). Helpers for admin products live in `services/real/admin-catalog.ts`. |
+| `partner-listings` | dealer products page | `GET/PATCH/DELETE /api/partner/listings`, `POST /api/partner/listings` | Dealer's own listings: add (pick an existing product + price), edit price/availability, delete (with confirmation). A dealer does not create products; an admin does. |
+| `admin-catalog` | catalogue screen | `GET/POST/PATCH/DELETE /api/admin/categories`, `GET /api/categories` | Add, edit and delete categories. Deleting one that still has products is refused by the backend and the reason is shown. Adding a brand is not supported (brand is a text field on a product). |
+| `admin-catalog` | catalogue screen | `POST/PATCH/DELETE /api/admin/products` | Add, edit and delete products. Edits send only the changed fields. Deleting a product also deletes its dealer listings (the dialog says how many). |
 
 Roles: `CUSTOMER`/`PARTNER`/`PROFESSIONAL`/`ADMIN` map to lower-case workspaces; `LOGISTICS` maps to a partner with
 subtype `transport`. After an admin approves a role, the user must log in again (the role is in the token).
