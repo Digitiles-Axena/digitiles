@@ -4,6 +4,7 @@ const cors = require('cors');
 const authRoutes = require('./routes/authRoutes');
 const roleApplicationRoutes = require('./routes/roleApplicationRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const adminCatalogRoutes = require('./routes/adminCatalogRoutes');
 const calculatorRoutes = require('./routes/calculatorRoutes');
 const catalogRoutes = require('./routes/catalogRoutes');
 const partnerListingRoutes = require('./routes/partnerListingRoutes');
@@ -21,6 +22,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/role-applications', roleApplicationRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/admin', adminCatalogRoutes);
 app.use('/api/calculator', calculatorRoutes);
 app.use('/api/partner/listings', partnerListingRoutes);
 app.use('/api', catalogRoutes);
