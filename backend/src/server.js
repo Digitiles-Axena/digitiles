@@ -9,6 +9,7 @@ const calculatorRoutes = require('./routes/calculatorRoutes');
 const catalogRoutes = require('./routes/catalogRoutes');
 const partnerListingRoutes = require('./routes/partnerListingRoutes');
 const cartRoutes = require('./routes/cartRoutes');
+const orderRoutes = require('./routes/orderRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -36,6 +37,7 @@ app.use('/api/calculator', calculatorRoutes);
 app.use('/api/partner/listings', partnerListingRoutes);
 app.use('/api', catalogRoutes);
 app.use('/api/cart', cartRoutes);
+app.use('/api/orders', orderRoutes);
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ error: 'Something went wrong' });
