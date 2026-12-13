@@ -82,7 +82,7 @@ function MegaMenu() {
   const [open, setOpen] = React.useState(false);
   const ref = React.useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  // A click "pins" the menu open: moving the cursor away no longer closes it.
+  // Clicking the arrow "pins" the menu open: moving the cursor away no longer closes it.
   const pinned = React.useRef(false);
   const closeTimer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -107,8 +107,7 @@ function MegaMenu() {
   };
 
   React.useEffect(() => {
-    // Stay open when the pinned click is what brought us to the marketplace.
-    if (!(pinned.current && pathname === '/marketplace')) close();
+    close();
   }, [pathname, close]);
   React.useEffect(() => {
     const onDoc = (e: MouseEvent) => {
@@ -142,7 +141,8 @@ function MegaMenu() {
           href="/marketplace"
           onMouseEnter={show}
           onClick={(e) => {
-            if (!(e.metaKey || e.ctrlKey || e.shiftKey)) pin();
+            // Going to the page: get the menu out of the way (not for open-in-new-tab).
+            if (!(e.metaKey || e.ctrlKey || e.shiftKey)) close();
           }}
           className={cn(
             'rounded-ctl px-3 py-2 text-sm transition-colors hover:text-primary',

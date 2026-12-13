@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
-import { Headset, MessageCircle, PhoneCall } from 'lucide-react';
+import { MessageCircle, PhoneCall } from 'lucide-react';
 import { CallbackForm } from '@/components/domain/callback-form';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
@@ -23,7 +23,7 @@ export function ContactMenu({ className }: { className?: string }) {
             className={className}
             aria-label={`${t('callback.title')} / ${t('callback.whatsapp')}`}
           >
-            <Headset />
+            <PhoneCall />
           </Button>
         </DropdownTrigger>
         <DropdownContent>
