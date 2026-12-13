@@ -16,6 +16,7 @@ import {
   ThemeToggle,
 } from './header-controls';
 import { CallbackForm } from '@/components/domain/callback-form';
+import { WHATSAPP_URL } from '@/components/domain/contact-menu';
 import { cn } from '@/lib/utils';
 
 const NAV = [
@@ -470,7 +471,7 @@ export function FloatingContact() {
         </DialogContent>
       </Dialog>
       <a
-        href="https://wa.me/8800000000000"
+        href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer nofollow"
         aria-label={t('callback.whatsapp')}

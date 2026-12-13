@@ -8,6 +8,7 @@ import { aiService } from '@/services/content';
 import { useFormat } from '@/hooks/use-format';
 import { Link } from '@/i18n/navigation';
 import { PageHeader } from '@/components/domain/blocks';
+import { ContactMenu } from '@/components/domain/contact-menu';
 import { ProductCard } from '@/components/domain/product-card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -45,6 +46,8 @@ export default function AssistantPage() {
           </span>
         }
         subtitle={t('ai.subtitle')}
+        // Phones only: larger screens still have the floating buttons.
+        titleAside={<ContactMenu className="shrink-0 md:hidden" />}
         crumbs={[{ label: t('nav.home'), href: '/' }, { label: t('ai.title') }]}
       />
       <Alert tone="info">{t('ai.disclaimer')}</Alert>
