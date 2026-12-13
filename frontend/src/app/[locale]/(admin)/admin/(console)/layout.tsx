@@ -4,8 +4,11 @@ import {
   BarChart3,
   Bell,
   BookOpenCheck,
+  Eye,
   FileClock,
   Gauge,
+  Grid3x3,
+
   LayoutTemplate,
   ListChecks,
   PhoneCall,
@@ -32,6 +35,9 @@ const RAIL: NavItem[] = [
   { key: 'audit', href: '/admin/audit', icon: FileClock },
   { key: 'notifications', href: '/admin/notifications', icon: Bell },
   { key: 'settings', href: '/admin/settings', icon: Settings },
+  { key: 'vizAssets', href: '/admin/visualizer-assets', icon: Grid3x3 },
+   { key: 'vizStats', href: '/admin/visualizer-stats', icon: Eye },
+
 ];
 const TOP = RAIL.filter((x) => ['overview', 'users', 'verification', 'moderation'].includes(x.key));
 
