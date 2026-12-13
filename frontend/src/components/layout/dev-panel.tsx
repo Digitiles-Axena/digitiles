@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { useRouter } from '@/i18n/navigation';
 import { useSession } from '@/hooks/use-session';
 import { cn } from '@/lib/utils';
+import { DEMO_CODE, DEMO_PASSWORD } from '@/lib/demo';
 
 /**
  * DEV-ONLY "Sign in as" panel + mock controls (latency, failure rate, reset, expire session).
@@ -137,7 +138,9 @@ export function DevPanel() {
               </Button>
             </div>
             <p className="pt-1 text-2xs text-text-muted">
-              Password for all demo accounts: demo1234 · OTP/MFA: 123456 ·{' '}
+              {DEMO_PASSWORD
+                ? `Password for all demo accounts: ${DEMO_PASSWORD} · OTP/MFA: ${DEMO_CODE} · `
+                : 'Demo sign-in is off in this build · '}
               <a className="underline" href={`/${locale}/design-preview`}>
                 Design preview
               </a>

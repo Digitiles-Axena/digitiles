@@ -14,7 +14,16 @@ export function TabsList({ className, ...p }: T.TabsListProps) {
     />
   );
 }
-export function TabsTrigger({ className, ...p }: T.TabsTriggerProps) {
+/**
+ * Most tabs here are switches that change the content below them without a TabsContent panel. Radix would still
+ * point aria-controls at a panel id that does not exist (an invalid ARIA reference), so it is left out unless
+ * `hasPanel` says a TabsContent with the same value exists.
+ */
+export function TabsTrigger({
+  className,
+  hasPanel = false,
+  ...p
+}: T.TabsTriggerProps & { hasPanel?: boolean }) {
   return (
     <T.Trigger
       className={cn(
@@ -22,6 +31,7 @@ export function TabsTrigger({ className, ...p }: T.TabsTriggerProps) {
         className,
       )}
       {...p}
+      {...(hasPanel ? {} : { 'aria-controls': undefined })}
     />
   );
 }

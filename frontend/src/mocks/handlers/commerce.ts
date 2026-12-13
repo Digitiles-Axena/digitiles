@@ -276,6 +276,18 @@ export const commerceHandlers = [
     const code = `DT-${2050 + (db.seq % 1000)}`;
     const categoryId = str(body.categoryId);
     const district = str(body.district);
+    // Several products (from a visualizer design): each must exist; their sellers are always included.
+    const items = (
+      Array.isArray(body.items) ? (body.items as { productId?: unknown; boxes?: unknown }[]) : []
+    )
+      .slice(0, 12)
+      .map((it) => {
+        const p = db.products.find((x) => x.id === str(it.productId));
+        const boxes = Math.round(num(it.boxes));
+        if (!p || !isPublic(p) || boxes < 1)
+          throw E.validation('পণ্যের তালিকা সঠিক নয়।', 'The product list is not valid.');
+        return { productId: p.id, name: p.name, boxes, partnerId: p.partnerId };
+      });
     // Routing: verified partners matching category (stock a product in it) + district coverage.
     const product = db.products.find((p) => p.id === str(body.productId));
     const routed = db.partners
@@ -290,6 +302,7 @@ export const commerceHandlers = [
       )
       .map((p) => p.id);
     if (product && !routed.includes(product.partnerId)) routed.unshift(product.partnerId);
+    for (const it of items) if (!routed.includes(it.partnerId)) routed.push(it.partnerId);
     const submitted = rfqMachine.transition('draft', 'submitted', 'customer', {
       actorId: user.id,
       actorName: user.name,
@@ -316,6 +329,7 @@ export const commerceHandlers = [
       neededBy: new Date(str(body.neededBy)).toISOString(),
       notes: str(body.notes),
       attachments: (body.attachments as { id: string; name: string; sizeKb: number; mime: string }[]) ?? [],
+      items: items.map(({ productId, name, boxes }) => ({ productId, name, boxes })),
       status: open.state,
       routedPartnerIds: routed,
       quotationCount: 0,
@@ -662,38 +676,6 @@ export const commerceHandlers = [
     });
     commit();
     return { saved: true };
-  }),
-  route('post', '/visualizations', ({ request, body }) => {
-    const user = currentUser(request);
-    const db = getDb();
-    const v = {
-      id: nextId('viz'),
-      room: str(body.room),
-      lengthFt: num(body.lengthFt),
-      widthFt: num(body.widthFt),
-      productId: str(body.productId),
-      mode: str(body.mode, '2d') as '2d',
-      grout: str(body.grout, '#d9d9d9'),
-      rotation: num(body.rotation),
-      scale: num(body.scale, 1),
-      createdAt: now(),
-    };
-    db.visualizations.push(v);
-    const p = db.products.find((x) => x.id === v.productId);
-    (db.saved[user.id] ??= []).unshift({
-      id: nextId('sv'),
-      kind: 'visualization',
-      refId: v.id,
-      title: { bn: `${p?.name.bn ?? ''} — ${v.room}`, en: `${p?.name.en ?? ''} — ${v.room}` },
-      swatch: p?.swatch ?? { base: '#EEF1F4', accent: '#B95408', pattern: 'plain' },
-      href: `/visualizer?product=${p?.slug ?? ''}&room=${v.room}&l=${v.lengthFt}&w=${v.widthFt}`,
-      createdAt: now(),
-    });
-    commit();
-    return {
-      ...v,
-      shareUrl: `/visualizer?product=${p?.slug ?? ''}&room=${v.room}&l=${v.lengthFt}&w=${v.widthFt}`,
-    };
   }),
   route('post', '/estimator/boxes', ({ body }) => {
     const size = parseTileSize(str(body.size)) ?? { w: 600, l: 600 };

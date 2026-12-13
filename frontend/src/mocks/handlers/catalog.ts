@@ -1,7 +1,14 @@
 import type { Product } from '@/contracts';
 import { totalStock } from '@/domain/lots';
 import { getDb } from '../db';
-import { E, isPublic, optionalUser, paginate, route, str, toCard } from '../http';
+import { E, isPublic, optionalUser, paginate, route, toCard } from '../http';
+
+const trending = () =>
+  getDb()
+    .products.filter(isPublic)
+    .sort((a, b) => b.trending - a.trending)
+    .slice(0, 8)
+    .map(toCard);
 
 /** Bengali ↔ English synonyms + common typos for typo-tolerant search (Section 6.3). */
 const SYNONYMS: Record<string, string[]> = {
@@ -211,6 +218,7 @@ export const catalogHandlers = [
       category: db.categories.find((c) => c.id === product.categoryId)!,
       partner: { ...partner, contact: null },
       related,
+      card: toCard(product),
       offers,
     };
   }),
@@ -329,15 +337,5 @@ export const catalogHandlers = [
         r.targetId === url.searchParams.get('targetId'),
     ),
   })),
-  route('get', '/catalog/trending', () => ({
-    items: getDb()
-      .products.filter(isPublic)
-      .sort((a, b) => b.trending - a.trending)
-      .slice(0, 8)
-      .map(toCard),
-  })),
-  route('post', '/search/image', ({ body }) => {
-    if (!str(body.name)) throw E.validation('একটি ছবি দিন।', 'Please provide an image.');
-    return { status: 'staged', items: [] };
-  }),
+  route('get', '/catalog/trending', () => ({ items: trending() })),
 ];

@@ -10,6 +10,10 @@ export type ProductForm = {
   sku: string;
   sqftPerBox: string;
   description: string;
+  /** Used by visualizer suggestions: a plain colour word (white, grey…), a pattern word and style tags. */
+  colour: string;
+  pattern: string;
+  styleTags: string[];
 };
 
 export const productToForm = (p: BackendProduct): ProductForm => ({
@@ -21,6 +25,9 @@ export const productToForm = (p: BackendProduct): ProductForm => ({
   sku: p.sku ?? '',
   sqftPerBox: p.sqftPerBox != null ? String(p.sqftPerBox) : '',
   description: p.description ?? '',
+  colour: p.colour ?? '',
+  pattern: p.pattern ?? '',
+  styleTags: p.styleTags ?? [],
 });
 
 export type ProductPatch = Partial<{
@@ -32,9 +39,13 @@ export type ProductPatch = Partial<{
   sku: string | null;
   sqftPerBox: number | null;
   description: string | null;
+  colour: string | null;
+  pattern: string | null;
+  styleTags: string[];
 }>;
 
-const TEXT = ['brand', 'size', 'finish', 'sku', 'description'] as const;
+const TEXT = ['brand', 'size', 'finish', 'sku', 'description', 'colour', 'pattern'] as const;
+const sameTags = (a: string[], b: string[]) => [...a].sort().join() === [...b].sort().join();
 
 /**
  * Builds the PATCH body from only the fields that changed (the backend answers 400 for an empty body
@@ -67,6 +78,7 @@ export function productPatch(
       patch.sqftPerBox = n;
     }
   }
+  if (!sameTags(form.styleTags, before.styleTags)) patch.styleTags = form.styleTags;
   return { patch };
 }
 

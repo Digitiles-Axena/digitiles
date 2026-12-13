@@ -1,8 +1,13 @@
 import type { User, Notification } from '@/contracts';
+import { DEMO_PASSWORD as DEMO } from '@/lib/demo';
 import { daysAgo } from './time';
 
-/** Mock identities for the dev "Sign in as" panel. Password for all: demo1234 */
-export const DEMO_PASSWORD = 'demo1234';
+/**
+ * Mock identities for the dev "Sign in as" panel. The password comes from lib/demo: in a production build it is a
+ * random value nobody knows (and sign-in is refused anyway).
+ */
+export const DEMO_PASSWORD =
+  DEMO ?? (typeof crypto !== 'undefined' ? crypto.randomUUID() : String(Math.random()));
 
 export const users: (User & { password: string })[] = [
   {

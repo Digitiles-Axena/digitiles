@@ -10,6 +10,8 @@ import { loginSchema, type LoginForm } from '@/contracts/forms';
 import { authService } from '@/services/auth';
 import { ApiError } from '@/services/http';
 import { useFormat } from '@/hooks/use-format';
+import { DEMO_HINTS } from '@/lib/demo';
+import { isReal } from '@/services/real/config';
 import { useRouter } from '@/i18n/navigation';
 import { AuthCard, PasswordInput, safeNext } from '@/components/auth/shared';
 import { Field } from '@/components/ui/field';
@@ -65,7 +67,10 @@ function AdminLogin() {
             {t('auth.login')}
           </Button>
         </form>
-        <p className="mt-4 text-sm text-text-muted">{t('admin.loginNote')}</p>
+        <p className="mt-4 text-sm text-text-muted">
+          {t('admin.loginNote')}
+          {DEMO_HINTS && !isReal('auth') && <> {f.tx(DEMO_HINTS.adminLogin)}</>}
+        </p>
       </AuthCard>
     </main>
   );

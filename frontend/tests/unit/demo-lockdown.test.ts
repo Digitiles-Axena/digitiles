@@ -1,0 +1,90 @@
+/**
+ * Security regression tests: a production build must not ship or accept demo credentials (VULN-01/02/03).
+ */
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const CREDENTIALS = /demo1234|123456|@digitiles\.test/;
+
+async function productionModules() {
+  vi.resetModules();
+  vi.stubEnv('NODE_ENV', 'production');
+  vi.stubEnv('NEXT_PUBLIC_DEMO_ACCOUNTS', '');
+  vi.stubEnv('NEXT_PUBLIC_REAL_API_URL', '');
+  return {
+    demo: await import('@/lib/demo'),
+    session: await import('@/mocks/session'),
+    access: await import('@/lib/admin-access'),
+    dispatch: (await import('@/mocks/server-dispatch')).dispatchMock,
+  };
+}
+
+const post = (p: string, body: unknown, cookie?: string) =>
+  new Request(`http://localhost/mock-api/v1${p}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...(cookie ? { cookie } : {}) },
+    body: JSON.stringify(body),
+  });
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.resetModules();
+});
+
+describe('production build without demo accounts', () => {
+  it('has no demo password or code', async () => {
+    const { demo } = await productionModules();
+    expect(demo.DEMO_ACCOUNTS).toBe(false);
+    expect(demo.DEMO_PASSWORD).toBeNull();
+    expect(demo.DEMO_CODE).toBeNull();
+    expect(demo.DEMO_HINTS).toBeNull();
+  });
+
+  it('refuses the known admin credentials and every other sign-in route', async () => {
+    const { dispatch } = await productionModules();
+    const attempts = [
+      post('/auth/login', { identifier: 'admin@digitiles.test', password: 'demo1234', admin: true }),
+      post('/auth/login', { identifier: 'customer@digitiles.test', password: 'demo1234' }),
+      post('/auth/demo-login', { userId: 'u-admin' }),
+      post('/auth/register', { role: 'customer', name: 'x', identifier: 'x@y.z', password: 'abcdefgh' }),
+      post('/auth/verify-otp', { userId: 'u-customer', code: '123456' }),
+      post('/auth/forgot', { identifier: 'admin@digitiles.test' }),
+      post('/auth/reset', { code: '123456', password: 'abcdefgh' }),
+    ];
+    for (const req of attempts) {
+      const res = await dispatch(req);
+      expect(res.status, req.url).toBe(403);
+      expect(JSON.stringify(await res.json())).not.toMatch(CREDENTIALS);
+    }
+  });
+
+  it('ignores a hand-written mock session cookie', async () => {
+    const { session, dispatch } = await productionModules();
+    const forged = `${session.SESSION_COOKIE}=${encodeURIComponent(`u-admin|${Date.now() + 3_600_000}|0|admin`)}`;
+    expect(session.parseSession(`u-admin|${Date.now() + 3_600_000}|0|admin`)).toBeNull();
+    const res = await dispatch(
+      new Request('http://localhost/mock-api/v1/auth/session', { headers: { cookie: forged } }),
+    );
+    expect(await res.json()).toEqual({ session: null });
+  });
+
+  it('does not serve the admin console without the real backend', async () => {
+    const { access } = await productionModules();
+    expect(access.ADMIN_CONSOLE_AVAILABLE).toBe(false);
+  });
+});
+
+describe('shipped texts', () => {
+  it('contain no account, password or code', () => {
+    const dir = path.resolve('src/messages');
+    for (const f of ['bn.json', 'en.json', ...fs.readdirSync(path.join(dir, 'source')).map((x) => `source/${x}`)])
+      expect(fs.readFileSync(path.join(dir, f), 'utf8'), f).not.toMatch(CREDENTIALS);
+  });
+
+  it('robots.txt does not name the admin console or the mock API', async () => {
+    const robots = (await import('@/app/robots')).default();
+    const text = JSON.stringify(robots);
+    expect(text).not.toMatch(/admin|mock-api|design-preview|session-expired/);
+  });
+});

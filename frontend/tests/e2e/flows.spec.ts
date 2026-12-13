@@ -29,17 +29,16 @@ test.describe('12 critical flows', () => {
     await expect(main(page)).not.toContainText(/01[3-9]\d{8}/);
   });
 
-  test('2. tile preview: visualizer 2D/3D, AR permission state', async ({ page }) => {
+  test('2. tile preview: visualizer 2D/3D, live AR fallback', async ({ page }) => {
     await page.goto('/en/visualizer');
     await expect(page.getByRole('heading', { name: 'Tile visualizer' })).toBeVisible();
     await page.getByLabel(lbl('Length (ft)')).fill('14');
     await expect(main(page).getByText(/sq ft → about \d+ boxes/)).toBeVisible();
     await main(page).getByRole('tab', { name: /3D/ }).click();
     await page.goto('/en/visualizer/ar');
-    await expect(page.getByRole('heading', { name: 'AR preview' })).toBeVisible();
-    await page.getByRole('button', { name: 'Start camera' }).click();
-    // headless Chromium has no camera: an honest fallback state must appear
-    await expect(main(page).getByRole('link', { name: 'Use the 3D view instead' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Live AR' })).toBeVisible();
+    // headless Chromium has no WebXR AR: an honest fallback state must appear
+    await expect(main(page).getByRole('link', { name: 'Use a room photo instead' })).toBeVisible();
   });
 
   test('3. quantity and budget: calculator → result → RFQ', async ({ page }) => {

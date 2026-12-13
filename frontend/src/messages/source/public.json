@@ -220,7 +220,6 @@
     "totalStock": ["মোট স্টক: {n} বক্স", "Total stock: {n} boxes"],
     "addToCart": ["কার্টে যোগ করুন", "Add to cart"],
     "customerOnly": ["কেনাকাটার জন্য গ্রাহক অ্যাকাউন্ট প্রয়োজন।", "A customer account is required to buy."],
-    "visualize": ["ঘরে কেমন দেখাবে", "Visualize in a room"],
     "showContact": ["যোগাযোগের তথ্য দেখুন", "Show contact details"],
     "contactSignIn": ["যোগাযোগের তথ্য দেখতে লগইন করুন।", "Log in to see contact details."],
     "contactHidden": [
@@ -317,19 +316,86 @@
   "imageSearch": {
     "title": ["ছবি দিয়ে খুঁজুন", "Search by image"],
     "subtitle": [
-      "একটি টাইলসের ছবি দিন — কাছাকাছি পণ্য দেখাব",
-      "Upload a tile photo — we will show similar products"
+      "টাইলসের একটি ছবি দিন — দেখতে কাছাকাছি টাইলস দেখাব",
+      "Show us a photo of a tile — we'll find tiles that look similar"
     ],
-    "drop": ["ছবি তুলুন বা বেছে নিন", "Take or choose a photo"],
+    "take": ["ছবি তুলুন", "Take photo"],
+    "choose": ["ছবি বেছে নিন", "Choose photo"],
+    "another": ["অন্য ছবি", "Another photo"],
+    "drop": ["অথবা ছবিটি এখানে টেনে আনুন", "or drop a photo here"],
     "limits": [
-      "JPG, PNG বা WEBP, ১০ MB পর্যন্ত। ছবিটি শুধু খোঁজার জন্য ব্যবহৃত হয়।",
-      "JPG, PNG or WEBP up to 10 MB. The photo is used only for this search."
+      "JPG, PNG বা WEBP, ১০ MB পর্যন্ত। ছবিটি আপনার ফোন বা কম্পিউটারেই মেলানো হয়, কোথাও আপলোড হয় না।",
+      "JPG, PNG or WEBP, up to 10 MB. The photo is matched on your phone or computer and is never uploaded."
     ],
-    "preview": ["আপলোড করা ছবি", "Uploaded photo"],
-    "stagedTitle": ["ছবি-খোঁজা এখনো চালু হয়নি", "Image matching is not live yet"],
-    "stagedBody": [
-      "আপাতত জনপ্রিয় পণ্য দেখানো হচ্ছে। মডেল চালু হলে আসল মিল দেখাবে।",
-      "Popular products are shown for now. Real matches appear once the model launches."
+    "unreadable": [
+      "ছবিটি খোলা গেল না। অন্য একটি ছবি দিন।",
+      "This photo could not be opened. Try another one."
+    ],
+    "preview": ["আপনার ছবি", "Your photo"],
+    "frameTitle": ["টাইলসটি ফ্রেমে আনুন", "Frame the tile"],
+    "frameHelp": [
+      "চৌকো ঘরটি টেনে বা ছবিতে ট্যাপ করে টাইলসের ওপর রাখুন। দিনের আলোয় তোলা একটি টাইলস সবচেয়ে ভালো মেলে।",
+      "Drag the square, or tap the photo, to put it on the tile. One tile photographed in daylight matches best."
+    ],
+    "frameLabel": ["মেলানোর জায়গা। তীরচিহ্ন দিয়ে সরান।", "Area to match. Move it with the arrow keys."],
+    "frameSize": ["চৌকো ঘরের মাপ", "Square size"],
+    "yourTile": ["আপনার টাইলস", "Your tile"],
+    "describe": ["{colour} · {pattern}", "{colour} · {pattern}"],
+    "colourTone": ["{tone} {colour}", "{tone} {colour}"],
+    "tone": {
+      "light": ["হালকা", "light"],
+      "dark": ["গাঢ়", "dark"]
+    },
+    "colour": {
+      "white": ["সাদা", "white"],
+      "cream": ["ক্রিম", "cream"],
+      "beige": ["বেইজ", "beige"],
+      "grey": ["ধূসর", "grey"],
+      "black": ["কালো", "black"],
+      "brown": ["বাদামি", "brown"],
+      "red": ["লাল", "red"],
+      "yellow": ["হলুদ", "yellow"],
+      "green": ["সবুজ", "green"],
+      "blue": ["নীল", "blue"],
+      "purple": ["বেগুনি", "purple"]
+    },
+    "pattern": {
+      "calm": ["প্লেইন বা হালকা নকশা", "plain or subtle pattern"],
+      "lined": ["রেখা বা আঁশ", "lines or grain"],
+      "speckled": ["ছিটছিটে বা খসখসে", "speckled or textured"],
+      "busy": ["ঘন নকশা বা কয়েক রং", "busy pattern or several colours"]
+    },
+    "surface": ["কোথায় লাগাবেন", "Where it goes"],
+    "all": ["সব", "All"],
+    "floor": ["মেঝে", "Floor"],
+    "wall": ["দেয়াল", "Wall"],
+    "inStock": ["শুধু স্টকে আছে এমন", "In stock only"],
+    "results": ["দেখতে কাছাকাছি টাইলস", "Tiles that look similar"],
+    "comparing": ["টাইলস মেলানো হচ্ছে… ({done}/{total})", "Comparing tiles… ({done}/{total})"],
+    "checkingPhotos": ["পণ্যের আসল ছবির সঙ্গে মেলানো হচ্ছে…", "Checking product photos…"],
+    "disclaimer": [
+      "শুধু রং ও নকশা দেখে মেলানো। ছবি থেকে ব্র্যান্ড, মাপ বা ঠিক কোন মডেল তা বোঝা যায় না — কেনার আগে পণ্যটি দেখে নিন।",
+      "Matched by colour and pattern only. A photo cannot show the brand, the size or the exact model, so check the product before you buy."
+    ],
+    "noneClose": [
+      "কোনো টাইলসের রং খুব কাছাকাছি নয়। টাইলসটি আরও কাছ থেকে ফ্রেমে আনুন, বা মার্কেটপ্লেস দেখুন।",
+      "None of our tiles is very close in colour. Frame the tile more tightly, or browse the marketplace."
+    ],
+    "noResults": ["এই বাছাইয়ে কোনো টাইলস নেই।", "No tiles match these filters."],
+    "similarColour": ["রং কাছাকাছি", "Similar colour"],
+    "similarPattern": ["নকশা কাছাকাছি", "Similar pattern"],
+    "source": {
+      "texture": ["পণ্যের আসল ছবির সঙ্গে মেলানো", "Compared with the product photo"],
+      "drawing": ["পণ্যের রঙের নমুনার সঙ্গে মেলানো", "Compared with the product's colour sample"],
+      "description": ["শুধু পণ্যের রঙের নাম দিয়ে মেলানো", "Compared by the product's colour name only"]
+    },
+    "notCompared": [
+      "{count}টি টাইলসের রঙের তথ্য নেই, তাই মেলানো যায়নি।",
+      "{count, plural, one {# tile has} other {# tiles have}} no colour data and could not be compared."
+    ],
+    "loadError": [
+      "টাইলসের তালিকা আনা যায়নি। আবার চেষ্টা করুন।",
+      "The tile list could not be loaded. Please try again."
     ],
     "browse": ["মার্কেটপ্লেস দেখুন", "Browse the marketplace"]
   },
@@ -353,71 +419,165 @@
       "{area} sq ft → about {boxes} boxes, roughly {cost}"
     ],
     "save": ["সংরক্ষণ করুন", "Save"],
-    "saved": ["ভিজ্যুয়ালাইজেশন সংরক্ষিত", "Visualization saved"],
     "signInToSave": ["সংরক্ষণে লগইন করুন", "Log in to save"],
-    "share": ["লিংক কপি করুন", "Copy share link"],
     "linkCopied": ["লিংক কপি হয়েছে", "Link copied"],
-    "tryAr": ["এআর-এ দেখুন", "Try AR"],
     "disclaimer": [
       "স্ক্রিনে রং আসল টাইলস থেকে কিছুটা ভিন্ন হতে পারে।",
       "On-screen colours can differ slightly from real tiles."
     ]
   },
   "ar": {
-    "title": ["এআর প্রিভিউ", "AR preview"],
-    "subtitle": ["ক্যামেরা দিয়ে নিজের মেঝেতে টাইলস দেখুন", "Preview tiles on your own floor with the camera"],
-    "intro": [
-      "ক্যামেরা চালু করে মেঝের দিকে ধরুন। আপনার ছবি কোথাও পাঠানো হয় না।",
-      "Turn on the camera and point it at the floor. Your video never leaves the device."
+    "title": ["লাইভ এআর", "Live AR"],
+    "subtitle": [
+      "ক্যামেরায় নিজের মেঝেতে আসল মাপে টাইলস দেখুন",
+      "See tiles on your own floor through the camera, at their real size"
     ],
-    "start": ["ক্যামেরা চালু করুন", "Start camera"],
+    "intro": [
+      "ফোনটি মেঝের দিকে ধরুন, জায়গাটি চিহ্নিত করুন, টাইলস আসল মাপে দেখা যাবে। ক্যামেরার দৃশ্য আপনার ফোনেই থাকে।",
+      "Point your phone at the floor, mark the area, and the tiles appear at their real size. The camera view stays on your phone."
+    ],
+    "steps": {
+      "scan": [
+        "ফোনটি ধীরে ধীরে মেঝের ওপর ঘোরান, যতক্ষণ না একটি বৃত্ত দেখা যায়।",
+        "Move the phone slowly over the floor until a ring appears."
+      ],
+      "mark": [
+        "কোণগুলোতে ট্যাপ করে জায়গাটি চিহ্নিত করুন, অথবা ২ মি × ২ মি জায়গা নিন।",
+        "Tap the corners of the area, or take a 2 m × 2 m area."
+      ],
+      "tiles": [
+        "টাইলস, প্যাটার্ন ও গ্রাউট বদলান; পরিমাণ সঙ্গে সঙ্গে দেখুন।",
+        "Change the tile, pattern and grout; see the quantity right away."
+      ]
+    },
+    "devices": [
+      "এআর-কোর সমর্থিত অ্যান্ড্রয়েড ফোনে ক্রোমে চলে। অন্য ডিভাইসে ঘরের ছবি দিয়ে একই টাইলস আসল মাপে দেখা যায়।",
+      "Works in Chrome on Android phones that support ARCore. On other devices, a photo of the room shows the same tiles at true size."
+    ],
+    "signInHint": [
+      "ছবি ডিজাইন হিসেবে সংরক্ষণ করতে চাইলে আগে সাইন ইন করুন।",
+      "Sign in first if you want to save pictures as designs."
+    ],
+    "start": ["লাইভ এআর শুরু করুন", "Start live AR"],
+    "startAgain": ["আবার শুরু করুন", "Start again"],
+    "starting": ["এআর চালু হচ্ছে…", "Starting AR…"],
     "checking": ["ডিভাইস যাচাই হচ্ছে…", "Checking your device…"],
-    "camera": ["ক্যামেরা প্রিভিউ", "Camera preview"],
-    "fallback": ["৩ডি ভিউ ব্যবহার করুন", "Use the 3D view instead"],
+    "toPhoto": ["ঘরের ছবি ব্যবহার করুন", "Use a room photo instead"],
+    "to3d": ["৩ডি রুম ব্যবহার করুন", "Use the 3D room"],
     "states": {
-      "unsupported": {
-        "title": ["এই ডিভাইসে এআর চলবে না", "AR is not supported on this device"],
-        "body": [
-          "ক্যামেরা সাপোর্ট করে এমন মোবাইল ব্রাউজার ব্যবহার করুন, অথবা ৩ডি ভিউ দেখুন।",
-          "Use a mobile browser with camera support, or try the 3D view."
-        ]
-      },
-      "insecure": {
-        "title": ["নিরাপদ সংযোগ প্রয়োজন", "A secure connection is required"],
-        "body": [
-          "ক্যামেরা শুধু HTTPS বা localhost-এ চালু হয়।",
-          "The camera only works over HTTPS or on localhost."
-        ]
-      },
-      "denied": {
-        "title": ["ক্যামেরার অনুমতি দেওয়া হয়নি", "Camera permission was denied"],
-        "body": [
-          "ব্রাউজারের সাইট সেটিংস থেকে ক্যামেরা অনুমতি দিন, তারপর আবার চেষ্টা করুন।",
-          "Allow camera access in your browser's site settings, then try again."
-        ]
-      },
-      "no_camera": {
-        "title": ["কোনো ক্যামেরা পাওয়া যায়নি", "No camera found"],
-        "body": ["ক্যামেরাযুক্ত ডিভাইস ব্যবহার করুন।", "Use a device with a camera."]
-      },
-      "scanning": {
-        "title": ["মেঝে খোঁজা হচ্ছে…", "Looking for the floor…"],
-        "body": [
-          "ফোনটি ধীরে ধীরে নাড়ান যাতে মেঝে চেনা যায়।",
-          "Move the phone slowly so the floor can be detected."
-        ]
-      },
-      "no_surface": {
-        "title": ["মেঝে শনাক্ত হয়নি", "No floor detected"],
-        "body": [
-          "সারফেস শনাক্তকরণ এখনো চালু হয়নি (শীঘ্রই আসছে)। আপাতত ৩ডি ভিউ ব্যবহার করুন।",
-          "Surface detection is not live yet (coming soon). Use the 3D view for now."
-        ]
+      "disabled": {
+        "title": ["লাইভ এআর এখন বন্ধ আছে", "Live AR is switched off for now"],
+        "body": ["ঘরের ছবি বা ৩ডি রুম ব্যবহার করুন।", "Use a room photo or the 3D room instead."]
       },
       "offline": {
         "title": ["ইন্টারনেট সংযোগ নেই", "You are offline"],
         "body": ["সংযোগ ফিরে এলে আবার চেষ্টা করুন।", "Try again when you are back online."]
+      },
+      "insecure": {
+        "title": ["নিরাপদ সংযোগ প্রয়োজন", "A secure connection is required"],
+        "body": ["এআর শুধু HTTPS বা localhost-এ চালু হয়।", "AR only works over HTTPS or on localhost."]
+      },
+      "unsupported": {
+        "title": [
+          "এই ডিভাইস বা ব্রাউজারে লাইভ এআর চলবে না",
+          "Live AR is not available on this device or browser"
+        ],
+        "body": [
+          "লাইভ এআর-এর জন্য এআর-কোর সমর্থিত অ্যান্ড্রয়েড ফোনে ক্রোম লাগবে। আইফোন ও অন্য ডিভাইসে ঘরের একটি ছবি দিয়ে একই টাইলস আসল মাপে দেখুন।",
+          "Live AR needs Chrome on an Android phone that supports ARCore. On iPhones and other devices, use a photo of the room to see the same tiles at true size."
+        ]
+      },
+      "denied": {
+        "title": ["ক্যামেরা বা এআর-এর অনুমতি দেওয়া হয়নি", "Camera or AR permission was refused"],
+        "body": [
+          "ব্রাউজারের সাইট সেটিংস থেকে অনুমতি দিয়ে আবার চেষ্টা করুন, অথবা ঘরের ছবি ব্যবহার করুন।",
+          "Allow it in your browser's site settings and try again, or use a room photo."
+        ]
+      },
+      "failed": {
+        "title": ["লাইভ এআর চালু করা যায়নি", "Live AR could not start"],
+        "body": [
+          "এই ফোনে এআর চালু হয়নি। আবার চেষ্টা করুন, অথবা ঘরের ছবি ব্যবহার করুন।",
+          "AR did not start on this phone. Try again, or use a room photo."
+        ]
+      },
+      "ended": {
+        "title": ["লাইভ এআর শেষ হয়েছে", "Live AR has ended"],
+        "body": [
+          "আবার শুরু করুন, অথবা ডিজাইন সংরক্ষণ ও সম্পাদনার জন্য ঘরের ছবি ব্যবহার করুন।",
+          "Start again, or use a room photo to save and edit a design."
+        ]
       }
+    },
+    "live": {
+      "exit": ["এআর থেকে বের হন", "Exit AR"],
+      "scanning": ["ফোনটি ধীরে ধীরে মেঝের ওপর ঘোরান", "Move your phone slowly over the floor"],
+      "pointAtFloor": [
+        "বৃত্তটি দেখা না যাওয়া পর্যন্ত মেঝের দিকে ধরুন",
+        "Point at the floor until the ring appears"
+      ],
+      "markHint": [
+        "জায়গার কোণগুলোতে ট্যাপ করুন। শেষ করতে প্রথম বিন্দুর কাছে ট্যাপ করুন বা ‘সম্পন্ন’ চাপুন।",
+        "Tap the corners of the area. Tap near the first point, or press Done, to finish."
+      ],
+      "marks": [
+        "{count, plural, one {{n}টি বিন্দু} other {{n}টি বিন্দু}}",
+        "{count, plural, one {{n} point} other {{n} points}}"
+      ],
+      "addPoint": ["বিন্দু যোগ করুন", "Add point"],
+      "done": ["সম্পন্ন", "Done"],
+      "patch": ["২ মি × ২ মি জায়গা", "2 m × 2 m area"],
+      "undo": ["আগের অবস্থায়", "Undo"],
+      "clear": ["নতুন করে শুরু", "Start over"],
+      "area": ["জায়গা: {m2} বর্গমিটার", "Area: {m2} m²"],
+      "refused": {
+        "too-close": ["বিন্দুটি আগেরটির খুব কাছে।", "That point is too close to the last one."],
+        "crossing": [
+          "রেখা একে অপরকে কাটতে পারবে না। অন্য বিন্দু বেছে নিন।",
+          "Edges can't cross. Pick another point."
+        ],
+        "full": ["সর্বোচ্চ ১২টি বিন্দু। ‘সম্পন্ন’ চাপুন।", "That's the most points (12). Press Done."],
+        "too-small": [
+          "অন্তত তিনটি বিন্দু দিয়ে একটি জায়গা চিহ্নিত করুন।",
+          "Mark at least three points around an area."
+        ]
+      },
+      "noFloor": {
+        "title": ["মেঝে পাওয়া যায়নি", "No floor found"],
+        "body": [
+          "আলো বাড়ান, নকশা বা টেক্সচারযুক্ত মেঝের দিকে ধরুন, এবং ধীরে ধীরে ঘোরান।",
+          "Turn on more light, point at a floor with some pattern or texture, and move slowly."
+        ],
+        "retry": ["আবার খুঁজুন", "Keep scanning"]
+      },
+      "noOcclusion": [
+        "টাইলস সবকিছুর ওপরে আঁকা হয়। ভালো দেখতে জায়গাটি ফাঁকা রাখুন।",
+        "Tiles are drawn over everything. Clear the area for the best view."
+      ],
+      "loadingTiles": ["টাইলসের ছবি আসছে…", "Loading the tile picture…"],
+      "showTiles": ["টাইলস ও পরিমাণ", "Tiles and quantity"],
+      "hideTiles": ["লুকান", "Hide"],
+      "snapshot": ["ছবি তুলুন", "Take a picture"],
+      "snapshotFailed": ["ছবি তোলা যায়নি। আবার চেষ্টা করুন।", "The picture could not be taken. Try again."],
+      "noCameraAccess": [
+        "এই ফোনে এআর থেকে ছবি সংরক্ষণ করা যায় না। ডিজাইন সংরক্ষণ ও শেয়ারের জন্য ঘরের ছবি ব্যবহার করুন।",
+        "This phone can't save pictures from AR. Use a room photo to save and share a design."
+      ],
+      "pictureTitle": ["তোলা ছবি", "Your picture"],
+      "pictureAlt": ["মেঝেতে টাইলসসহ ক্যামেরার ছবি", "Camera picture with the tiles on the floor"],
+      "download": ["ছবি ডাউনলোড করুন", "Download picture"],
+      "back": ["এআর-এ ফিরে যান", "Back to AR"],
+      "noMarks": [
+        "চিহ্নিত মেঝে ছবিতে যথেষ্ট দেখা যাচ্ছে না, তাই শুধু ডাউনলোড করা যাবে। একটু পিছিয়ে আবার ছবি তুললে ডিজাইন হিসেবে সংরক্ষণ করা যাবে।",
+        "Not enough of the marked floor is in the picture, so it can only be downloaded. Step back and take it again to save it as a design."
+      ],
+      "savedOpen": ["ছবি মোডে খুলুন", "Open in photo mode"],
+      "savedHint": [
+        "সংরক্ষিত হয়েছে। ছবি মোডে খুলে কোণ ও টাইলস ঠিক করতে পারবেন।",
+        "Saved. Open it in photo mode to fine-tune the corners and tiles."
+      ],
+      "privacy": ["‘সংরক্ষণ’ চাপলেই কেবল ছবি আপলোড হয়।", "The picture is only uploaded when you press Save."],
+      "defaultTitle": ["লাইভ এআর · {room}", "Live AR · {room}"]
     }
   },
   "calc": {
@@ -465,10 +625,7 @@
       "এটি অনুমান। চূড়ান্ত দাম বিক্রেতার কোটেশনে।",
       "This is an estimate. Final prices come from seller quotations."
     ],
-    "serverChecked": [
-      "সার্ভার দিয়ে যাচাই করা হিসাব",
-      "Quantity confirmed by the DigiTiles server"
-    ],
+    "serverChecked": ["সার্ভার দিয়ে যাচাই করা হিসাব", "Quantity confirmed by the DigiTiles server"],
     "serverOffline": [
       "সার্ভারের সাথে সংযোগ হয়নি — আপনার ব্রাউজারের হিসাব দেখানো হচ্ছে।",
       "Could not reach the server — showing the in-browser estimate."
@@ -849,5 +1006,636 @@
         "Use the arrows, the ← → keys or swipe to turn pages."
       ]
     }
+  },
+  "vizPhoto": {
+    "modeLabel": ["ভিজ্যুয়ালাইজারের ধরন", "Visualizer mode"],
+    "modes": {
+      "room": ["ঘরের মডেল", "Room model"],
+      "photo": ["আপনার ঘরের ছবি", "Your room photo"],
+      "ar": ["লাইভ এআর", "Live AR"]
+    },
+    "stepsLabel": ["ধাপসমূহ", "Steps"],
+    "steps": {
+      "photo": ["ছবি", "Photo"],
+      "floor": ["মেঝের কোণ", "Floor corners"],
+      "scale": ["মাপ", "Size"],
+      "tiles": ["টাইলস", "Tiles"]
+    },
+    "photoTitle": ["ঘরের একটি ছবি তুলুন বা বেছে নিন", "Take or choose a photo of your room"],
+    "takePhoto": ["ছবি তুলুন", "Take a photo"],
+    "choosePhoto": ["ছবি বেছে নিন", "Choose a photo"],
+    "photoAlt": ["আপনার ঘরের ছবি", "Your room photo"],
+    "tipsTitle": ["ভালো ফলের জন্য", "For the best result"],
+    "tips": {
+      "stand": [
+        "দরজা বা এক কোণ থেকে, বুক সমান উঁচুতে ফোন সোজা ধরে ছবি তুলুন।",
+        "Stand in the doorway or a corner and hold the phone upright at chest height."
+      ],
+      "corners": [
+        "মেঝের যেখানে দেয়াল মিলেছে সেই কোণগুলো যেন ছবিতে আসে।",
+        "Include the corners where the floor meets the walls."
+      ],
+      "light": ["ঘরে যথেষ্ট আলো রাখুন; ফ্ল্যাশ ছাড়া তুলুন।", "Use good light and no flash."]
+    },
+    "privacy": [
+      "আপনার ছবি এই ডিভাইসেই থাকে, যদি না আপনি ডিজাইনটি সংরক্ষণ করেন — তখন ছবিটি শুধু আপনার জন্য গোপনে রাখা হয়। ছবির লোকেশনসহ সব মেটাডেটা মুছে ফেলা হয়।",
+      "Your photo stays on this device unless you save the design — then it is stored privately, for you only. Location and other metadata are removed."
+    ],
+    "errors": {
+      "type": ["শুধু JPEG, PNG বা WebP ছবি ব্যবহার করা যাবে।", "Only JPEG, PNG or WebP photos can be used."],
+      "size": ["ছবিটি ১০ মেগাবাইটের বেশি।", "The photo is larger than 10 MB."],
+      "decode": [
+        "ছবিটি খোলা যায়নি। অন্য একটি ছবি চেষ্টা করুন।",
+        "The photo could not be opened. Try another one."
+      ]
+    },
+    "warnings": {
+      "dark": [
+        "ছবিটি বেশ অন্ধকার; টাইলসের রং ঠিকমতো বোঝা নাও যেতে পারে।",
+        "The photo is quite dark, so tile colours may be hard to judge."
+      ],
+      "blurry": [
+        "ছবিটি ঝাপসা মনে হচ্ছে; কোণগুলো ঠিকভাবে বসানো কঠিন হতে পারে।",
+        "The photo looks blurred, which makes the corners hard to place."
+      ]
+    },
+    "floorTitle": ["মেঝের চারটি কোণ বসান", "Place the four floor corners"],
+    "floorHint": [
+      "চারটি বিন্দু টেনে মেঝের ওপর একটি আয়তক্ষেত্রের কোণে বসান, যেমন যেখানে মেঝে দেয়ালে মিলেছে বা একটি কার্পেটের কোণ।",
+      "Drag the four points onto the corners of a rectangle on the floor, such as where the floor meets the walls, or the corners of a rug."
+    ],
+    "gridHint": [
+      "জালের ঘরগুলো মেঝের ওপর বর্গাকার দেখালে কোণগুলো ঠিক আছে। না হলে কোণ বা লেন্স বদলে দেখুন।",
+      "When the grid squares look square on your floor, the corners are right. If not, adjust the corners or the lens."
+    ],
+    "lens": ["কোন ক্যামেরায় তোলা", "Camera lens"],
+    "lenses": {
+      "exif": ["ছবি থেকে ({mm} মিমি সমতুল্য)", "From the photo ({mm} mm equivalent)"],
+      "auto": ["কোণ থেকে অনুমান (প্রায় {mm} মিমি)", "From the corners (about {mm} mm)"],
+      "autoNone": ["কোণ থেকে (সাধারণ ক্যামেরা ধরা হলো)", "From the corners (main camera assumed)"],
+      "ultrawide": ["আল্ট্রা-ওয়াইড (০.৫×)", "Ultra-wide (0.5×)"],
+      "main": ["সাধারণ ক্যামেরা (১×)", "Main camera (1×)"],
+      "zoom": ["জুম (২×)", "Zoom (2×)"]
+    },
+    "lensUnknown": [
+      "ছবিতে লেন্সের তথ্য নেই, তাই কোণগুলো থেকে অনুমান করা হচ্ছে। জাল ঠিক না দেখালে আপনার ফোনের লেন্স বেছে নিন।",
+      "The photo does not say which lens was used, so it is estimated from the corners. If the grid looks wrong, pick your phone's lens."
+    ],
+    "quadInvalid": [
+      "কোণগুলো একটি আয়তক্ষেত্র হিসেবে মিলছে না। বিন্দুগুলো যেন একটি অন্যটিকে না পেরোয়।",
+      "These corners do not form a rectangle on the floor. Make sure the edges do not cross."
+    ],
+    "fitPoor": [
+      "এই লেন্সে কোণগুলো ঠিক আয়তক্ষেত্র হচ্ছে না। কোণগুলো আবার দেখুন বা অন্য লেন্স বেছে নিন।",
+      "With this lens the corners do not quite form a rectangle. Check the corners or try another lens."
+    ],
+    "next": ["পরের ধাপ", "Next"],
+    "back": ["আগের ধাপ", "Back"],
+    "otherPhoto": ["অন্য ছবি", "Use another photo"],
+    "scaleTitle": ["একটি মাপ দিন", "Enter one measurement"],
+    "scaleHint": [
+      "হলুদ দাগ দেওয়া পাশের আসল দৈর্ঘ্য দিন। এ থেকেই টাইলসের আসল মাপ ও পরিমাণ হিসাব হয়, তাই এই ধাপ বাদ দেওয়া যায় না।",
+      "Enter the real length of the edge marked in yellow. It sets the true tile size and the quantities, so this step is required."
+    ],
+    "edge": ["কোন পাশ", "Edge"],
+    "edges": {
+      "back": ["দূরের পাশ (ওপরে)", "Far edge (top)"],
+      "right": ["ডান পাশ", "Right edge"],
+      "front": ["কাছের পাশ (নিচে)", "Near edge (bottom)"],
+      "left": ["বাম পাশ", "Left edge"]
+    },
+    "edgeLength": ["দৈর্ঘ্য ({unit})", "Length ({unit})"],
+    "lengthRange": ["{min} থেকে {max} {unit}-এর মধ্যে দিন।", "Enter between {min} and {max} {unit}."],
+    "useLength": ["এই মাপ ব্যবহার করুন", "Use this length"],
+    "keepAsPhoto": ["যেমন আছে (ছবির মতো)", "Keep as in the photo"],
+    "editOutline": ["সীমানা ঠিক করুন", "Adjust the outline"],
+    "outlineHintFloor": [
+      "বিন্দু টেনে মেঝের যে অংশে টাইলস বসবে তা ঘিরে দিন। আসবাব বাদ দিতে মাঝের ছোট বিন্দু টেনে নতুন কোণ বানান।",
+      "Drag the points around the part of the floor to tile. To leave out furniture, drag a small middle point to add a corner."
+    ],
+    "outlineHintWall": [
+      "হলুদ চৌকো দুটি দেয়ালের গোড়ার রেখায় (মেঝের সাথে মিলনরেখা) বসান, তারপর বিন্দু টেনে দেয়ালের সীমানা ঠিক করুন।",
+      "Put the two yellow squares on the line where this wall meets the floor, then drag the points around the wall."
+    ],
+    "outlineInvalid": ["সীমানার রেখাগুলো একে অন্যকে পেরোচ্ছে।", "The outline crosses itself."],
+    "removePoint": ["বাছাই করা বিন্দু সরান", "Remove selected point"],
+    "resetOutline": ["আগের মতো করুন", "Reset outline"],
+    "surfaceUnusable": [
+      "এই অংশের সীমানা ব্যবহার করা যাচ্ছে না। সীমানা ঠিক করুন বা আগের মতো করুন।",
+      "This surface's outline cannot be used. Adjust or reset the outline."
+    ],
+    "compare": ["আগে ও পরে তুলনা (টেনে দেখুন)", "Before and after (slide to compare)"],
+    "compareValue": ["বাম দিকের {pct}% আসল ছবি", "Left {pct}% shows the original"],
+    "matchLight": ["ছবির আলো-ছায়া: {pct}%", "Photo light and shadow: {pct}%"],
+    "download": ["ছবি ডাউনলোড করুন", "Download image"],
+    "downloadFailed": ["ছবি তৈরি করা যায়নি। আবার চেষ্টা করুন।", "The image could not be created. Try again."],
+    "adjustFloor": ["কোণ ও মাপ বদলান", "Change corners or size"],
+    "captionActual": ["আসল পণ্যের টেক্সচার", "actual product textures"],
+    "captionMixed": [
+      "কিছু টাইলস নমুনা ছবি, আসল পণ্যের ছবি নয়",
+      "some tiles are illustrations, not product photos"
+    ],
+    "mm": ["মিমি", "mm"],
+    "estimateNote": [
+      "ছবি থেকে মাপা ক্ষেত্রফল আনুমানিক; অর্ডারের আগে ঘর মেপে নিন।",
+      "Areas measured from a photo are approximate; measure the room before ordering."
+    ],
+    "disclaimer": [
+      "ছবির ওপর টাইলস দেখানো হয়েছে আপনার দেওয়া কোণ ও মাপ অনুযায়ী।",
+      "Tiles are placed from the corners and size you entered."
+    ],
+    "noWebgl": [
+      "এই ডিভাইসে টাইলস আঁকা যাচ্ছে না (WebGL বন্ধ বা অসমর্থিত)।",
+      "This device cannot draw the tiles (WebGL is off or not supported)."
+    ],
+    "handles": {
+      "corner1": ["মেঝের কোণ ১ (দূরে বাম)", "Floor corner 1 (far left)"],
+      "corner2": ["মেঝের কোণ ২ (দূরে ডান)", "Floor corner 2 (far right)"],
+      "corner3": ["মেঝের কোণ ৩ (কাছে ডান)", "Floor corner 3 (near right)"],
+      "corner4": ["মেঝের কোণ ৪ (কাছে বাম)", "Floor corner 4 (near left)"],
+      "point": ["সীমানার বিন্দু {n}", "Outline point {n}"],
+      "addPoint": ["বিন্দু {n}-এর পরে নতুন বিন্দু যোগ করুন", "Add a point after point {n}"],
+      "base": {
+        "p1": ["দেয়ালের গোড়ার এক প্রান্ত", "Wall foot, first end"],
+        "p2": ["দেয়ালের গোড়ার অন্য প্রান্ত", "Wall foot, second end"]
+      }
+    }
+  },
+  "vizDetect": {
+    "title": ["মেঝে ও দেয়াল নিজে থেকে খুঁজুন", "Find the floor and walls automatically"],
+    "intro": [
+      "এই ডিভাইসেই আপনার ছবিতে মেঝে ও দেয়াল খোঁজা হয়, ছবি আপলোড হয় না। প্রথমবার প্রায় {mb} MB ডাউনলোড হবে, এরপর ব্রাউজারে রাখা থাকবে।",
+      "We look for the floor and walls on this device; your photo is not uploaded. The first time, about {mb} MB is downloaded and then kept in your browser."
+    ],
+    "run": ["মেঝে ও দেয়াল খুঁজুন", "Find floor and walls"],
+    "starting": ["প্রস্তুত হচ্ছে…", "Getting ready…"],
+    "downloading": ["খোঁজার টুল ডাউনলোড হচ্ছে… {pct}%", "Downloading the detector… {pct}%"],
+    "reading": ["আপনার ছবি দেখা হচ্ছে…", "Looking at your photo…"],
+    "measuring": ["ঘরের গভীরতা মাপা হচ্ছে…", "Measuring the room…"],
+    "measuringDownload": ["ঘর মাপার টুল ডাউনলোড হচ্ছে… {pct}%", "Downloading the room measurer… {pct}%"],
+    "layoutFound": [
+      "ঘরের গভীরতা থেকে দেয়ালগুলো বসানো হয়েছে: মেঝের কোণ, দেয়াল যেখানে মেঝেতে মিলেছে (আসবাবের পেছনেও) এবং দেয়ালের উপরের সীমা। দেখে নিন, দরকার হলে টেনে ঠিক করুন।",
+      "We placed the walls from the room's depth: the floor corners, where each wall meets the floor (also behind furniture) and the top of each wall. Check them and drag to adjust if needed."
+    ],
+    "layoutPartial": [
+      "ঘরের গভীরতা থেকে কিছু দেয়াল বসানো হয়েছে; বাকিগুলো মেঝের কোণ থেকে শুরু হয়েছে। দেখে নিন, দরকার হলে টেনে ঠিক করুন।",
+      "We placed some walls from the room's depth; the others start from the floor corners. Check them and drag to adjust if needed."
+    ],
+    "layoutNone": [
+      "ঘরের গভীরতায় দেয়ালগুলো পরিষ্কার বোঝা যায়নি, তাই দেয়াল মেঝের কোণ থেকে শুরু হয়েছে। দরকার হলে নিজে ঠিক করুন।",
+      "The room's depth did not show the walls clearly, so the walls start from the floor corners. Adjust them yourself if needed."
+    ],
+    "layoutFailed": [
+      "এই ডিভাইসে ঘরের গভীরতা মাপা যায়নি, তাই দেয়াল মেঝের কোণ থেকে শুরু হয়েছে। দরকার হলে নিজে ঠিক করুন।",
+      "The room could not be measured here, so the walls start from the floor corners. Adjust them yourself if needed."
+    ],
+    "found": [
+      "মেঝের কোণগুলো বসিয়ে দেওয়া হয়েছে। দেখে নিন কোণগুলো মেঝের উপর আছে কিনা, না থাকলে টেনে ঠিক করুন।",
+      "We placed the floor corners. Check that they sit on the floor and drag them if not."
+    ],
+    "foundRough": [
+      "মেঝে দেয়ালের সাথে কোথায় মিলেছে তা দেখা যায়নি, তাই কোণগুলো মেঝের একটি ফাঁকা অংশে মোটামুটি বসানো হয়েছে। এগুলো টেনে মেঝের ওপর কোনো আয়তক্ষেত্রের কোণে বসান, যেমন একটি কার্পেট বা মেঝের টাইলের সারি।",
+      "We could not see where the floor meets the walls, so we placed the corners roughly on an open part of the floor. Drag them onto the corners of a rectangle on the floor, such as a rug or a block of floor tiles."
+    ],
+    "noCorners": [
+      "মেঝে পাওয়া গেছে, কিন্তু কোণগুলো বসানো যায়নি। চারটি কোণ নিজে বসান।",
+      "We found the floor but could not place the corners. Please place the four corners yourself."
+    ],
+    "noFloor": [
+      "ছবিতে মেঝে খুঁজে পাওয়া যায়নি। চারটি কোণ নিজে বসান।",
+      "We could not find the floor. Please place the four corners yourself."
+    ],
+    "mixed": [
+      "খুঁজে পাওয়া অংশে মেঝের সাথে আসবাবও (যেমন খাট বা পাপোশ) ঢুকে থাকতে পারে, তাই কোণগুলো বসানো হয়নি। মেঝের একটি ফাঁকা জায়গায় ট্যাপ করুন, আমরা আবার খুঁজব।",
+      "The area we found may mix the floor with furniture, such as a bed or a rug, so we did not place the corners. Tap a clear part of the floor and we will look again."
+    ],
+    "pickFloor": ["মেঝেতে ট্যাপ করুন", "Tap the floor"],
+    "wrongArea": ["ভুল অংশ? মেঝেতে ট্যাপ করুন", "Wrong area? Tap the floor"],
+    "pickHint": [
+      "ছবিতে মেঝের একটি ফাঁকা জায়গায় ট্যাপ করুন, আসবাব ও পাপোশ থেকে দূরে।",
+      "Tap a clear part of the floor in the photo, away from furniture and rugs."
+    ],
+    "pickLooking": ["আপনি যেখানে ট্যাপ করেছেন সেখানে মেঝে খোঁজা হচ্ছে…", "Finding the floor where you tapped…"],
+    "pickFailed": [
+      "যেখানে ট্যাপ করেছেন সেখানে মেঝে পাওয়া যায়নি। মেঝের আরেকটি ফাঁকা জায়গায় ট্যাপ করুন।",
+      "We could not find a floor where you tapped. Try another clear part of the floor."
+    ],
+    "pickLabel": ["ছবিতে মেঝের ওপর ট্যাপ করুন", "Tap the floor in the photo"],
+    "ranOnDevice": [
+      "এই ডিভাইসেই করা হয়েছে, ছবি আপলোড হয়নি।",
+      "Done on this device; your photo was not uploaded."
+    ],
+    "ranOnServer": [
+      "আমাদের সার্ভারে করা হয়েছে, ছবি রাখা হয়নি।",
+      "Done on our server; your photo was not kept."
+    ],
+    "again": ["আবার খুঁজুন", "Run again"],
+    "serverNote": [
+      "চাইলে আমাদের সার্ভারে চেষ্টা করতে পারেন। ছবির একটি ছোট কপি পাঠানো হয়, শুধু মেঝে-দেয়াল খোঁজা ও ঘর মাপার জন্য ব্যবহার করা হয়, রাখা হয় না।",
+      "You can try on our server instead. A smaller copy of the photo is sent, used only to find the surfaces and measure the room, and not kept."
+    ],
+    "useServer": ["সার্ভারে চেষ্টা করুন", "Try on our server"],
+    "signInForServer": ["সার্ভারে চেষ্টা করতে লগ ইন করুন", "Sign in to try on our server"],
+    "manual": ["কোণগুলো সবসময় হাতে বসানো যায়।", "You can always place the corners by hand."],
+    "failed": {
+      "unsupported": ["এই ব্রাউজারে খোঁজার টুল চলে না।", "This browser can't run the detector."],
+      "memory": [
+        "এই ফোনে নিজে খোঁজার মতো যথেষ্ট মেমরি নেই।",
+        "This phone doesn't have enough memory to find the surfaces itself."
+      ],
+      "download": [
+        "খোঁজার টুল ডাউনলোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+        "The detector could not be downloaded. Check your connection and try again."
+      ],
+      "slow": ["এই ডিভাইসে অনেক বেশি সময় লাগছে।", "This device is taking too long."],
+      "failed": ["এই ছবিতে খোঁজা কাজ করেনি।", "Detection didn't work on this photo."],
+      "signin": ["সার্ভারে খুঁজতে লগ ইন করুন।", "Please sign in to use server detection."],
+      "rate": [
+        "অনেকবার সার্ভারে খোঁজা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।",
+        "Server detection has been used many times. Please try again later."
+      ],
+      "unavailable": ["সার্ভারে খোঁজা এখন চালু নেই।", "Server detection is not available right now."]
+    },
+    "areaTitle": {
+      "floor": ["খুঁজে পাওয়া মেঝে", "Detected floor area"],
+      "walls": ["খুঁজে পাওয়া দেয়াল", "Detected wall area"]
+    },
+    "toolsLabel": ["খুঁজে পাওয়া অংশ বদলান", "Change the detected area"],
+    "add": ["অংশ যোগ করুন", "Add area"],
+    "remove": ["অংশ বাদ দিন", "Remove area"],
+    "tapHint": {
+      "add": ["ছবির যে অংশে টাইলস বসবে সেখানে ট্যাপ করুন।", "Tap a part of the photo that should be tiled."],
+      "remove": [
+        "যে অংশ যেমন আছে তেমন থাকবে (যেমন আসবাব) সেখানে ট্যাপ করুন।",
+        "Tap a part that should stay as it is, such as furniture."
+      ]
+    },
+    "tapLabel": {
+      "add": ["ছবিতে ট্যাপ করে ওই অংশ যোগ করুন", "Tap the photo to add that area"],
+      "remove": ["ছবিতে ট্যাপ করে ওই অংশ বাদ দিন", "Tap the photo to remove that area"]
+    },
+    "updating": ["অংশটি হালনাগাদ হচ্ছে…", "Updating the area…"],
+    "refineFailed": [
+      "এই ট্যাপে অংশটি বদলানো যায়নি। একটু ভেতরের দিকে আবার ট্যাপ করুন।",
+      "That tap didn't change the area. Try tapping a little further inside it."
+    ],
+    "refineNeedsRun": [
+      "ট্যাপ করে বদলাতে, মেঝের কোণ ধাপে আবার খুঁজুন।",
+      "To change this area by tapping, run detection again in the Floor corners step."
+    ],
+    "clear": ["খুঁজে পাওয়া অংশ মুছুন", "Clear detected area"]
+  },
+  "viz3d": {
+    "cameras": {
+      "label": ["ক্যামেরা", "Camera"],
+      "doorway": ["দরজা থেকে", "From the door"],
+      "top": ["ওপর থেকে", "Overview"],
+      "floor": ["মেঝে কাছ থেকে", "Floor close-up"]
+    },
+    "lighting": ["আলো", "Light"],
+    "lights": {
+      "daylight": ["দিনের আলো", "Daylight"],
+      "evening": ["সন্ধ্যার উষ্ণ আলো", "Warm evening"],
+      "cool": ["সাদা আলো", "Cool white"]
+    },
+    "office": ["অফিস", "Office"],
+    "unit": ["মাপের একক", "Unit"],
+    "ft": ["ফুট", "Feet"],
+    "m": ["মিটার", "Metres"],
+    "lengthM": ["দৈর্ঘ্য (মিটার)", "Length (m)"],
+    "widthM": ["প্রস্থ (মিটার)", "Width (m)"],
+    "heightFt": ["উচ্চতা (ফুট)", "Height (ft)"],
+    "heightM": ["উচ্চতা (মিটার)", "Height (m)"],
+    "unitShort": {
+      "ft": ["ফুট", "ft"],
+      "m": ["মি", "m"]
+    },
+    "surfacesTitle": ["ঘরের কোন অংশ", "Surface"],
+    "surfaces": {
+      "floor": ["মেঝে", "Floor"],
+      "wall-0": ["পেছনের দেয়াল", "Back wall"],
+      "wall-1": ["ডান দেয়াল", "Right wall"],
+      "wall-2": ["সামনের দেয়াল", "Front wall"],
+      "wall-3": ["বাম দেয়াল", "Left wall"]
+    },
+    "noTilesFloor": ["টাইলস নেই (সাধারণ মেঝে)", "No tiles (plain floor)"],
+    "paintOnly": ["টাইলস নেই (শুধু রং)", "No tiles (paint only)"],
+    "groupFloor": ["ফ্লোর টাইলস", "Floor tiles"],
+    "groupWall": ["ওয়াল টাইলস", "Wall tiles"],
+    "notForSurface": ["(এই অংশের জন্য নয়)", "(not for this surface)"],
+    "photoBadge": ["আসল পণ্যের ছবি", "Actual product photo"],
+    "illustrationBadge": ["নমুনা ছবি", "Illustration"],
+    "illustrationNote": [
+      "এই টাইলসের আসল ছবি এখনো যোগ হয়নি, তাই রং ও নকশা নমুনা হিসেবে আঁকা। মাপ ও পরিমাণ আসল।",
+      "No photo of this tile has been added yet, so its colour and pattern are drawn as an illustration. The size and quantities are real."
+    ],
+    "facesError": [
+      "এই টাইলসের ছবি লোড করা যায়নি। পরে আবার চেষ্টা করুন।",
+      "The photo of this tile could not be loaded. Try again later."
+    ],
+    "pattern": ["বসানোর নকশা", "Laying pattern"],
+    "patterns": {
+      "straight": ["সোজা", "Straight"],
+      "brick-half": ["ইট গাঁথুনি (১/২ সরানো)", "Brick (½ offset)"],
+      "brick-third": ["ইট গাঁথুনি (১/৩ সরানো)", "Brick (⅓ offset)"],
+      "diagonal": ["কোনাকুনি ৪৫°", "Diagonal 45°"],
+      "herringbone": ["হেরিংবোন", "Herringbone"]
+    },
+    "direction": ["টাইলসের লম্বা দিক", "Long side runs"],
+    "dirFloor": {
+      "0": ["দৈর্ঘ্য বরাবর", "Along the length"],
+      "90": ["প্রস্থ বরাবর", "Along the width"]
+    },
+    "dirWall": {
+      "0": ["আড়াআড়ি", "Horizontal"],
+      "90": ["খাড়া", "Vertical"]
+    },
+    "groutWidth": ["গ্রাউটের প্রস্থ: {mm} মিমি", "Grout width: {mm} mm"],
+    "beige": ["বেইজ", "Beige"],
+    "mixRotation": ["টাইলস ঘুরিয়ে বৈচিত্র্য আনুন", "Mix tile rotations"],
+    "mixRotationFixed": ["এই টাইলসের নকশা এক দিকেই বসাতে হয়।", "This tile's design must face one way."],
+    "shift": ["নকশা সরান", "Shift the pattern"],
+    "shiftU": ["পাশে: {mm} মিমি", "Sideways: {mm} mm"],
+    "shiftV": ["ওপর-নিচে: {mm} মিমি", "Up or down: {mm} mm"],
+    "tiledHeight": ["টাইলস কত উঁচু পর্যন্ত", "Tiles up to"],
+    "fullHeight": ["পুরো দেয়াল", "Full height"],
+    "paint": ["দেয়ালের রং", "Wall paint"],
+    "paintColour": ["রং {n}", "Colour {n}"],
+    "applyAllWalls": ["সব দেয়ালে একই রকম করুন", "Use on all walls"],
+    "appliedAllWalls": ["সব দেয়ালে প্রয়োগ হয়েছে", "Applied to all walls"],
+    "openings": ["দরজা ও জানালা", "Doors and windows"],
+    "addDoor": ["দরজা যোগ করুন", "Add door"],
+    "addWindow": ["জানালা যোগ করুন", "Add window"],
+    "door": ["দরজা", "Door"],
+    "window": ["জানালা", "Window"],
+    "openingOn": ["{kind}, {wall}", "{kind}, {wall}"],
+    "wall": ["দেয়াল", "Wall"],
+    "openingWidth": ["প্রস্থ ({unit})", "Width ({unit})"],
+    "openingHeight": ["উচ্চতা ({unit})", "Height ({unit})"],
+    "fromLeft": ["বাম কোণ থেকে ({unit})", "From the left corner ({unit})"],
+    "sill": ["মেঝে থেকে ({unit})", "Above the floor ({unit})"],
+    "remove": ["সরান", "Remove"],
+    "errors": {
+      "openingTooSmall": [
+        "খুব ছোট: অন্তত ৩০ সেমি চওড়া ও উঁচু হতে হবে।",
+        "Too small: at least 30 cm wide and high."
+      ],
+      "openingOutsideWall": ["এই দেয়ালে আঁটে না।", "It does not fit on this wall."],
+      "windowTooLow": ["জানালার নিচে কিছুটা দেয়াল থাকতে হবে।", "A window needs some wall below it."],
+      "openingTooHigh": ["দেয়ালের চেয়ে উঁচু।", "It is taller than the wall."],
+      "openingOverlap": ["অন্য দরজা বা জানালার ওপর পড়ছে।", "It overlaps another door or window."],
+      "notDrawn": [
+        "ঠিক না করা পর্যন্ত এটি দেখানো ও হিসাবে ধরা হবে না।",
+        "It is not shown or counted until this is fixed."
+      ]
+    },
+    "estimateTitle": ["আনুমানিক পরিমাণ", "Estimated quantities"],
+    "colSurface": ["অংশ", "Surface"],
+    "colArea": ["বর্গফুট", "Sq ft"],
+    "colBoxes": ["বক্স", "Boxes"],
+    "colCost": ["খরচ", "Cost"],
+    "total": ["মোট", "Total"],
+    "wastage": ["{pct}% অপচয় ধরে", "incl. {pct}% wastage"],
+    "estimateNote": [
+      "পুরো বক্সে রাউন্ড করা। অর্ডারের আগে ডিলারের সাথে মিলিয়ে নিন।",
+      "Rounded up to whole boxes. Check with the dealer before ordering."
+    ],
+    "noTiles": ["অন্তত একটি অংশে টাইলস বেছে নিন।", "Choose a tile for at least one surface."],
+    "summaryTitle": ["ঘরের সারাংশ", "Room summary"],
+    "summaryTiled": ["{surface}: {product}, {pattern}", "{surface}: {product}, {pattern}"],
+    "summaryPainted": ["{surface}: রং করা", "{surface}: painted"],
+    "canvasLabel": [
+      "ঘরের ৩ডি দৃশ্য। টেনে চারদিকে দেখুন, জুম করতে চিমটি দিন বা স্ক্রল করুন।",
+      "3D view of the room. Drag to look around; pinch or scroll to zoom."
+    ],
+    "canvas2dLabel": ["{surface}-এর সমতল দৃশ্য", "Flat view of the {surface}"],
+    "tapHint": ["কোনো দেয়াল বা মেঝেতে ট্যাপ করে সেটি বদলান।", "Tap a wall or the floor to change it."],
+    "noWebgl": [
+      "এই ডিভাইসে ৩ডি দৃশ্য দেখানো যাচ্ছে না (WebGL বন্ধ বা অসমর্থিত)। নিচের হিসাব তবুও কাজ করবে।",
+      "This device cannot show the 3D view (WebGL is off or not supported). The quantities below still work."
+    ],
+    "loading3d": ["৩ডি দৃশ্য লোড হচ্ছে…", "Loading the 3D view…"]
+  },
+  "vizDesigns": {
+    "saveTitle": ["সংরক্ষণ ও শেয়ার", "Save and share"],
+    "titleLabel": ["ডিজাইনের নাম", "Design name"],
+    "defaultTitle": ["{room} ডিজাইন", "{room} design"],
+    "saved": ["ডিজাইন সংরক্ষিত হয়েছে", "Design saved"],
+    "updated": ["পরিবর্তন সংরক্ষিত হয়েছে", "Changes saved"],
+    "saveChanges": ["পরিবর্তন সংরক্ষণ করুন", "Save changes"],
+    "saveAsNew": ["নতুন ডিজাইন হিসেবে সংরক্ষণ", "Save as a new design"],
+    "saveFailed": [
+      "ডিজাইন সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
+      "The design could not be saved. Please try again."
+    ],
+    "savedAs": ["“{title}” নামে সংরক্ষিত।", "Saved as “{title}”."],
+    "myDesigns": ["আমার ডিজাইন", "My designs"],
+    "photoNotReady": [
+      "সংরক্ষণ করতে ধাপগুলো শেষ করে ছবিতে টাইলস দেখান।",
+      "Finish the steps and show tiles on the photo to save."
+    ],
+    "roomNotReady": [
+      "সংরক্ষণ করতে অন্তত একটি তলের জন্য টাইলস বাছাই করুন।",
+      "Choose a tile for at least one surface to save."
+    ],
+    "openFailed": [
+      "ডিজাইনটি খোলা যায়নি। হয়তো এটি মুছে ফেলা হয়েছে।",
+      "This design could not be opened. It may have been deleted."
+    ],
+    "startNew": ["নতুন ডিজাইন শুরু করুন", "Start a new design"],
+    "photoFailed": [
+      "সংরক্ষিত ছবিটি লোড করা যায়নি। পরে আবার চেষ্টা করুন।",
+      "The saved photo could not be loaded. Please try again later."
+    ],
+    "share": ["শেয়ার লিংক তৈরি করুন", "Create a share link"],
+    "shareShort": ["শেয়ার", "Share"],
+    "shareLink": ["শেয়ার লিংক", "Share link"],
+    "copy": ["লিংক কপি করুন", "Copy link"],
+    "copyManually": ["বক্স থেকে লিংকটি কপি করুন।", "Copy the link from the box."],
+    "revoke": ["শেয়ার বন্ধ করুন", "Stop sharing"],
+    "revoked": [
+      "শেয়ার বন্ধ হয়েছে। পুরোনো লিংক আর কাজ করবে না।",
+      "Sharing stopped. The old link no longer works."
+    ],
+    "shareNote": [
+      "লিংক যার কাছে থাকবে সে শুধু তৈরি করা ছবি ও ব্যবহৃত টাইলস দেখবে — আপনার আসল ছবি কখনো নয়। যেকোনো সময় শেয়ার বন্ধ করতে পারেন।",
+      "Anyone with the link sees the rendered picture and the tiles used — never your original photo. You can stop sharing at any time."
+    ],
+    "quoteAll": ["{n}টি টাইলসের জন্য কোটেশন চান", "Request a quotation for all {n} tiles"],
+    "cartAll": ["{n}টি টাইলস কার্টে যোগ করুন", "Add all {n} tiles to cart"],
+    "cartOne": ["কার্টে যোগ করুন", "Add to cart"],
+    "signInToBuy": ["কার্টে যোগ করতে লগইন করুন", "Log in to add to cart"],
+    "viewCart": ["কার্ট দেখুন", "View cart"],
+    "cartAdded": [
+      "{n}টি পণ্য কার্টে যোগ হয়েছে",
+      "{n, plural, one {# product} other {# products}} added to your cart"
+    ],
+    "cartPartial": [
+      "{n}টি যোগ হয়েছে; {failed}টি যোগ করা যায়নি (স্টকে নেই বা অনলাইনে বিক্রি হয় না)।",
+      "{n} added; {failed} could not be added (out of stock or not sold online)."
+    ],
+    "cartNone": [
+      "এই টাইলসগুলো এখন অনলাইনে কেনা যাচ্ছে না। কোটেশন চান।",
+      "None of these tiles can be bought online right now. Request a quotation instead."
+    ],
+    "modes": {
+      "photo": ["আপনার ছবি", "Your photo"],
+      "room3d": ["৩ডি রুম", "3D room"],
+      "ar": ["লাইভ এআর", "Live AR"]
+    },
+    "listTitle": ["আমার ডিজাইন", "My designs"],
+    "listSub": [
+      "ভিজ্যুয়ালাইজারে সংরক্ষিত ঘর। খুলে সম্পাদনা করুন, শেয়ার করুন বা তিনটি পর্যন্ত তুলনা করুন।",
+      "Rooms you saved in the visualizer. Open one to keep editing, share it, or compare up to three."
+    ],
+    "newDesign": ["নতুন ডিজাইন", "New design"],
+    "emptyTitle": ["এখনো কোনো ডিজাইন নেই", "No saved designs yet"],
+    "empty": [
+      "ভিজ্যুয়ালাইজারে একটি ঘর সাজিয়ে সংরক্ষণ করুন, তা এখানে পাবেন।",
+      "Design a room in the visualizer and save it to find it here."
+    ],
+    "compareBar": ["ডিজাইন তুলনা", "Compare designs"],
+    "comparePick": ["তুলনার জন্য {max}টির মধ্যে {n}টি বাছাই", "{n} of {max} chosen for comparison"],
+    "compare": ["তুলনা করুন", "Compare"],
+    "compareLabel": ["তুলনায় রাখুন", "Compare"],
+    "compareThis": ["“{title}” তুলনায় রাখুন", "Compare “{title}”"],
+    "productCount": ["{n}টি টাইলস", "{n, plural, one {# tile} other {# tiles}}"],
+    "sharedBadge": ["লিংকে শেয়ার করা", "Shared by link"],
+    "open": ["খুলুন", "Open"],
+    "shareTitle": ["“{title}” শেয়ার করুন", "Share “{title}”"],
+    "deleteThis": ["“{title}” মুছুন", "Delete “{title}”"],
+    "deleteTitle": ["ডিজাইনটি মুছবেন?", "Delete this design?"],
+    "deleteBody": [
+      "ডিজাইন, এর ছবি ও ঘরের ছবি মুছে যাবে। শেয়ার লিংক আর কাজ করবে না। এটি ফেরানো যাবে না।",
+      "The design, its picture and its room photo are deleted, and a share link stops working. This cannot be undone."
+    ],
+    "delete": ["মুছুন", "Delete"],
+    "compareTitle": ["ডিজাইন তুলনা", "Compare designs"],
+    "compareSub": ["পাশাপাশি, প্রতিটি ঘরে কত বক্স লাগবে সহ।", "Side by side, with the boxes each room needs."],
+    "compareNeedTwo": ["তুলনা করতে দুই বা তিনটি ডিজাইন বাছাই করুন।", "Choose two or three designs to compare."],
+    "compareTable": ["{title}-এর টাইলস", "Tiles in {title}"],
+    "tile": ["টাইলস", "Tile"],
+    "boxes": ["বক্স", "Boxes"],
+    "productGone": ["পণ্যটি আর তালিকায় নেই", "Product no longer listed"],
+    "estimate": ["আজকের দামে প্রায় {cost}", "About {cost} at today’s prices"],
+    "somePrices": [
+      "কিছু টাইলসের অনলাইন দাম নেই; সেগুলো ধরা হয়নি।",
+      "Some tiles have no online price and are not included."
+    ],
+    "noPrices": ["এখনো অনলাইন দাম নেই — কোটেশন চান।", "No online prices yet — request a quotation."],
+    "compareNote": [
+      "বক্সের সংখ্যা প্রতিটি ডিজাইনের সাথে সংরক্ষিত হিসাব, অপচয়সহ। দাম আজকের সর্বনিম্ন তালিকাভুক্ত দাম এবং বদলাতে পারে।",
+      "Boxes are the estimates saved with each design, including a wastage allowance. Prices are today’s lowest listed prices and can change."
+    ],
+    "sharedCrumb": ["শেয়ার করা ডিজাইন", "Shared design"],
+    "sharedGoneTitle": ["লিংকটি পাওয়া যাচ্ছে না", "This link is not available"],
+    "sharedGone": [
+      "যিনি শেয়ার করেছেন তিনি লিংকটি বন্ধ করেছেন, অথবা এটি নেই।",
+      "The person who shared it turned the link off, or it does not exist."
+    ],
+    "sharedImageAlt": ["“{title}”-এর তৈরি করা ছবি", "Rendered picture of “{title}”"],
+    "tilesUsed": ["এই ডিজাইনের টাইলস", "Tiles in this design"],
+    "boxesInRoom": ["এই ঘরের জন্য প্রায় {n} বক্স", "about {n} boxes for this room"],
+    "sharedQtyNote": [
+      "পরিমাণ ছবির ঘরের জন্য। নিজের ঘরের হিসাব ভিজ্যুয়ালাইজারে করুন।",
+      "Quantities are for the room in the picture. Use the visualizer to work out your own."
+    ],
+    "tryTitle": ["নিজের ঘরে দেখুন", "See them in your room"],
+    "tryBody": [
+      "এই টাইলস দিয়ে ভিজ্যুয়ালাইজার খুলুন — নিজের ঘরের ছবি বা ৩ডি রুমে।",
+      "Open the visualizer with these tiles and use a photo of your own room or a 3D room."
+    ],
+    "tryOwn": ["এই টাইলস নিজের ঘরে দেখুন", "Try these tiles in your room"]
+  },
+  "vizSuggest": {
+    "title": ["টাইলস সাজেশন", "Tile suggestions"],
+    "intro": [
+      "রুম, স্টাইল ও বাজেট বলুন—আমাদের ক্যাটালগের আসল পণ্য থেকে টাইলস সাজেস্ট করব।",
+      "Tell us the style and budget and we will suggest real tiles from the catalogue."
+    ],
+    "style": ["স্টাইল", "Style"],
+    "anyStyle": ["যেকোনো স্টাইল", "Any style"],
+    "styles": {
+      "modern": ["আধুনিক", "Modern"],
+      "minimalist": ["মিনিমালিস্ট", "Minimalist"],
+      "luxury": ["বিলাসী", "Luxury"],
+      "contemporary": ["সমসাময়িক", "Contemporary"],
+      "classic": ["ক্লাসিক", "Classic"],
+      "industrial": ["ইন্ডাস্ট্রিয়াল", "Industrial"]
+    },
+    "budget": ["মোট বাজেট (৳, ঐচ্ছিক)", "Total budget (৳, optional)"],
+    "budgetInvalid": ["বাজেট ০-এর বেশি একটি সংখ্যা দিন।", "Enter a budget above 0."],
+    "colours": ["পছন্দের রং", "Colours you like"],
+    "colourNames": {
+      "white": ["সাদা", "White"],
+      "cream": ["ক্রিম", "Cream"],
+      "beige": ["বেইজ", "Beige"],
+      "grey": ["ধূসর", "Grey"],
+      "black": ["কালো", "Black"],
+      "brown": ["বাদামি", "Brown"],
+      "blue": ["নীল", "Blue"],
+      "green": ["সবুজ", "Green"]
+    },
+    "surfaces": ["কোথায় টাইলস", "Tiles for"],
+    "floor": ["মেঝে", "Floor"],
+    "walls": ["দেয়াল", "Walls"],
+    "pickSurface": ["অন্তত একটি বেছে নিন।", "Choose at least one."],
+    "note": ["আর কিছু বলতে চান? (ঐচ্ছিক)", "Anything else? (optional)"],
+    "notePlaceholder": [
+      "যেমন: পিছলে না যায়, হালকা রং, পরিষ্কার রাখা সহজ",
+      "e.g. not slippery, light colours, easy to clean"
+    ],
+    "notePrivacy": [
+      "নাম, ফোন নম্বর বা ঠিকানা লিখবেন না। এই লেখা সাজেশনের জন্য একটি এআই সেবায় পাঠানো হতে পারে; আপনার ছবি কখনো পাঠানো হয় না।",
+      "Do not write names, phone numbers or addresses. This note may be sent to an AI service to make suggestions; your photos are never sent."
+    ],
+    "three": ["তিনটি ডিজাইন দেখান", "Show three designs"],
+    "submit": ["টাইলস সাজেস্ট করুন", "Suggest tiles"],
+    "signIn": ["সাজেশন পেতে সাইন ইন করুন", "Sign in to get suggestions"],
+    "failed": [
+      "এখন সাজেশন পাওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।",
+      "Suggestions are not available right now. Please try again later."
+    ],
+    "none": [
+      "মিলে এমন টাইলস পাওয়া যায়নি। কম ফিল্টার দিয়ে আবার চেষ্টা করুন।",
+      "No matching tiles found. Try again with fewer filters."
+    ],
+    "sourceAi": ["এআই সাজেশন", "AI suggestion"],
+    "sourceRules": ["ফিল্টার অনুযায়ী সাজেশন", "Suggested by filters"],
+    "sourceAiNote": [
+      "এআই শুধু আমাদের ক্যাটালগের পণ্য থেকে বেছেছে; প্রতিটি পণ্য আমরা যাচাই করেছি। কেনার আগে বিবরণ দেখে নিন।",
+      "The AI picked only from our catalogue, and we checked every product it named. Check the details before you buy."
+    ],
+    "sourceRulesNote": [
+      "আপনার রং, স্টাইল ও বাজেট অনুযায়ী ক্যাটালগ থেকে সাজানো।",
+      "Ranked from the catalogue by your colours, style and budget."
+    ],
+    "design": ["ডিজাইন {n}", "Design {n}"],
+    "estimate": ["আনুমানিক খরচ: {amount}", "Estimated cost: {amount}"],
+    "noEstimate": [
+      "খরচ হিসাব করা যায়নি (দাম বা মাপ জানা নেই)।",
+      "Cost not estimated (price or area unknown)."
+    ],
+    "apply": ["এই ডিজাইন দেখুন", "Apply this design"],
+    "applied": ["সাজেশন প্রয়োগ করা হয়েছে", "Suggestion applied"],
+    "unavailable": [
+      "এই ডিজাইনের একটি পণ্য এখন দেখানো যাচ্ছে না।",
+      "A product in this design cannot be shown right now."
+    ],
+    "tooMany": [
+      "অনেকবার সাজেশন চাওয়া হয়েছে। এক ঘণ্টা পরে আবার চেষ্টা করুন।",
+      "You have asked for many suggestions. Please try again in an hour."
+    ]
+  },
+  "viewInRoom": {
+    "title": ["আপনার ঘরে দেখুন", "View in your room"],
+    "room3d": ["৩ডি ঘরে", "In a 3D room"],
+    "ar": ["লাইভ এআর", "Live AR"],
+    "illustration": [
+      "এই পণ্যের আসল টেক্সচার এখনো নেই; ছবিতে নমুনা হিসেবে দেখানো হবে।",
+      "No product texture yet: it is shown as a labelled illustration."
+    ],
+    "cardAction": ["ঘরে দেখুন", "View in your room"],
+    "cardActionLabel": ["{name} আপনার ঘরে দেখুন", "View {name} in your room"]
   }
 }

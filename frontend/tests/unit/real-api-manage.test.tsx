@@ -66,6 +66,14 @@ describe('patch builders send only what changed', () => {
     expect(productPatch(product, { ...base, sqftPerBox: 'abc' }).error).toBeTruthy();
     expect(productPatch(product, { ...base, categoryId: '' }).error).toBeTruthy();
   });
+  it('product: colour, pattern and style tags (visualizer suggestions) are sent when changed', () => {
+    const tagged = { ...product, colour: 'grey', pattern: null, styleTags: ['modern', 'industrial'] };
+    const base = productToForm(tagged);
+    expect(productPatch(tagged, { ...base, styleTags: ['industrial', 'modern'] }).patch).toEqual({});
+    expect(
+      productPatch(tagged, { ...base, colour: '', pattern: ' marble ', styleTags: ['luxury'] }).patch,
+    ).toEqual({ colour: null, pattern: 'marble', styleTags: ['luxury'] });
+  });
   it('product: an unchanged SKU is not re-sent (avoids a false duplicate-SKU 409)', () => {
     expect('sku' in productPatch(product, { ...productToForm(product), brand: 'RAK' }).patch).toBe(false);
   });

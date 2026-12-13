@@ -26,10 +26,6 @@
     "backToLogin": ["লগইনে ফিরে যান", "Back to login"],
     "showPassword": ["পাসওয়ার্ড দেখান", "Show password"],
     "hidePassword": ["পাসওয়ার্ড লুকান", "Hide password"],
-    "demoHint": [
-      "ডেমো: customer@ / partner@ / pro@ / multi@digitiles.test, পাসওয়ার্ড demo1234",
-      "Demo: customer@ / partner@ / pro@ / multi@digitiles.test, password demo1234"
-    ],
     "expiredTitle": ["সেশনের মেয়াদ শেষ", "Your session has expired"],
     "expiredBody": [
       "নিরাপত্তার জন্য আপনাকে লগআউট করা হয়েছে। আবার লগইন করুন।",
@@ -77,7 +73,6 @@
     },
     "otp": ["যাচাইকরণ কোড", "Verification code"],
     "otpSent": ["{target}-এ ৬ সংখ্যার কোড পাঠানো হয়েছে।", "A 6-digit code was sent to {target}."],
-    "otpDemo": ["কোড (ডেমো: 123456)", "Code (demo: 123456)"],
     "verify": ["যাচাই করুন", "Verify"]
   },
   "apply": {
@@ -146,7 +141,8 @@
       "saved": ["সংরক্ষিত", "Saved"],
       "addresses": ["ঠিকানা", "Addresses"],
       "notifications": ["নোটিফিকেশন", "Notifications"],
-      "profile": ["প্রোফাইল ও সেটিংস", "Profile & settings"]
+      "profile": ["প্রোফাইল ও সেটিংস", "Profile & settings"],
+      "designs": ["আমার ডিজাইন", "My designs"]
     },
     "quick": {
       "browse": ["পণ্য খুঁজুন", "Browse products"],
@@ -295,7 +291,14 @@
     "emptyBody": ["পণ্য বা পরিমাণ দিয়ে কোটেশন চান।", "Request quotations for a product or quantity."],
     "code": ["নম্বর", "Code"],
     "created": ["তৈরি", "Created"],
-    "quotations": ["কোটেশন", "Quotations"]
+    "quotations": ["কোটেশন", "Quotations"],
+    "itemsTitle": ["টাইলস", "Tiles"],
+    "itemsHint": [
+      "আপনার ডিজাইন থেকে। বেশি বা কম লাগলে বক্সের সংখ্যা বদলান।",
+      "From your design. Change the boxes if you need more or fewer."
+    ],
+    "itemBoxes": ["{name}-এর বক্স", "Boxes of {name}"],
+    "removeItem": ["{name} সরান", "Remove {name}"]
   },
   "quote": {
     "compareTitle": ["{code}-এর কোটেশন", "Quotations for {code}"],

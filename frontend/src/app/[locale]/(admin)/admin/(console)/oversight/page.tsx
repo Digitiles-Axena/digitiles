@@ -19,8 +19,12 @@ export default function Oversight() {
       <PageHeader title={t('ws.oversight')} subtitle={t('admin.oversightSub')} />
       <Tabs defaultValue="rfqs">
         <TabsList>
-          <TabsTrigger value="rfqs">{t('admin.rfqs')}</TabsTrigger>
-          <TabsTrigger value="orders">{t('admin.orders')}</TabsTrigger>
+          <TabsTrigger hasPanel value="rfqs">
+            {t('admin.rfqs')}
+          </TabsTrigger>
+          <TabsTrigger hasPanel value="orders">
+            {t('admin.orders')}
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="rfqs">
           <Query q={rfqs}>

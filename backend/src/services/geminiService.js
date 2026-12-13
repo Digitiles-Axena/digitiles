@@ -48,3 +48,28 @@ exports.generateText = async ({ systemInstruction, prompt }) => {
     }
     return text;
 };
+
+// Asks for a JSON answer (responseMimeType) and returns its raw text; the caller parses and validates it.
+exports.generateJson = async ({ systemInstruction, prompt, timeoutMs = 10000 }) => {
+    const ai = await getClient();
+    const model = process.env.GEMINI_MODEL;
+    const response = await withTimeout(
+        ai.models.generateContent({
+            model,
+            contents: prompt,
+            config: {
+                systemInstruction,
+                responseMimeType: 'application/json',
+                maxOutputTokens: 2048,
+                temperature: 0.3,
+                ...exports.thinkingConfigFor(model),
+            },
+        }),
+        timeoutMs
+    );
+    const text = (response.text || '').trim();
+    if (!text) {
+        throw new Error('Empty AI response');
+    }
+    return text;
+};

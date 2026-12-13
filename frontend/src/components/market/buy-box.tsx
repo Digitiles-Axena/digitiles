@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
-import { FileText, Layers, ShoppingCart, Eye, Phone } from 'lucide-react';
+import { FileText, Layers, ShoppingCart, Phone } from 'lucide-react';
 import { useMutation } from '@tanstack/react-query';
 import type { ProductDetail } from '@/contracts';
 import { useFormat } from '@/hooks/use-format';
@@ -17,6 +17,7 @@ import { Alert, useToast } from '@/components/ui/feedback';
 import { Badge } from '@/components/ui/badge';
 import { SaveHeart } from '@/components/domain/product-card';
 import { finishLabel } from '@/lib/geo';
+import { ViewInRoom, canVisualize } from '@/components/visualizer/entry/view-in-room';
 
 export function BuyBox({ d }: { d: ProductDetail }) {
   const t = useTranslations();
@@ -160,12 +161,7 @@ export function BuyBox({ d }: { d: ProductDetail }) {
           <ShoppingCart />
           {t('product.addToCart')}
         </Button>
-        <Button block variant="ghost" asChild>
-          <Link href={`/visualizer?product=${p.id}`}>
-            <Eye />
-            {t('product.visualize')}
-          </Link>
-        </Button>
+        {canVisualize(d.card, d.category.slug) && <ViewInRoom card={d.card} />}
       </div>
       <div className="border-t border-border pt-3 text-sm">
         <p className="flex items-center gap-2 font-semibold">

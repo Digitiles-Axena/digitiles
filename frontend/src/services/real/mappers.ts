@@ -9,10 +9,19 @@ import type {
   RoleMembership,
   Session,
   Swatch,
+  VisualizerAsset,
+  VisualizerInfo,
   Workspace,
 } from '@/contracts';
 import { resolveLanding } from '@/domain/access';
-import type { BackendCategory, BackendProduct, BackendRole, BackendUser } from './schemas';
+import type {
+  BackendCategory,
+  BackendProduct,
+  BackendRole,
+  BackendUser,
+  BackendVisualizerAsset,
+  BackendVisualizerInfo,
+} from './schemas';
 import { tokenExpiry } from './token';
 
 // ── money: backend decimal taka <-> frontend integer paisa
@@ -135,6 +144,38 @@ export function mapProductCard(p: BackendProduct): ProductCard {
     sellerName: best?.partner.username ?? '',
     swatch: swatchFor(p.id),
     rating: 0,
+    visualizer: p.visualizer ? mapVisualizerInfo(p.visualizer) : null,
+    look: { swatchIsReal: false, colour: p.colour ?? null, pattern: p.pattern ?? null },
+  };
+}
+
+// ── visualizer
+export function mapVisualizerInfo(v: BackendVisualizerInfo): VisualizerInfo | null {
+  // A product without surfaces or faces is not visualizer-ready, whatever the server says.
+  if (v.surfaces.length === 0 || v.faces.length === 0) return null;
+  return { ...v, assetId: String(v.assetId), surfaces: v.surfaces as VisualizerInfo['surfaces'] };
+}
+
+export function mapVisualizerAsset(a: BackendVisualizerAsset): VisualizerAsset {
+  return {
+    id: String(a.id),
+    productId: String(a.productId),
+    product: a.product ? { name: a.product.name, brand: a.product.brand, size: a.product.size } : null,
+    status: a.status.toLowerCase() as VisualizerAsset['status'],
+    source: a.source.toLowerCase() as VisualizerAsset['source'],
+    sourceRef: a.sourceRef,
+    widthMm: a.widthMm,
+    lengthMm: a.lengthMm,
+    surfaces: a.surfaces,
+    finish: a.finish,
+    allowRotation: a.allowRotation,
+    // Without R2_PUBLIC_BASE_URL the server sends url: null; such faces cannot be shown.
+    faces: a.faces.flatMap((f) => (f.url ? [{ ...f, url: f.url }] : [])),
+    uploaderName: a.uploader?.username ?? null,
+    reviewNote: a.reviewNote,
+    reviewedAt: a.reviewedAt,
+    createdAt: a.createdAt,
+    updatedAt: a.updatedAt,
   };
 }
 
@@ -208,6 +249,7 @@ export function mapProductDetail(
     category,
     partner: best ? stubPartner(best.partner.id, best.partner.username) : stubPartner(0, ''),
     related,
+    card: mapProductCard(p),
     offers: [...p.listings]
       .sort((a, b) => a.pricePerBox - b.pricePerBox)
       .map((l) => ({

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { IsoDate, LocalizedText, Paisa, Swatch } from './common';
 import { MembershipStatus, PartnerType, Profession } from './auth';
+import { VisualizerInfo } from './visualizer';
 
 export const Category = z.object({
   id: z.string(),
@@ -115,6 +116,15 @@ export const ProductCard = z.object({
   sellerName: z.string(),
   swatch: Swatch,
   rating: z.number(),
+  /** Real texture and size for the visualizer; null or absent when the product is not visualizer-ready. */
+  visualizer: VisualizerInfo.nullable().optional(),
+  /**
+   * What the tile looks like, for search by image. `swatchIsReal` is false when `swatch` is a placeholder (the live
+   * backend has no colour data), so only `colour` and `pattern` describe the product. Optional for older responses.
+   */
+  look: z
+    .object({ swatchIsReal: z.boolean(), colour: z.string().nullable(), pattern: z.string().nullable() })
+    .optional(),
 });
 export type ProductCard = z.infer<typeof ProductCard>;
 
@@ -231,6 +241,8 @@ export const ProductDetail = z.object({
   category: Category,
   partner: Partner,
   related: z.array(ProductCard),
+  /** The product itself as a card (price, size, visualizer texture). Optional for older responses. */
+  card: ProductCard.optional(),
   offers: z.array(
     z.object({ partnerId: z.string(), partnerName: z.string(), pricePerBox: Paisa, verified: z.boolean() }),
   ),

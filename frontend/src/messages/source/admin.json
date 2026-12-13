@@ -2,13 +2,10 @@
   "admin": {
     "loginTitle": ["অ্যাডমিন লগইন", "Admin sign-in"],
     "loginSub": ["শুধু অনুমোদিত কর্মীদের জন্য", "For authorised staff only"],
-    "loginNote": [
-      "সব অ্যাডমিন কার্যক্রম অডিট লগে লেখা হয়। ডেমো: admin@digitiles.test / demo1234",
-      "All admin activity is written to the audit log. Demo: admin@digitiles.test / demo1234"
-    ],
+    "loginNote": ["সব অ্যাডমিন কার্যক্রম অডিট লগে লেখা হয়।", "All admin activity is written to the audit log."],
     "mfaTitle": ["দ্বি-স্তর যাচাই", "Two-step verification"],
     "mfaSub": ["অথেনটিকেটর অ্যাপের ৬ সংখ্যার কোড দিন", "Enter the 6-digit code from your authenticator app"],
-    "mfaCode": ["যাচাই কোড (ডেমো: 123456)", "Verification code (demo: 123456)"],
+    "mfaCode": ["যাচাই কোড", "Verification code"],
     "overview": ["সারসংক্ষেপ", "Overview"],
     "overviewSub": ["প্ল্যাটফর্মের অবস্থা ও অপেক্ষমাণ কাজ", "Platform health and pending work"],
     "stats": {

@@ -13,7 +13,15 @@ export function getToken(): string | null {
   }
 }
 
+/** Name and email of the signed-in backend user (memory only), for the mock API's stand-in account. */
+let profile: { name: string; email?: string } | null = null;
+export const realProfile = () => profile;
+export function setRealProfile(p: { name: string; email?: string } | null) {
+  profile = p;
+}
+
 export function setToken(token: string | null): void {
+  if (!token) profile = null;
   if (typeof window === 'undefined') return;
   try {
     if (token) window.localStorage.setItem(TOKEN_KEY, token);

@@ -1,47 +1,23 @@
 require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const authRoutes = require('./routes/authRoutes');
-const roleApplicationRoutes = require('./routes/roleApplicationRoutes');
-const adminRoutes = require('./routes/adminRoutes');
-const adminCatalogRoutes = require('./routes/adminCatalogRoutes');
-const calculatorRoutes = require('./routes/calculatorRoutes');
-const catalogRoutes = require('./routes/catalogRoutes');
-const partnerListingRoutes = require('./routes/partnerListingRoutes');
-const cartRoutes = require('./routes/cartRoutes');
-const orderRoutes = require('./routes/orderRoutes');
-const app = express();
+
+// Refuse to start with a missing or guessable signing secret: anyone who knows it can mint tokens for any account,
+// admins included.
+const PLACEHOLDER_SECRETS = new Set(['change-me-to-a-long-random-string', 'secret', 'test-secret']);
+const secret = process.env.JWT_SECRET || '';
+if (secret.length < 32 || PLACEHOLDER_SECRETS.has(secret)) {
+  console.error(
+    'JWT_SECRET must be set to a random value of at least 32 characters. Generate one with:\n' +
+      '  node -e "console.log(require(\'crypto\').randomBytes(48).toString(\'base64url\'))"'
+  );
+  process.exit(1);
+}
+if (!process.env.FRONTEND_URL) {
+  console.warn('FRONTEND_URL is empty: browsers on other origins cannot call this API.');
+}
+
+const app = require('./app');
+
 const PORT = process.env.PORT || 5000;
-
-// FRONTEND_URL may hold several origins separated by commas (e.g. localhost and the deployed site).
-const allowedOrigins = (process.env.FRONTEND_URL || '')
-  .split(',')
-  .map((s) => s.trim().replace(/\/+$/, ''))
-  .filter(Boolean);
-app.use(
-  cors({
-    origin: allowedOrigins.length > 1 ? allowedOrigins : allowedOrigins[0],
-  })
-);
-app.use(express.json());
-
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'DigiTiles API is running' });
-});
-
-app.use('/api/auth', authRoutes);
-app.use('/api/role-applications', roleApplicationRoutes);
-app.use('/api/admin', adminRoutes);
-app.use('/api/admin', adminCatalogRoutes);
-app.use('/api/calculator', calculatorRoutes);
-app.use('/api/partner/listings', partnerListingRoutes);
-app.use('/api', catalogRoutes);
-app.use('/api/cart', cartRoutes);
-app.use('/api/orders', orderRoutes);
-app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).json({ error: 'Something went wrong' });
-});
 
 app.listen(PORT, (err) => {
   if (err) {

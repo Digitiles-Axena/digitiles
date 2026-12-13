@@ -10,6 +10,8 @@ interface RealOptions {
   query?: Record<string, string | number | boolean | undefined | null>;
   /** Call needs a signed-in user. A 401 then clears the stored token and reports an expired session. */
   auth?: boolean;
+  /** A binary body (e.g. a photo) sent as-is instead of JSON. */
+  rawBody?: Blob;
 }
 
 const BN = {
@@ -75,12 +77,13 @@ export async function realApi<S extends ZodTypeAny>(
 ): Promise<z.output<S>> {
   const token = getToken();
   const headers: Record<string, string> = { Accept: 'application/json' };
-  if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
+  if (opts.rawBody) headers['Content-Type'] = opts.rawBody.type || 'application/octet-stream';
+  else if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
   if (token) headers.Authorization = `Bearer ${token}`;
   const init: RequestInit = {
     method: opts.method ?? 'GET',
     headers,
-    body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
+    body: opts.rawBody ?? (opts.body === undefined ? undefined : JSON.stringify(opts.body)),
     // Never cache anything user-specific; public catalog reads may be cached briefly on the server.
     ...(token ? { cache: 'no-store' as const } : {}),
   };

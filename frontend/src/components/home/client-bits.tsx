@@ -68,16 +68,13 @@ export function ProductCarousel({ items, label }: { items: Card[]; label: string
   );
 }
 
-/** Search by image — staged (Phase 3). Never implies it works (Section 1). */
+/** Search by image: tiles that look like the customer's photo, matched on the device. */
 export function ImageSearchTeaser() {
   const t = useTranslations();
   const router = useRouter();
   return (
     <div className="card grid gap-5 overflow-hidden p-5 md:grid-cols-2 md:p-8">
       <div>
-        <span className="mb-2 inline-block rounded-pill bg-warning-tint px-3 py-1 text-xs font-semibold text-warning-fg">
-          {t('staged.badge')}
-        </span>
         <h2 className="text-lg">{t('home.imageSearch.title')}</h2>
         <p className="mt-1 text-sm text-text-muted">{t('home.imageSearch.body')}</p>
         <div className="mt-4 flex flex-wrap gap-2">

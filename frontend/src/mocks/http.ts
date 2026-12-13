@@ -4,6 +4,7 @@ import { TransitionError } from '@/domain/machine';
 import { totalStock } from '@/domain/lots';
 import { getDb } from './db';
 import { parseSession, readCookie } from './session';
+import { realUser } from './real-user';
 
 export const V = (p: string) => `*/v1${p}`;
 
@@ -94,7 +95,12 @@ export const route = (method: Method, path: string, fn: (ctx: Ctx) => unknown) =
 
 export function currentUser(request: Request, { allowMfaPending = false } = {}) {
   const s = parseSession(readCookie(request));
-  if (!s) throw E.unauth();
+  if (!s) {
+    // Mixed mode: sign-in is on the real backend, so mock-only areas use a stand-in for the real user.
+    const real = realUser();
+    if (real) return real;
+    throw E.unauth();
+  }
   if (s.expiresAt < Date.now()) throw E.expired();
   if (s.mfaPending && !allowMfaPending) throw E.unauth();
   const user = getDb().users.find((u) => u.id === s.userId);
@@ -163,8 +169,19 @@ export function toCard(p: Product): ProductCard {
     sellerName: partner.name,
     swatch: p.swatch,
     rating: p.rating,
+    visualizer: visualizerInfo?.(p) ?? null,
+    look: { swatchIsReal: true, colour: p.colour || null, pattern: p.design || p.swatch.pattern },
   };
 }
+
+/**
+ * Set by mocks/handlers/visualizer.ts. Registered instead of imported so this module does not import the
+ * visualizer handlers (which import this module).
+ */
+let visualizerInfo: ((p: Product) => ProductCard['visualizer']) | null = null;
+export const setVisualizerInfo = (fn: typeof visualizerInfo) => {
+  visualizerInfo = fn;
+};
 
 export const str = (v: unknown, d = '') => (typeof v === 'string' ? v : d);
 export const num = (v: unknown, d = 0) =>

@@ -5,8 +5,9 @@ import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { CheckCircle2 } from 'lucide-react';
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
+import { CheckCircle2, Trash2 } from 'lucide-react';
+import { parseRfqItems } from '@/domain/designs';
 import { rfqSchema, type RfqForm } from '@/contracts/forms';
 import { rfqService } from '@/services/commerce';
 import { catalogService } from '@/services/catalog';
@@ -29,32 +30,56 @@ function NewRfq() {
   const qc = useQueryClient();
   const sp = useSearchParams();
   const cats = useCategories();
-  const productId = sp.get('product') ?? undefined;
+  // Several products with boxes (from a visualizer design): ?items=<id>:<boxes>&items=…
+  const [items, setItems] = React.useState(() => parseRfqItems(sp.getAll('items')));
+  const itemQs = useQueries({
+    queries: items.map((it) => ({
+      queryKey: ['product', it.productId],
+      queryFn: () => catalogService.product(it.productId),
+      retry: false,
+      staleTime: 60_000,
+    })),
+  });
+  const itemCard = (id: string) =>
+    itemQs.find((q) => q.data?.card?.id === id || q.data?.product.id === id)?.data?.card;
+  const multi = items.length > 0;
+  const productId = sp.get('product') ?? items[0]?.productId ?? undefined;
   const all = useQuery({
     queryKey: ['products', { pageSize: 50 }],
     queryFn: () => catalogService.products({ pageSize: 50 }),
-    enabled: !!productId,
+    enabled: !!productId && !multi,
   });
-  const product = all.data?.items.find((p) => p.id === productId);
+  const product = multi ? itemCard(items[0]!.productId) : all.data?.items.find((p) => p.id === productId);
+  const totalBoxes = items.reduce((n, it) => n + it.boxes, 0);
   const [step, setStep] = React.useState(0);
   const [files, setFiles] = React.useState<Uploaded[]>([]);
   const week = new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10);
-  const unit = (['sqft', 'box', 'bag', 'piece'] as const).find((u) => u === sp.get('unit')) ?? 'sqft';
+  const unit = multi
+    ? 'box'
+    : ((['sqft', 'box', 'bag', 'piece'] as const).find((u) => u === sp.get('unit')) ?? 'sqft');
   const form = useForm<RfqForm>({
     resolver: zodResolver(rfqSchema),
     defaultValues: {
       productId,
       categoryId: '',
-      title: '',
-      quantity: Number(sp.get('qty')) || ('' as unknown as number),
+      title: (sp.get('title') ?? '').slice(0, 120),
+      quantity: multi ? totalBoxes : Number(sp.get('qty')) || ('' as unknown as number),
       unit,
       district: '',
       area: '',
       neededBy: week,
       notes: '',
       attachmentIds: [],
+      items,
     },
   });
+  // The request's quantity is the total of the listed products, in boxes.
+  React.useEffect(() => {
+    if (!multi) return;
+    form.setValue('items', items);
+    form.setValue('quantity', totalBoxes);
+    form.setValue('unit', 'box');
+  }, [items, multi, totalBoxes, form]);
   React.useEffect(() => {
     if (product) {
       form.setValue('categoryId', product.categoryId);
@@ -86,10 +111,57 @@ function NewRfq() {
             className="card grid gap-4 p-5 sm:grid-cols-2"
             onSubmit={form.handleSubmit(() => setStep(1))}
           >
-            {product && (
+            {product && !multi && (
               <Alert tone="info" className="sm:col-span-2">
                 {t('rfq.forProduct', { name: f.tx(product.name), seller: product.sellerName })}
               </Alert>
+            )}
+            {multi && (
+              <fieldset className="sm:col-span-2" data-testid="rfq-items">
+                <legend className="mb-1 text-sm font-semibold">{t('rfq.itemsTitle')}</legend>
+                <p className="mb-2 text-sm text-text-muted">{t('rfq.itemsHint')}</p>
+                <ul className="divide-y divide-border rounded-card border border-border">
+                  {items.map((it, i) => {
+                    const card = itemCard(it.productId);
+                    return (
+                      <li key={it.productId} className="flex items-center gap-2 p-2">
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate font-semibold">
+                            {card ? f.tx(card.name) : t('vizDesigns.productGone')}
+                          </span>
+                          {card && <span className="text-xs text-text-muted">{card.size}</span>}
+                        </span>
+                        <label className="sr-only" htmlFor={`q-item-${i}`}>
+                          {t('rfq.itemBoxes', { name: card ? f.tx(card.name) : it.productId })}
+                        </label>
+                        <Input
+                          id={`q-item-${i}`}
+                          type="number"
+                          inputMode="numeric"
+                          min={1}
+                          className="w-24"
+                          value={it.boxes}
+                          onChange={(ev) => {
+                            const n = Math.max(1, Math.min(100000, Math.round(Number(ev.target.value) || 1)));
+                            setItems(items.map((x, j) => (j === i ? { ...x, boxes: n } : x)));
+                          }}
+                        />
+                        <span className="text-sm text-text-muted">{t('units.box')}</span>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          disabled={items.length === 1}
+                          onClick={() => setItems(items.filter((_, j) => j !== i))}
+                          aria-label={t('rfq.removeItem', { name: card ? f.tx(card.name) : it.productId })}
+                        >
+                          <Trash2 />
+                        </Button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </fieldset>
             )}
             <Field
               id="q-title"
@@ -110,20 +182,29 @@ function NewRfq() {
                 ))}
               </Select>
             </Field>
-            <div className="grid grid-cols-[1fr_110px] gap-2">
-              <Field id="q-qty" label={t('rfq.quantity')} error={e.quantity?.message} required>
-                <Input type="number" inputMode="decimal" min={1} {...form.register('quantity')} />
-              </Field>
-              <Field id="q-unit" label={t('rfq.unit')}>
-                <Select {...form.register('unit')}>
-                  {(['sqft', 'box', 'bag', 'piece'] as const).map((u) => (
-                    <option key={u} value={u}>
-                      {t(`units.${u}`)}
-                    </option>
-                  ))}
-                </Select>
-              </Field>
-            </div>
+            {multi ? (
+              <div>
+                <p className="text-sm font-semibold">{t('rfq.quantity')}</p>
+                <p className="mt-2" data-testid="rfq-total">
+                  {f.num(totalBoxes)} {t('units.box')}
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-[1fr_110px] gap-2">
+                <Field id="q-qty" label={t('rfq.quantity')} error={e.quantity?.message} required>
+                  <Input type="number" inputMode="decimal" min={1} {...form.register('quantity')} />
+                </Field>
+                <Field id="q-unit" label={t('rfq.unit')}>
+                  <Select {...form.register('unit')}>
+                    {(['sqft', 'box', 'bag', 'piece'] as const).map((u) => (
+                      <option key={u} value={u}>
+                        {t(`units.${u}`)}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              </div>
+            )}
             <Field id="q-district" label={t('form.district')} error={e.district?.message} required>
               <Select {...form.register('district')}>
                 <option value="">{t('form.choose')}</option>
@@ -165,6 +246,19 @@ function NewRfq() {
                 [t('rfq.titleLabel'), v.title],
                 [t('market.category'), f.tx(cats.data?.items.find((c) => c.id === v.categoryId)?.name)],
                 [t('rfq.quantity'), `${f.num(Number(v.quantity))} ${t(`units.${v.unit}`)}`],
+                ...(multi
+                  ? ([
+                      [
+                        t('rfq.itemsTitle'),
+                        items
+                          .map((it) => {
+                            const card = itemCard(it.productId);
+                            return `${card ? f.tx(card.name) : it.productId} × ${f.num(it.boxes)} ${t('units.box')}`;
+                          })
+                          .join('; '),
+                      ],
+                    ] as [string, string][])
+                  : []),
                 [t('rfq.location'), `${v.area}, ${districtName(v.district, f.locale)}`],
                 [t('rfq.neededBy'), f.date(v.neededBy)],
                 [t('rfq.notes'), v.notes || '—'],

@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { Grid3x3, Pencil, Plus, Trash2 } from 'lucide-react';
 import { realListings, type BackendMyListing } from '@/services/real/listings';
 import { listingPatch } from '@/services/real/patches';
 import { ApiError } from '@/services/http';
@@ -14,6 +14,8 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Input, Label, Select } from '@/components/ui/input';
 import { Alert } from '@/components/ui/feedback';
+import { isReal } from '@/services/real/config';
+import { PartnerVisualizerPanel } from '@/components/visualizer/assets/partner-panel';
 
 const reason = (e: unknown) => (e instanceof ApiError ? e.text.en : 'Something went wrong. Try again.');
 type Availability = 'IN_STOCK' | 'OUT_OF_STOCK';
@@ -24,6 +26,7 @@ export function LiveListings() {
   const q = useQuery({ queryKey: ['live-listings'], queryFn: realListings.raw });
   const [editing, setEditing] = React.useState<BackendMyListing | null>(null);
   const [deleting, setDeleting] = React.useState<BackendMyListing | null>(null);
+  const [textures, setTextures] = React.useState<BackendMyListing | null>(null);
   const done = () => void qc.invalidateQueries();
   const del = useMutation({
     mutationFn: (id: number) => realListings.remove(id),
@@ -98,6 +101,12 @@ export function LiveListings() {
                       <Pencil />
                       Edit
                     </Button>
+                    {isReal('visualizer') && (
+                      <Button size="sm" variant="secondary" onClick={() => setTextures(r)}>
+                        <Grid3x3 />
+                        Textures
+                      </Button>
+                    )}
                     <Button
                       size="sm"
                       variant="ghost"
@@ -113,6 +122,20 @@ export function LiveListings() {
           />
         )}
       </Query>
+      {textures && (
+        <Dialog open onOpenChange={(o) => !o && setTextures(null)}>
+          <DialogContent title={`Visualizer textures: ${textures.product.name}`} className="max-w-4xl">
+            <PartnerVisualizerPanel
+              product={{
+                id: String(textures.productId),
+                name: textures.product.name,
+                size: textures.product.size,
+                finish: textures.product.finish,
+              }}
+            />
+          </DialogContent>
+        </Dialog>
+      )}
       {editing && (
         <EditListing key={editing.id} listing={editing} onClose={() => setEditing(null)} onSaved={done} />
       )}

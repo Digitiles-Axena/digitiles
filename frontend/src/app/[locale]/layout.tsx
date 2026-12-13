@@ -62,7 +62,8 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const messages = await getMessages();
+  // The admin console's texts are not sent to public pages: only the admin layouts add them (see (admin)/).
+  const { admin: _admin, ...messages } = await getMessages();
   const jar = await cookies();
   const theme = jar.get(THEME_COOKIE)?.value === 'dark' ? 'dark' : 'light';
   const latin = jar.get(DIGITS_COOKIE)?.value === 'latn';

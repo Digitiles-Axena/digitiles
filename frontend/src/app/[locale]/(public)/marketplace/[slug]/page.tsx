@@ -152,7 +152,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             <div className="overflow-x-auto rounded-card border border-border">
               <table className="w-full text-left text-base">
                 <caption className="sr-only">{t('product.lotsTitle')}</caption>
-                <thead className="bg-fill-warm/60 text-sm text-text-muted">
+                <thead className="bg-fill-warm/60 text-sm text-text">
                   <tr>
                     <th className="px-4 py-2">{t('lot.no')}</th>
                     <th className="px-4 py-2">{t('lot.shade')}</th>
@@ -215,7 +215,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           <BuyBox d={d} />
           <p className="mt-3 text-sm text-text-muted">
             {t('product.soldBy')}{' '}
-            <Link className="font-semibold text-primary" href={`/dealers/${d.partner.slug}`}>
+            <Link className="font-semibold text-primary-on-tint" href={`/dealers/${d.partner.slug}`}>
               {d.partner.name}
             </Link>
           </p>

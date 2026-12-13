@@ -1,5 +1,9 @@
 import type {
   Address,
+  DesignCamera,
+  DesignMode,
+  DesignRoom,
+  DesignSurface,
   Booking,
   CartItem,
   CommercialSnapshot,
@@ -12,7 +16,6 @@ import type {
   SavedItem,
   SkuDemand,
   User,
-  Visualization,
   AuditEntry,
   Lead,
   HomepageConfig,
@@ -23,6 +26,9 @@ import type {
   Category,
   Brand,
   Review,
+  AssetSource,
+  AssetStatus,
+  Surface,
 } from '@/contracts';
 import { categories, brands, products, partners, professionals, reviews } from './fixtures/catalog';
 import { users, notifications } from './fixtures/people';
@@ -40,8 +46,81 @@ import {
 } from './fixtures/admin';
 import { rng, daysAgo } from './fixtures/time';
 import { demoStore } from '@/lib/storage';
+import { mockFiles } from './files';
 
 type StoredNotification = (typeof notifications)[number];
+
+/** A visualizer texture in the mock database (mirrors the backend's visualizer_assets + visualizer_faces). */
+export interface VizAssetRecord {
+  id: string;
+  productId: string;
+  status: AssetStatus;
+  source: AssetSource;
+  sourceRef: string | null;
+  widthMm: number;
+  lengthMm: number;
+  surfaces: Surface[];
+  finish: string | null;
+  allowRotation: boolean;
+  faces: { index: number; key: string; width: number; height: number }[];
+  uploadedBy: string;
+  reviewNote: string | null;
+  reviewedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** A saved design as the mock stores it (the backend's columns: images by key, share token, owner). */
+export interface DesignRecord {
+  id: string;
+  userId: string;
+  title: string;
+  mode: DesignMode;
+  roomType: DesignRoom['type'];
+  room: DesignRoom;
+  camera: DesignCamera | null;
+  surfaces: DesignSurface[];
+  photo: { key: string; width: number; height: number } | null;
+  thumbKey: string;
+  shareToken: string | null;
+  sharedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** An anonymous visualizer event (the backend's visualizer_events row): no user, a random session id. */
+export interface VizEventRecord {
+  type: 'TRY' | 'SAVE' | 'SHARE' | 'RFQ' | 'CART';
+  productId: string | null;
+  sessionHash: string;
+  createdAt: string;
+}
+
+/**
+ * Demo visualizer activity over the last four weeks, so the admin and partner statistics are not empty in the
+ * demo. Deterministic; floor and wall tiles only.
+ */
+function seedVizEvents(prods: Product[]): VizEventRecord[] {
+  const tiles = prods.filter((p) => p.categoryId === 'c-floor' || p.categoryId === 'c-wall');
+  if (tiles.length === 0) return [];
+  const r = rng(808);
+  const out: VizEventRecord[] = [];
+  for (let s = 0; s < 36; s++) {
+    const session = `demo-session-${String(s).padStart(4, '0')}`;
+    const createdAt = daysAgo(Math.floor(r() * 28), 9 + Math.floor(r() * 10));
+    const tried = new Set<string>();
+    const n = 1 + Math.floor(r() * 3);
+    for (let i = 0; i < n; i++) tried.add(tiles[Math.floor(r() * tiles.length)]!.id);
+    for (const productId of tried) {
+      out.push({ type: 'TRY', productId, sessionHash: session, createdAt });
+      if (r() < 0.4) out.push({ type: 'SAVE', productId, sessionHash: session, createdAt });
+      if (r() < 0.12) out.push({ type: 'SHARE', productId, sessionHash: session, createdAt });
+      if (r() < 0.15) out.push({ type: 'RFQ', productId, sessionHash: session, createdAt });
+      if (r() < 0.08) out.push({ type: 'CART', productId, sessionHash: session, createdAt });
+    }
+  }
+  return out;
+}
 
 export interface DevSettings {
   latencyMs: number;
@@ -75,7 +154,12 @@ export interface DB {
   saved: Record<string, SavedItem[]>;
   carts: Record<string, CartItem[]>;
   addresses: Record<string, Address[]>;
-  visualizations: Visualization[];
+  /** Saved visualizer designs. Their images live in IndexedDB (mocks/files.ts). */
+  designs: DesignRecord[];
+  /** Visualizer textures. Image files live in IndexedDB (mocks/files.ts). */
+  vizAssets: VizAssetRecord[];
+  /** Anonymous visualizer analytics events. */
+  vizEvents: VizEventRecord[];
   /** rfqIds a partner has opened (inbox "review" chip) */
   partnerViews: Record<string, string[]>;
   pendingOtp: Record<string, string>;
@@ -225,7 +309,9 @@ export function createSeed(): DB {
         },
       ],
     },
-    visualizations: [],
+    designs: [],
+    vizAssets: [],
+    vizEvents: seedVizEvents(prods),
     partnerViews: { 'pa-gulshan': ['rfq-2049'] },
     pendingOtp: {},
     idempotency: {},
@@ -246,6 +332,10 @@ export function getDb(): DB {
       const parsed = JSON.parse(raw) as DB;
       if (parsed.version === 1) {
         db = parsed;
+        // Fields added after a demo database was saved.
+        db.vizAssets ??= [];
+        db.designs ??= [];
+        db.vizEvents ??= seedVizEvents(db.products);
         // Partners added to the fixtures later (e.g. curated catalogue vendors) join saved demo data.
         for (const p of partners)
           if (!db.partners.some((x) => x.id === p.id)) db.partners.push(JSON.parse(JSON.stringify(p)));
@@ -260,15 +350,29 @@ export function getDb(): DB {
 }
 
 /** Call after every mutation. Browser: debounced persistence. Server: memory only. */
+function flush() {
+  if (!saveTimer || !db) return;
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  demoStore.save(JSON.stringify(db));
+}
+let flushOnHide = false;
+
 export function commit() {
   if (typeof window === 'undefined' || !db) return;
+  // A change made just before leaving the page (e.g. opening a new share link) must not be lost.
+  if (!flushOnHide) {
+    flushOnHide = true;
+    window.addEventListener('pagehide', flush);
+  }
   if (saveTimer) clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => demoStore.save(JSON.stringify(db)), 50);
+  saveTimer = setTimeout(flush, 50);
 }
 
 export function resetDb() {
   db = createSeed();
   demoStore.clear();
+  void mockFiles.clear();
   commit();
   return db;
 }

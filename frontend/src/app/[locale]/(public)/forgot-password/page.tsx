@@ -6,6 +6,9 @@ import { useMutation } from '@tanstack/react-query';
 import type { z } from 'zod';
 import { forgotSchema } from '@/contracts/forms';
 import { authService } from '@/services/auth';
+import { ApiError } from '@/services/http';
+import { useFormat } from '@/hooks/use-format';
+import { DEMO_HINTS } from '@/lib/demo';
 import { Link } from '@/i18n/navigation';
 import { AuthCard } from '@/components/auth/shared';
 import { Field } from '@/components/ui/field';
@@ -15,6 +18,7 @@ import { Alert } from '@/components/ui/feedback';
 
 export default function ForgotPage() {
   const t = useTranslations();
+  const f = useFormat();
   const form = useForm<z.infer<typeof forgotSchema>>({
     resolver: zodResolver(forgotSchema),
     defaultValues: { identifier: '' },
@@ -33,7 +37,7 @@ export default function ForgotPage() {
       {m.isSuccess ? (
         <div className="space-y-4">
           <Alert tone="success">{t('auth.resetSent', { target: m.data.maskedTarget })}</Alert>
-          <p className="text-sm text-text-muted">{t('auth.otpDemo')}</p>
+          {DEMO_HINTS && <p className="text-sm text-text-muted">{f.tx(DEMO_HINTS.code)}</p>}
           <Button asChild block>
             <Link href="/reset-password">{t('auth.enterCode')}</Link>
           </Button>
@@ -48,7 +52,9 @@ export default function ForgotPage() {
           >
             <Input autoComplete="username" {...form.register('identifier')} />
           </Field>
-          {m.isError && <Alert tone="error">{t('states.error')}</Alert>}
+          {m.isError && (
+            <Alert tone="error">{m.error instanceof ApiError ? f.tx(m.error.text) : t('states.error')}</Alert>
+          )}
           <Button type="submit" block size="lg" loading={m.isPending}>
             {t('auth.sendCode')}
           </Button>

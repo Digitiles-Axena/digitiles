@@ -1,4 +1,5 @@
 const prisma = require('../config/prisma');
+const { SURFACES, STYLE_TAGS, parseMm, parseList } = require('../services/visualizer');
 
 function parseId(value) {
   const id = Number(value);
@@ -29,7 +30,53 @@ function toProduct(p) {
     finish: p.finish,
     sqftPerBox: p.sqftPerBox != null ? Number(p.sqftPerBox) : null,
     imageUrl: p.imageUrl,
+    widthMm: p.widthMm ?? null,
+    lengthMm: p.lengthMm ?? null,
+    thicknessMm: p.thicknessMm != null ? Number(p.thicknessMm) : null,
+    colour: p.colour ?? null,
+    pattern: p.pattern ?? null,
+    surfaces: p.surfaces ?? [],
+    styleTags: p.styleTags ?? [],
   };
+}
+
+/**
+ * Visualizer fields of a product body. Only fields that are present are returned.
+ * Returns { error } or { data }.
+ */
+function parseVisualizerFields(b) {
+  const data = {};
+  for (const field of ['widthMm', 'lengthMm']) {
+    if (b[field] === undefined) continue;
+    if (b[field] === null) {
+      data[field] = null;
+      continue;
+    }
+    const mm = parseMm(b[field]);
+    if (mm === null) return { error: `${field} must be a whole number of millimetres between 50 and 3000` };
+    data[field] = mm;
+  }
+  if (b.thicknessMm !== undefined) {
+    const n = Number(b.thicknessMm);
+    if (b.thicknessMm !== null && !(Number.isFinite(n) && n > 0 && n <= 100)) {
+      return { error: 'thicknessMm must be a number of millimetres between 0 and 100' };
+    }
+    data.thicknessMm = b.thicknessMm === null ? null : n;
+  }
+  for (const field of ['colour', 'pattern']) {
+    if (b[field] !== undefined) data[field] = cleanText(b[field]);
+  }
+  if (b.surfaces !== undefined) {
+    const surfaces = parseList(b.surfaces, SURFACES);
+    if (!surfaces) return { error: `surfaces must be a list of: ${SURFACES.join(', ')}` };
+    data.surfaces = surfaces;
+  }
+  if (b.styleTags !== undefined) {
+    const tags = parseList(b.styleTags, STYLE_TAGS);
+    if (!tags) return { error: `styleTags must be a list of: ${STYLE_TAGS.join(', ')}` };
+    data.styleTags = tags;
+  }
+  return { data };
 }
 
 /* ---------- Categories ---------- */
@@ -128,6 +175,11 @@ exports.createProduct = async (req, res) => {
     }
   }
 
+  const viz = parseVisualizerFields(b);
+  if (viz.error) {
+    return res.status(400).json({ error: viz.error });
+  }
+
   const category = await prisma.category.findUnique({ where: { id: categoryId } });
   if (!category) {
     return res.status(404).json({ error: 'Category not found' });
@@ -136,6 +188,7 @@ exports.createProduct = async (req, res) => {
   try {
     const product = await prisma.product.create({
       data: {
+        ...viz.data,
         name,
         categoryId,
         description: cleanText(b.description),
@@ -189,6 +242,12 @@ exports.updateProduct = async (req, res) => {
       data.sqftPerBox = sqft;
     }
   }
+
+  const viz = parseVisualizerFields(b);
+  if (viz.error) {
+    return res.status(400).json({ error: viz.error });
+  }
+  Object.assign(data, viz.data);
 
   if (b.categoryId !== undefined) {
     const categoryId = parseId(b.categoryId);

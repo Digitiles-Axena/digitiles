@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   MapPin,
   Package,
+  Palette,
   CalendarCheck,
   UserRound,
 } from 'lucide-react';
@@ -18,8 +19,8 @@ import { WorkspaceGuard } from '@/components/layout/guard';
 import { ListSkeleton } from '@/components/domain/states';
 import { cn } from '@/lib/utils';
 
-/** Profile and notifications are open to any signed-in user; everything else needs the customer role. */
-const ANY_ROLE = ['/account/profile', '/account/notifications'];
+/** Profile, notifications and saved designs are open to any signed-in user; the rest needs the customer role. */
+const ANY_ROLE = ['/account/profile', '/account/notifications', '/account/designs'];
 
 export function CustomerGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -46,6 +47,7 @@ const NAV = [
   ['orders', '/account/orders', Package],
   ['bookings', '/account/bookings', CalendarCheck],
   ['projects', '/account/projects', FolderKanban],
+  ['designs', '/account/designs', Palette],
   ['saved', '/pinboard', Heart],
   ['addresses', '/account/addresses', MapPin],
   ['notifications', '/account/notifications', Bell],
@@ -56,7 +58,8 @@ export function AccountFrame({ children }: { children: React.ReactNode }) {
   const t = useTranslations();
   const pathname = usePathname();
   const { has } = useSession();
-  const items = has('customer') ? NAV : NAV.filter(([k]) => k === 'profile' || k === 'notifications');
+  const open = ['profile', 'notifications', 'designs'];
+  const items = has('customer') ? NAV : NAV.filter(([k]) => open.includes(k));
   return (
     <div className="container grid gap-6 pb-20 pt-6 lg:grid-cols-[220px_1fr]">
       <nav aria-label={t('account.nav')} className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">

@@ -11,6 +11,7 @@ import { registrationSchema, otpSchema, type RegistrationForm } from '@/contract
 import { authService } from '@/services/auth';
 import { ApiError } from '@/services/http';
 import { useFormat } from '@/hooks/use-format';
+import { DEMO_HINTS } from '@/lib/demo';
 import { Link, useRouter } from '@/i18n/navigation';
 import { AuthCard, PasswordInput } from '@/components/auth/shared';
 import { Stepper } from '@/components/domain/blocks';
@@ -257,7 +258,7 @@ function Register() {
             <Field
               id="otp"
               label={t('auth.otp')}
-              hint={t('auth.otpDemo')}
+              hint={DEMO_HINTS ? f.tx(DEMO_HINTS.code) : undefined}
               error={otpError ?? undefined}
               required
             >

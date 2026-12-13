@@ -11,6 +11,7 @@ import {
   Store,
   Truck,
   TrendingUp,
+  Eye,
 } from 'lucide-react';
 import { WorkspaceGuard } from '@/components/layout/guard';
 import { WorkspaceShell, type NavItem } from '@/components/layout/workspace-shell';
@@ -25,6 +26,7 @@ const RAIL: NavItem[] = [
   { key: 'deliveries', href: '/partner/deliveries', icon: Truck },
   { key: 'analytics', href: '/partner/analytics', icon: BarChart3, exact: true },
   { key: 'demand', href: '/partner/analytics/demand', icon: TrendingUp },
+  { key: 'vizStats', href: '/partner/analytics/visualizer', icon: Eye },
   { key: 'profile', href: '/partner/profile', icon: Store },
   { key: 'settings', href: '/partner/settings', icon: Settings },
 ];

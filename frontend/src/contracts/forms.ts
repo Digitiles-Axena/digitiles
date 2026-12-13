@@ -106,6 +106,16 @@ export const rfqSchema = z.object({
     .refine((v) => new Date(v).getTime() >= new Date().setHours(0, 0, 0, 0), 'validation.futureDate'),
   notes: z.string().max(1000, 'validation.tooLong').optional().default(''),
   attachmentIds: z.array(z.string()).max(5).default([]),
+  /** Several products with their boxes (prefilled from a visualizer design). */
+  items: z
+    .array(
+      z.object({
+        productId: z.string(),
+        boxes: z.coerce.number().int().positive('validation.positive').max(100000),
+      }),
+    )
+    .max(12)
+    .default([]),
 });
 export type RfqForm = z.infer<typeof rfqSchema>;
 

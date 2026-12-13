@@ -23,6 +23,8 @@ export interface RequestOptions {
   query?: Query;
   idempotencyKey?: string;
   cookie?: string;
+  /** A binary body (e.g. a photo) sent as-is instead of JSON. */
+  rawBody?: Blob;
 }
 
 export function buildQuery(q?: Query) {
@@ -62,18 +64,24 @@ export async function api<S extends ZodTypeAny>(
   opts: RequestOptions = {},
 ): Promise<z.output<S>> {
   if (recorder) {
-    recorder({ path, schema, method: opts.method ?? 'GET', hasBody: opts.body !== undefined });
+    recorder({
+      path,
+      schema,
+      method: opts.method ?? 'GET',
+      hasBody: opts.body !== undefined || opts.rawBody !== undefined,
+    });
     return undefined as z.output<S>;
   }
   const url = `${API_BASE}/v1${path}${buildQuery(opts.query)}`;
   const headers: Record<string, string> = { Accept: 'application/json' };
-  if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
+  if (opts.rawBody) headers['Content-Type'] = opts.rawBody.type || 'application/octet-stream';
+  else if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
   if (opts.idempotencyKey) headers['Idempotency-Key'] = opts.idempotencyKey;
   const init: RequestInit = {
     method: opts.method ?? 'GET',
     headers,
     credentials: 'include',
-    body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
+    body: opts.rawBody ?? (opts.body === undefined ? undefined : JSON.stringify(opts.body)),
   };
 
   let res: Response;

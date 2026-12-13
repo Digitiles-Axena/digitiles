@@ -10,7 +10,8 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-primary-fg hover:bg-primary/90 active:bg-primary/80',
+        // Hover darkens (not fades): white on a lighter orange would drop below 4.5:1.
+        primary: 'bg-primary text-primary-fg hover:brightness-95 active:brightness-90',
         secondary: 'border border-border bg-card text-text hover:bg-fill-subtle active:bg-fill-warm',
         ghost: 'text-text hover:bg-fill-subtle',
         soft: 'bg-primary-tint text-primary-on-tint hover:bg-primary-tint/70',

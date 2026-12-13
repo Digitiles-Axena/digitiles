@@ -10,8 +10,11 @@ import {
   Rfq,
   SavedItem,
   paged,
+  type Paged,
 } from '@/contracts';
 import { api, items, newIdempotencyKey, OkSchema } from './http';
+import { isReal } from './real/config';
+import { realCart } from './real/cart';
 
 export const rfqService = {
   create: (body: Record<string, unknown>) => api('/rfqs', Rfq, { method: 'POST', body }),
@@ -32,25 +35,37 @@ export const quotationService = {
     api(`/quotations/${id}/reject`, Quotation, { method: 'POST', body: { reason } }),
 };
 
+const liveCart = () => isReal('cart');
+
+/** Mock API unless the 'cart' area is live (then the backend's cart and cash-on-delivery orders). */
 export const cartService = {
-  get: () => api('/cart', Cart),
-  add: (productId: string, variantId: string, boxes: number) =>
-    api('/cart/items', Cart, { method: 'POST', body: { productId, variantId, boxes } }),
-  update: (variantId: string, boxes: number) =>
-    api('/cart/items', Cart, { method: 'PATCH', body: { variantId, boxes } }),
-  remove: (variantId: string) => api(`/cart/items/${variantId}`, Cart, { method: 'DELETE' }),
-  checkout: (body: Record<string, unknown>, key = newIdempotencyKey()) =>
-    api('/checkout', z.object({ orders: z.array(Order) }), { method: 'POST', body, idempotencyKey: key }),
+  get: (): Promise<Cart> => (liveCart() ? realCart.get() : api('/cart', Cart)),
+  add: (productId: string, variantId: string, boxes: number): Promise<Cart> =>
+    liveCart()
+      ? realCart.add(productId, variantId, boxes)
+      : api('/cart/items', Cart, { method: 'POST', body: { productId, variantId, boxes } }),
+  update: (variantId: string, boxes: number): Promise<Cart> =>
+    liveCart()
+      ? realCart.update(variantId, boxes)
+      : api('/cart/items', Cart, { method: 'PATCH', body: { variantId, boxes } }),
+  remove: (variantId: string): Promise<Cart> =>
+    liveCart() ? realCart.remove(variantId) : api(`/cart/items/${variantId}`, Cart, { method: 'DELETE' }),
+  checkout: (body: Record<string, unknown>, key = newIdempotencyKey()): Promise<{ orders: Order[] }> =>
+    liveCart()
+      ? realCart.checkout(body)
+      : api('/checkout', z.object({ orders: z.array(Order) }), { method: 'POST', body, idempotencyKey: key }),
 };
 
 export const orderService = {
-  mine: () => api('/me/orders', paged(Order)),
-  get: (id: string) =>
-    api(`/orders/${id}`, z.object({ order: Order, snapshot: CommercialSnapshot.nullable() })),
-  cancel: (id: string, reason: string) =>
-    api(`/orders/${id}/cancel`, Order, { method: 'POST', body: { reason } }),
-  issue: (id: string, body: { kind: string; description: string; photos: number }) =>
-    api(`/orders/${id}/issue`, Order, { method: 'POST', body }),
+  mine: (): Promise<Paged<Order>> => (liveCart() ? realCart.orders() : api('/me/orders', paged(Order))),
+  get: (id: string): Promise<{ order: Order; snapshot: CommercialSnapshot | null }> =>
+    liveCart()
+      ? realCart.order(id)
+      : api(`/orders/${id}`, z.object({ order: Order, snapshot: CommercialSnapshot.nullable() })),
+  cancel: (id: string, reason: string): Promise<Order> =>
+    liveCart() ? realCart.cancel() : api(`/orders/${id}/cancel`, Order, { method: 'POST', body: { reason } }),
+  issue: (id: string, body: { kind: string; description: string; photos: number }): Promise<Order> =>
+    liveCart() ? realCart.issue() : api(`/orders/${id}/issue`, Order, { method: 'POST', body }),
 };
 
 export const savedService = {
@@ -74,12 +89,4 @@ export const projectService = {
     api(`/projects/${id}/messages`, Project, { method: 'POST', body: { body } }),
   milestone: (id: string, mid: string, done: boolean) =>
     api(`/projects/${id}/milestones/${mid}`, Project, { method: 'PATCH', body: { done } }),
-};
-
-export const vizService = {
-  save: (body: Record<string, unknown>) =>
-    api('/visualizations', z.object({ id: z.string(), shareUrl: z.string() }).passthrough(), {
-      method: 'POST',
-      body,
-    }),
 };

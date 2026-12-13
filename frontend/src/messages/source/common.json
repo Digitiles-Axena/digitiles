@@ -319,7 +319,9 @@
     "content": ["হোমপেজ কনটেন্ট", "Homepage content"],
     "leads": ["কলব্যাক লিড", "Callback leads"],
     "audit": ["অডিট লগ", "Audit log"],
-    "notifications": ["নোটিফিকেশন", "Notifications"]
+    "notifications": ["নোটিফিকেশন", "Notifications"],
+    "vizAssets": ["ভিজ্যুয়ালাইজার টেক্সচার", "Visualizer textures"],
+    "vizStats": ["ভিজ্যুয়ালাইজার ব্যবহার", "Visualizer activity"]
   },
   "gateway": {
     "reason": ["কারণ", "Reason"],
@@ -491,5 +493,205 @@
     "thanks": ["ধন্যবাদ!", "Thank you!"],
     "thanksBody": ["আমরা শীঘ্রই আপনাকে ফোন করব।", "We will call you shortly."],
     "whatsapp": ["হোয়াটসঅ্যাপে কথা বলুন", "Chat on WhatsApp"]
+  },
+  "vizAssets": {
+    "adminTitle": ["ভিজ্যুয়ালাইজার টেক্সচার", "Visualizer textures"],
+    "adminSubtitle": [
+      "আসল টাইলসের ছবি থেকে টেক্সচার তৈরি, যাচাই ও অনুমোদন করুন",
+      "Create, check and approve textures made from real tile images"
+    ],
+    "areaMismatch": [
+      "পণ্য ও টেক্সচার আলাদা সার্ভার থেকে আসছে। NEXT_PUBLIC_REAL_AREAS-এ catalog ও visualizer একসাথে চালু বা বন্ধ রাখুন।",
+      "Products and textures come from different servers. Turn catalog and visualizer on or off together in NEXT_PUBLIC_REAL_AREAS."
+    ],
+    "tabs": {
+      "queue": ["যাচাইয়ের সারি", "Review queue"],
+      "all": ["সব টেক্সচার", "All textures"],
+      "new": ["টেক্সচার যোগ করুন", "Add texture"]
+    },
+    "queueEmpty": ["যাচাইয়ের জন্য কোনো টেক্সচার নেই।", "No textures waiting for review."],
+    "queueCount": ["যাচাই বাকি: {count}", "Waiting for review: {count}"],
+    "checklist": [
+      "দেখুন: পুরো টাইলস কিনারা থেকে কিনারা, লোগো বা লেখা নেই, রং আসল নমুনার মতো, টাইলস জোড়ায় অস্বাভাবিক দাগ নেই।",
+      "Check: the whole tile edge to edge, no logo or text, colour true to the real sample, no visible seams between tiles."
+    ],
+    "approve": ["অনুমোদন", "Approve"],
+    "reject": ["বাতিল", "Reject"],
+    "confirmReject": ["বাতিল নিশ্চিত করুন", "Confirm rejection"],
+    "rejectReason": [
+      "বাতিলের কারণ (পার্টনার দেখতে পাবেন)",
+      "Reason for rejecting (the partner will see this)"
+    ],
+    "approved": ["টেক্সচার অনুমোদিত", "Texture approved"],
+    "rejected": ["টেক্সচার বাতিল হয়েছে", "Texture rejected"],
+    "filterStatus": ["অবস্থা", "Status"],
+    "allStatuses": ["সব অবস্থা", "All statuses"],
+    "noneYet": ["এখনো কোনো টেক্সচার নেই।", "No textures yet."],
+    "delete": ["মুছুন", "Delete"],
+    "deleteTitle": ["টেক্সচার মুছবেন?", "Delete texture?"],
+    "deleteMessage": [
+      "“{name}”-এর এই টেক্সচার ও এর ছবিগুলো মুছে যাবে। অনুমোদিত থাকলে পণ্যটি ভিজ্যুয়ালাইজার থেকে সরে যেতে পারে।",
+      "This texture of “{name}” and its images will be deleted. If it was approved, the product may disappear from the visualizer."
+    ],
+    "findProduct": ["পণ্য খুঁজুন", "Find a product"],
+    "findPlaceholder": ["নাম, ব্র্যান্ড বা SKU", "Name, brand or SKU"],
+    "search": ["খুঁজুন", "Search"],
+    "noProducts": ["কোনো পণ্য পাওয়া যায়নি।", "No products found."],
+    "hasTexture": ["টেক্সচার আছে", "has a texture"],
+    "choose": ["বেছে নিন", "Choose"],
+    "newFor": ["নতুন টেক্সচার: {name}", "New texture: {name}"],
+    "changeProduct": ["অন্য পণ্য", "Change product"],
+    "saved": ["টেক্সচার সংরক্ষিত", "Texture saved"],
+    "partnerTitle": ["ভিজ্যুয়ালাইজার টেক্সচার", "Visualizer textures"],
+    "partnerHint": [
+      "গ্রাহকরা ভিজ্যুয়ালাইজারে নিজের ঘরে এই টাইলস দেখবেন। ডিজিটাইলস যাচাইয়ের পর টেক্সচার চালু হয়।",
+      "Customers see this tile in their own room in the visualizer. Textures go live after DigiTiles checks them."
+    ],
+    "partnerEmpty": [
+      "এখনো কোনো টেক্সচার নেই। টাইলসের মুখের পরিষ্কার ছবি থেকে একটি যোগ করুন।",
+      "No textures yet. Add one from a clear image of the tile face."
+    ],
+    "addTexture": ["টেক্সচার যোগ করুন", "Add texture"],
+    "fixResubmit": ["ঠিক করে আবার পাঠান", "Fix and resubmit"],
+    "edit": ["সম্পাদনা", "Edit"],
+    "submitted": ["যাচাইয়ের জন্য পাঠানো হয়েছে", "Sent for review"],
+    "stepDetails": ["১. টাইলসের তথ্য", "1. Tile details"],
+    "stepFaces": ["২. টাইলসের মুখ কাটুন", "2. Crop the tile faces"],
+    "widthMm": ["প্রস্থ (মিমি)", "Width (mm)"],
+    "lengthMm": ["দৈর্ঘ্য (মিমি)", "Length (mm)"],
+    "finish": ["ফিনিশ (যেমন গ্লসি, ম্যাট)", "Finish (e.g. glossy, matt)"],
+    "sizeHint": [
+      "প্রস্তুতকারকের দেওয়া আসল মাপ দিন, অনুমান নয়। ভিজ্যুয়ালাইজার এই মাপেই টাইলস দেখায়।",
+      "Enter the manufacturer's actual size, never an estimate. The visualizer draws tiles at exactly this size."
+    ],
+    "surfaces": ["কোথায় লাগানো যায়", "Where it can be used"],
+    "surface": {
+      "floor": ["মেঝে", "Floor"],
+      "wall": ["দেয়াল", "Wall"]
+    },
+    "allowRotation": ["এলোমেলো ঘোরানো চলবে", "Random rotation allowed"],
+    "source": ["ছবির উৎস", "Image source"],
+    "sources": {
+      "catalogue_crop": ["ক্যাটালগ পাতা থেকে কাটা", "Cropped from a catalogue page"],
+      "manufacturer": ["প্রস্তুতকারকের ফাইল", "Manufacturer file"],
+      "photo": ["টাইলসের ছবি", "Photo of the tile"]
+    },
+    "sourceRef": ["উৎসের বিবরণ (পাতা বা ফাইলের নাম)", "Source reference (page or file name)"],
+    "facesHint": [
+      "প্রতিটি টাইলস মুখের চার কোণ মিলিয়ে নিন। ক্যাটালগে একাধিক 'র‍্যান্ডম' মুখ থাকলে সবগুলো যোগ করুন (সর্বোচ্চ ৮টি)।",
+      "Match the four corners of each tile face. If the catalogue shows several random faces, add all of them (up to 8)."
+    ],
+    "fromCatalogue": ["ক্যাটালগ পাতা", "Catalogue page"],
+    "fromFile": ["ফাইল আপলোড", "Upload a file"],
+    "chooseFile": [
+      "ছবি বেছে নিন (JPEG, PNG বা WebP, ১৫ এমবি পর্যন্ত)",
+      "Choose an image (JPEG, PNG or WebP, up to 15 MB)"
+    ],
+    "enterSizeFirst": [
+      "আগে টাইলসের মাপ দিন, তারপর মুখ কাটুন।",
+      "Enter the tile size first, then crop the faces."
+    ],
+    "vendor": ["প্রস্তুতকারক", "Vendor"],
+    "catalogue": ["ক্যাটালগ", "Catalogue"],
+    "page": ["পাতা (মোট {pages})", "Page (of {pages})"],
+    "prevPage": ["আগের পাতা", "Previous page"],
+    "nextPage": ["পরের পাতা", "Next page"],
+    "noCatalogues": ["কোনো ক্যাটালগ নেই।", "No catalogues available."],
+    "cropHint": [
+      "কোণগুলো টেনে টাইলসের ঠিক কিনারায় বসান। কোণ বেছে নিয়ে তীর-চাবি দিয়েও সরাতে পারেন (Shift দিলে দ্রুত)।",
+      "Drag the corners onto the exact edges of the tile. You can also select a corner and move it with the arrow keys (Shift for faster)."
+    ],
+    "corner": {
+      "topLeft": ["উপরের বাম কোণ", "Top-left corner"],
+      "topRight": ["উপরের ডান কোণ", "Top-right corner"],
+      "bottomRight": ["নিচের ডান কোণ", "Bottom-right corner"],
+      "bottomLeft": ["নিচের বাম কোণ", "Bottom-left corner"]
+    },
+    "quadInvalid": [
+      "কোণগুলো একটি চতুর্ভুজ তৈরি করছে না। ক্রম ঠিক রাখুন: উপরে বাম, উপরে ডান, নিচে ডান, নিচে বাম।",
+      "The corners do not form a four-sided shape. Keep the order: top-left, top-right, bottom-right, bottom-left."
+    ],
+    "addFace": ["এই মুখটি যোগ করুন", "Add this face"],
+    "resetCorners": ["কোণ রিসেট", "Reset corners"],
+    "imageLoadFailed": ["ছবি খোলা যায়নি।", "The image could not be opened."],
+    "cropFailed": ["ছবি কাটা যায়নি। কোণগুলো আবার দেখুন।", "The image could not be cropped. Check the corners."],
+    "facesAdded": ["যোগ করা মুখ: {count}/{max}", "Faces added: {count}/{max}"],
+    "faceN": ["মুখ {n}", "Face {n}"],
+    "removeFace": ["মুখ {n} সরান", "Remove face {n}"],
+    "faces": ["টাইলসের মুখ", "Tile faces"],
+    "previewCaption": [
+      "৩ x ৩ নমুনা: জোড়ায় দাগ, লোগো বা রঙের পার্থক্য আছে কিনা দেখুন।",
+      "3 x 3 preview: look for seams, logos or colour differences."
+    ],
+    "approveNow": ["এখনই অনুমোদন করুন", "Approve now"],
+    "saveAdmin": ["টেক্সচার সংরক্ষণ", "Save texture"],
+    "submitForReview": ["যাচাইয়ের জন্য পাঠান", "Submit for review"],
+    "resubmit": ["আবার পাঠান", "Resubmit"],
+    "cancel": ["বাতিল করুন", "Cancel"],
+    "uploading": ["ছবি আপলোড হচ্ছে: {done}/{total}", "Uploading images: {done} of {total}"],
+    "errors": {
+      "size": [
+        "প্রস্থ ও দৈর্ঘ্য ৫০ থেকে ৩০০০ মিমির পূর্ণ সংখ্যা হতে হবে।",
+        "Width and length must be whole millimetres between 50 and 3000."
+      ],
+      "surfaces": ["মেঝে, দেয়াল বা দুটোই বেছে নিন।", "Choose floor, wall or both."],
+      "noFaces": ["অন্তত একটি টাইলসের মুখ যোগ করুন।", "Add at least one tile face."],
+      "mismatch": [
+        "{count}টি মুখের অনুপাত টাইলসের মাপের সাথে মেলে না। সেগুলো সরান বা মাপ ঠিক করুন।",
+        "{count} face(s) do not match the tile size. Remove them or fix the size."
+      ],
+      "fileType": ["শুধু JPEG, PNG বা WebP ছবি।", "Only JPEG, PNG or WebP images."],
+      "fileSize": ["ছবি ১৫ এমবির বেশি।", "The image is larger than 15 MB."],
+      "save": ["সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।", "Could not save. Please try again."]
+    },
+    "status": {
+      "draft": ["খসড়া", "Draft"],
+      "pending": ["যাচাই বাকি", "Pending review"],
+      "approved": ["অনুমোদিত", "Approved"],
+      "rejected": ["বাতিল", "Rejected"]
+    },
+    "unknownProduct": ["অজানা পণ্য", "Unknown product"],
+    "mm": ["মিমি", "mm"],
+    "uploadedBy": ["আপলোড করেছেন", "Uploaded by"],
+    "updated": ["হালনাগাদ", "Updated"],
+    "rotation": ["ঘোরানো", "Rotation"],
+    "yes": ["হ্যাঁ", "Yes"],
+    "no": ["না", "No"],
+    "reviewNote": ["যাচাইকারীর মন্তব্য", "Reviewer note"]
+  },
+  "vizStats": {
+    "adminSub": [
+      "ক্রেতারা ভিজ্যুয়ালাইজারে কোন টাইলস দেখছেন, সংরক্ষণ করছেন ও কিনতে চাইছেন।",
+      "Which tiles customers try in the visualizer, save, and go on to quote or buy."
+    ],
+    "partnerSub": [
+      "আপনার পণ্য ভিজ্যুয়ালাইজারে কতবার দেখা, সংরক্ষণ ও কোটেশনে নেওয়া হয়েছে।",
+      "How often your products were tried, saved, quoted and added to the cart in the visualizer."
+    ],
+    "period": ["সময়কাল", "Period"],
+    "lastDays": ["শেষ {n} দিন", "Last {n} days"],
+    "tried": ["দেখা হয়েছে", "Tried"],
+    "triedHint": [
+      "ক্রেতার নিজের ঘরে পণ্যটি দেখানো সেশন",
+      "Sessions that showed the product in the customer's room"
+    ],
+    "saved": ["সংরক্ষিত", "Saved"],
+    "shared": ["শেয়ার", "Shared"],
+    "quoted": ["কোটেশন চাওয়া", "Quotation asked"],
+    "carted": ["কার্টে যোগ", "Added to cart"],
+    "sessions": ["ভিজ্যুয়ালাইজার সেশন", "Visualizer sessions"],
+    "conversion": ["কোটেশন বা কার্টে গেছে", "Went on to quote or cart"],
+    "conversionHint": ["{n}টি সেশন", "{n} sessions"],
+    "ready": ["ভিজ্যুয়ালাইজারে প্রস্তুত পণ্য", "Products with a real texture"],
+    "pending": ["{n}টি টেক্সচার অনুমোদনের অপেক্ষায়", "{n} textures waiting for review"],
+    "partnerScope": ["আপনার তালিকাভুক্ত {n}টি পণ্যের হিসাব।", "Counts for your {n} listed products."],
+    "productsTitle": ["পণ্য অনুযায়ী", "By product"],
+    "product": ["পণ্য", "Product"],
+    "unknownProduct": ["পণ্য {id}", "Product {id}"],
+    "noProducts": ["এই সময়ে কোনো ব্যবহার নেই।", "No visualizer activity in this period."],
+    "privacy": [
+      "প্রতিটি সংখ্যা ব্রাউজার সেশনভিত্তিক; কোনো ক্রেতা, ছবি বা ডিজাইন শনাক্ত করা যায় না। যাঁরা ট্র্যাক না করতে বলেছেন (Do Not Track) তাঁদের গণনা করা হয় না।",
+      "Each count is per browser session; no customer, photo or design can be identified. Browsers that ask not to be tracked are not counted."
+    ]
   }
 }

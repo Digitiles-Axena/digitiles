@@ -1,7 +1,23 @@
 import { resolveLanding } from '@/domain/access';
 import { commit, getDb, nextId, notify, writeAudit } from '../db';
 import { buildSession, encodeSession, parseSession, readCookie, writeCookie } from '../session';
+import { DEMO_ACCOUNTS, DEMO_CODE } from '@/lib/demo';
 import { E, HttpError, currentUser, route, str } from '../http';
+
+/**
+ * The mock API cannot keep accounts safe (it runs in the visitor's browser), so in a production build it signs no one
+ * in: sign-in needs the real backend. See lib/demo.ts.
+ */
+function demoOnly() {
+  if (!DEMO_ACCOUNTS)
+    throw new HttpError(
+      403,
+      'PERMISSION_DENIED',
+      'এই সাইটে এখন সাইন ইন করা যাচ্ছে না।',
+      'Sign-in is not available on this site right now.',
+    );
+}
+const codeOk = (code: unknown) => DEMO_CODE !== null && str(code) === DEMO_CODE;
 
 const normalise = (id: string) =>
   id
@@ -20,6 +36,7 @@ export const authHandlers = [
   }),
 
   route('post', '/auth/login', ({ body }) => {
+    demoOnly();
     const db = getDb();
     const id = normalise(str(body.identifier));
     const user = db.users.find((u) => normalise(u.email ?? '') === id || normalise(u.phone ?? '') === id);
@@ -67,8 +84,9 @@ export const authHandlers = [
   }),
 
   route('post', '/auth/mfa', ({ request, body }) => {
+    demoOnly();
     const user = currentUser(request, { allowMfaPending: true });
-    if (str(body.code) !== '123456') throw E.validation('কোডটি সঠিক নয়।', 'The code is incorrect.');
+    if (!codeOk(body.code)) throw E.validation('কোডটি সঠিক নয়।', 'The code is incorrect.');
     writeCookie(encodeSession(user.id, false));
     return { ok: true, redirectTo: '/admin' };
   }),
@@ -90,6 +108,7 @@ export const authHandlers = [
 
   /** Dev-only: the "Sign in as" panel. Absent in production builds (handlers only load when mocks are on). */
   route('post', '/auth/demo-login', ({ body }) => {
+    demoOnly();
     const user = getDb().users.find((u) => u.id === str(body.userId));
     if (!user) throw E.notFound();
     const admin = user.roles.some((r) => r.role === 'admin');
@@ -110,6 +129,7 @@ export const authHandlers = [
   }),
 
   route('post', '/auth/register', ({ body }) => {
+    demoOnly();
     const db = getDb();
     const identifier = normalise(str(body.identifier));
     if (
@@ -141,7 +161,7 @@ export const authHandlers = [
       createdAt: new Date().toISOString(),
       password: str(body.password),
     });
-    db.pendingOtp[userId] = '123456';
+    db.pendingOtp[userId] = DEMO_CODE ?? crypto.randomUUID();
     if (role !== 'customer') {
       db.roleApplications.unshift({
         id: nextId('ra'),
@@ -175,10 +195,11 @@ export const authHandlers = [
   }),
 
   route('post', '/auth/verify-otp', ({ body }) => {
+    demoOnly();
     const db = getDb();
     const userId = str(body.userId);
-    if (db.pendingOtp[userId] !== str(body.code))
-      throw E.validation('কোডটি সঠিক নয়। ডেমো কোড: ১২৩৪৫৬', 'Incorrect code. Demo code: 123456');
+    if (!codeOk(body.code) || db.pendingOtp[userId] !== str(body.code))
+      throw E.validation('কোডটি সঠিক নয়।', 'The code is incorrect.');
     const user = db.users.find((u) => u.id === userId);
     if (!user) throw E.notFound();
     user.status = 'active';
@@ -201,9 +222,13 @@ export const authHandlers = [
     };
   }),
 
-  route('post', '/auth/forgot', () => ({ ok: true, maskedTarget: '•••@•••', demoCode: '123456' })),
+  route('post', '/auth/forgot', () => {
+    demoOnly();
+    return { ok: true, maskedTarget: '•••@•••', demoCode: DEMO_CODE ?? '' };
+  }),
   route('post', '/auth/reset', ({ body }) => {
-    if (str(body.code) !== '123456') throw E.validation('কোডটি সঠিক নয়।', 'The code is incorrect.');
+    demoOnly();
+    if (!codeOk(body.code)) throw E.validation('কোডটি সঠিক নয়।', 'The code is incorrect.');
     return { ok: true };
   }),
 

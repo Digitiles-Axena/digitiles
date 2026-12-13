@@ -2,6 +2,7 @@
 import * as React from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Pencil, Trash2 } from 'lucide-react';
+import { StyleTag, TileColour } from '@/contracts';
 import { realAdminCatalog } from '@/services/real/admin-catalog';
 import { categoryPatch, productPatch, productToForm, type ProductForm } from '@/services/real/patches';
 import type { BackendCategory, BackendProduct } from '@/services/real/schemas';
@@ -11,6 +12,7 @@ import { ConfirmDelete } from '@/components/domain/confirm-delete';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Input, Label, Select } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Alert } from '@/components/ui/feedback';
 
 const reason = (e: unknown) => (e instanceof ApiError ? e.text.en : 'Something went wrong. Try again.');
@@ -308,6 +310,45 @@ function EditProduct({
             <Label htmlFor="ep-desc">Description</Label>
             <Input id="ep-desc" value={form.description} onChange={set('description')} />
           </div>
+          <div>
+            <Label htmlFor="ep-colour">Colour</Label>
+            <Input id="ep-colour" list="ep-colours" value={form.colour} onChange={set('colour')} />
+            <datalist id="ep-colours">
+              {TileColour.options.map((c) => (
+                <option key={c} value={c} />
+              ))}
+            </datalist>
+          </div>
+          <div>
+            <Label htmlFor="ep-pattern">Pattern</Label>
+            <Input
+              id="ep-pattern"
+              placeholder="marble, wood, stone…"
+              value={form.pattern}
+              onChange={set('pattern')}
+            />
+          </div>
+          <fieldset className="sm:col-span-2">
+            <legend className="mb-1 text-sm font-semibold">
+              Style tags (used by visualizer suggestions)
+            </legend>
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
+              {StyleTag.options.map((tag) => (
+                <label key={tag} className="flex items-center gap-2 text-sm">
+                  <Checkbox
+                    checked={form.styleTags.includes(tag)}
+                    onCheckedChange={(on) =>
+                      setForm({
+                        ...form,
+                        styleTags: on ? [...form.styleTags, tag] : form.styleTags.filter((x) => x !== tag),
+                      })
+                    }
+                  />
+                  {tag}
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <div className="flex justify-end gap-2 sm:col-span-2">
             <Button type="button" variant="secondary" onClick={onClose}>
               Cancel

@@ -16,6 +16,8 @@ import { ProductEditor } from '@/components/partner/product-form';
 import { Button } from '@/components/ui/button';
 import { Input, Label } from '@/components/ui/input';
 import { Alert, useToast } from '@/components/ui/feedback';
+import { PartnerVisualizerPanel } from '@/components/visualizer/assets/partner-panel';
+import { isReal } from '@/services/real/config';
 import { plain } from '@/lib/utils';
 
 export default function EditProduct({ params }: { params: Promise<{ id: string }> }) {
@@ -182,6 +184,12 @@ export default function EditProduct({ params }: { params: Promise<{ id: string }
                 </p>
               )}
             </section>
+            {/* Mock products: texture panel only when the visualizer area is on the mock API too. */}
+            {!isReal('visualizer') && (
+              <PartnerVisualizerPanel
+                product={{ id: p.id, name: f.tx(p.name), size: v.size, finish: v.finish }}
+              />
+            )}
           </div>
         );
       }}

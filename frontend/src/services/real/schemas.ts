@@ -28,6 +28,19 @@ export const BackendListing = z.object({
   partner: z.object({ id: z.number(), username: z.string() }),
 });
 
+export const BackendVisualizerInfo = z.object({
+  assetId: z.number(),
+  widthMm: z.number(),
+  lengthMm: z.number(),
+  thicknessMm: z.number().nullable(),
+  surfaces: z.array(z.enum(['floor', 'wall'])),
+  finish: z.string().nullable(),
+  roughness: z.number().nullable(),
+  allowRotation: z.boolean(),
+  faces: z.array(z.object({ url: z.string(), width: z.number(), height: z.number() })),
+});
+export type BackendVisualizerInfo = z.infer<typeof BackendVisualizerInfo>;
+
 export const BackendProduct = z.object({
   id: z.number(),
   categoryId: z.number(),
@@ -39,11 +52,16 @@ export const BackendProduct = z.object({
   finish: z.string().nullable().optional(),
   sqftPerBox: z.number().nullable().optional(),
   imageUrl: z.string().nullable().optional(),
+  colour: z.string().nullable().optional(),
+  pattern: z.string().nullable().optional(),
+  styleTags: z.array(z.string()).optional(),
   createdAt: z.string().optional(),
   updatedAt: z.string().optional(),
   category: BackendCategory.optional(),
   listings: z.array(BackendListing).default([]),
   lowestPrice: z.number().nullable().optional(),
+  /** Sent by backends with the visualizer migration; null when the product is not visualizer-ready. */
+  visualizer: BackendVisualizerInfo.nullable().optional(),
 });
 export type BackendProduct = z.infer<typeof BackendProduct>;
 
@@ -116,3 +134,55 @@ export const BackendTileAdvice = z.object({
   language: z.enum(['en', 'bn']),
 });
 export type BackendTileAdvice = z.infer<typeof BackendTileAdvice>;
+
+const BackendAssetStatus = z.enum(['DRAFT', 'PENDING', 'APPROVED', 'REJECTED']);
+const BackendAssetSource = z.enum(['CATALOGUE_CROP', 'MANUFACTURER', 'PHOTO']);
+
+export const BackendVisualizerAsset = z.object({
+  id: z.number(),
+  productId: z.number(),
+  status: BackendAssetStatus,
+  source: BackendAssetSource,
+  sourceRef: z.string().nullable(),
+  widthMm: z.number(),
+  lengthMm: z.number(),
+  surfaces: z.array(z.enum(['floor', 'wall'])),
+  finish: z.string().nullable(),
+  roughness: z.number().nullable(),
+  allowRotation: z.boolean(),
+  faces: z.array(
+    z.object({
+      index: z.number(),
+      key: z.string(),
+      url: z.string().nullable(),
+      width: z.number(),
+      height: z.number(),
+    }),
+  ),
+  reviewNote: z.string().nullable(),
+  reviewedAt: z.string().nullable(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  product: z
+    .object({ id: z.number(), name: z.string(), brand: z.string().nullable(), size: z.string().nullable() })
+    .passthrough()
+    .optional(),
+  uploader: z.object({ id: z.number(), username: z.string() }).optional(),
+});
+export type BackendVisualizerAsset = z.infer<typeof BackendVisualizerAsset>;
+
+export const BackendAssetPage = z.object({
+  items: z.array(BackendVisualizerAsset),
+  page: z.number(),
+  limit: z.number(),
+  total: z.number(),
+  totalPages: z.number(),
+});
+
+export const BackendUploadTicket = z.object({
+  key: z.string(),
+  uploadUrl: z.string(),
+  publicUrl: z.string().nullable(),
+  expiresIn: z.number(),
+  headers: z.record(z.string()),
+});

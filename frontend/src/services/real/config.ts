@@ -10,7 +10,9 @@ export type RealArea =
   | 'role-applications'
   | 'partner-listings'
   | 'admin-catalog'
-  | 'calculator';
+  | 'calculator'
+  | 'visualizer'
+  | 'cart';
 
 export const REAL_API_URL = (process.env.NEXT_PUBLIC_REAL_API_URL ?? '').replace(/\/+$/, '');
 
@@ -28,6 +30,9 @@ const configured = (process.env.NEXT_PUBLIC_REAL_AREAS ?? '')
   .map((s) => s.trim())
   .filter(Boolean);
 
+// 'visualizer' is opt-in (not in DEFAULT_AREAS): it needs a backend with the visualizer migration and R2 settings.
+// 'cart' is opt-in too: cart, cash-on-delivery checkout and the order list on the backend. It needs 'catalog' live
+// (the cart holds real products); order cancellation and problem reports stay unavailable until the backend has them.
 const AREAS = new Set<string>(configured.length ? configured : DEFAULT_AREAS);
 
 /** True when a backend URL is configured and the area is switched to it. */

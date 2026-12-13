@@ -76,9 +76,15 @@ export default function AdminSettings() {
       {err && <Alert tone="error">{err instanceof ApiError ? f.tx(err.text) : t('states.error')}</Alert>}
       <Tabs defaultValue="config">
         <TabsList>
-          <TabsTrigger value="config">{t('admin.config')}</TabsTrigger>
-          <TabsTrigger value="subs">{t('admin.subAdmins')}</TabsTrigger>
-          <TabsTrigger value="policies">{t('admin.policies')}</TabsTrigger>
+          <TabsTrigger hasPanel value="config">
+            {t('admin.config')}
+          </TabsTrigger>
+          <TabsTrigger hasPanel value="subs">
+            {t('admin.subAdmins')}
+          </TabsTrigger>
+          <TabsTrigger hasPanel value="policies">
+            {t('admin.policies')}
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="config">
           <Query q={cfg}>

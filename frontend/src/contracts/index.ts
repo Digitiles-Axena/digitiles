@@ -8,3 +8,7 @@ export * from './ai';
 export * from './partner';
 export * from './forms';
 export * from './vendor';
+export * from './visualizer';
+export * from './designs';
+export * from './recommend';
+export * from './viz-stats';

@@ -10,6 +10,7 @@ import { authService } from '@/services/auth';
 import { ApiError } from '@/services/http';
 import { isReal } from '@/services/real/config';
 import { useFormat } from '@/hooks/use-format';
+import { DEMO_HINTS } from '@/lib/demo';
 import { Link, useRouter } from '@/i18n/navigation';
 import { AuthCard, PasswordInput, safeNext } from '@/components/auth/shared';
 import { Field } from '@/components/ui/field';
@@ -79,7 +80,9 @@ function Login() {
           {t('auth.login')}
         </Button>
       </form>
-      {!isReal('auth') && <p className="mt-4 text-sm text-text-muted">{t('auth.demoHint')}</p>}
+      {DEMO_HINTS && !isReal('auth') && (
+        <p className="mt-4 text-sm text-text-muted">{f.tx(DEMO_HINTS.login)}</p>
+      )}
     </AuthCard>
   );
 }

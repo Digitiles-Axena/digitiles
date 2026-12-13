@@ -105,6 +105,16 @@ export default function InquiryDetail({ params }: { params: Promise<{ id: string
                 <KeyValue
                   rows={[
                     [t('rfq.quantity'), `${f.num(d.rfq.quantity)} ${t(`units.${d.rfq.unit}`)}`],
+                    ...(d.rfq.items.length
+                      ? ([
+                          [
+                            t('rfq.itemsTitle'),
+                            d.rfq.items
+                              .map((it) => `${f.tx(it.name)} × ${f.num(it.boxes)} ${t('units.box')}`)
+                              .join('; '),
+                          ],
+                        ] as [string, string][])
+                      : []),
                     [t('rfq.location'), `${d.rfq.area}, ${districtName(d.rfq.district, f.locale)}`],
                     [t('rfq.neededBy'), f.date(d.rfq.neededBy)],
                     [t('rfq.notes'), d.rfq.notes || '—'],

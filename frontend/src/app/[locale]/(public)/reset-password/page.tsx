@@ -8,6 +8,7 @@ import { resetSchema } from '@/contracts/forms';
 import { authService } from '@/services/auth';
 import { ApiError } from '@/services/http';
 import { useFormat } from '@/hooks/use-format';
+import { DEMO_HINTS } from '@/lib/demo';
 import { Link } from '@/i18n/navigation';
 import { AuthCard, PasswordInput } from '@/components/auth/shared';
 import { Field } from '@/components/ui/field';
@@ -37,7 +38,13 @@ export default function ResetPage() {
         </div>
       ) : (
         <form noValidate onSubmit={form.handleSubmit((v) => m.mutate(v))} className="space-y-4">
-          <Field id="rs-code" label={t('auth.otp')} hint={t('auth.otpDemo')} error={e.code?.message} required>
+          <Field
+            id="rs-code"
+            label={t('auth.otp')}
+            hint={DEMO_HINTS ? f.tx(DEMO_HINTS.code) : undefined}
+            error={e.code?.message}
+            required
+          >
             <Input
               inputMode="numeric"
               autoComplete="one-time-code"

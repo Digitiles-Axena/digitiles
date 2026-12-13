@@ -9,6 +9,7 @@ import { otpSchema } from '@/contracts/forms';
 import { authService } from '@/services/auth';
 import { ApiError } from '@/services/http';
 import { useFormat } from '@/hooks/use-format';
+import { DEMO_HINTS } from '@/lib/demo';
 import { useRouter } from '@/i18n/navigation';
 import { AuthCard, safeNext } from '@/components/auth/shared';
 import { Field } from '@/components/ui/field';
@@ -54,7 +55,13 @@ function Mfa() {
             m.mutate(code);
           }}
         >
-          <Field id="mfa" label={t('admin.mfaCode')} hint={t('auth.otpDemo')} error={err} required>
+          <Field
+            id="mfa"
+            label={t('admin.mfaCode')}
+            hint={DEMO_HINTS ? f.tx(DEMO_HINTS.code) : undefined}
+            error={err}
+            required
+          >
             <Input
               inputMode="numeric"
               autoComplete="one-time-code"

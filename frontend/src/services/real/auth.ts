@@ -3,7 +3,7 @@ import { ApiError } from '../http';
 import { realApi, notImplemented } from './http';
 import { BackendAuth, BackendUser, BackendApplicationCreated } from './schemas';
 import { mapSession, toBackendRole } from './mappers';
-import { getToken, setToken } from './token';
+import { getToken, setRealProfile, setToken } from './token';
 
 const NOT_SIGNED_IN = { session: null } as const;
 
@@ -14,6 +14,7 @@ export const realAuth = {
     if (!token) return NOT_SIGNED_IN;
     try {
       const me = await realApi('/auth/me', BackendUser);
+      setRealProfile({ name: me.username, email: me.email });
       return { session: mapSession(me, token).session };
     } catch (e) {
       if (e instanceof ApiError && (e.status === 401 || e.status === 404)) {
@@ -36,6 +37,7 @@ export const realAuth = {
       body: { email: identifier, password },
     });
     setToken(r.token);
+    setRealProfile({ name: r.user.username, email: r.user.email });
     return mapSession(r.user, r.token);
   },
 
@@ -67,6 +69,7 @@ export const realAuth = {
       body: { username: body.name, email: body.identifier, password: body.password },
     });
     setToken(r.token);
+    setRealProfile({ name: r.user.username, email: r.user.email });
     const role = toBackendRole(body.role, body.subtype);
     if (role) {
       const note = [body.subtype, body.district, ...Object.values(body.business ?? {})]

@@ -1,7 +1,7 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { motion } from 'motion/react';
-import { BadgeCheck, Heart } from 'lucide-react';
+import { BadgeCheck, Eye, Heart } from 'lucide-react';
 import type { ProductCard as Card } from '@/contracts';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
@@ -33,7 +33,10 @@ export function ProductCard({ p, layout = 'grid' }: { p: Card; layout?: 'grid' |
           'relative block shrink-0 overflow-hidden bg-fill-subtle',
           layout === 'grid' ? 'h-32 md:h-40' : 'h-auto w-32',
         )}
-        aria-label={f.tx(p.name)}
+        // The same link as the product name below: hidden from screen readers and the tab order, so each card is
+        // announced once.
+        tabIndex={-1}
+        aria-hidden
       >
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -74,6 +77,17 @@ export function ProductCard({ p, layout = 'grid' }: { p: Card; layout?: 'grid' |
             ? t('product.coverage', { sqft: f.num(p.coveragePerBoxSqft) })
             : t('product.perUnit', { unit: t(unitKey) })}
         </p>
+        {p.visualizer && (
+          <Link
+            href={`/visualizer?product=${encodeURIComponent(p.id)}`}
+            className="mt-1 inline-flex min-h-[32px] items-center gap-1 self-start text-xs font-semibold text-primary underline-offset-2 hover:underline max-md:min-h-[44px]"
+            aria-label={t('viewInRoom.cardActionLabel', { name: f.tx(p.name) })}
+            data-testid="card-view-in-room"
+          >
+            <Eye className="size-3.5" aria-hidden />
+            {t('viewInRoom.cardAction')}
+          </Link>
+        )}
         <div className="mt-auto pt-2">
           <div className="border-t border-border pt-2">
             <p className="text-md font-bold text-primary">

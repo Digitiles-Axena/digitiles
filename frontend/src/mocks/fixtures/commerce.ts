@@ -23,6 +23,7 @@ const rfq = (
   customerName: 'Nusrat Jahan',
   notes: '',
   attachments: [],
+  items: [],
   quotationCount: 0,
   neededBy: daysAhead(x.due),
   createdAt: daysAgo(x.ago),

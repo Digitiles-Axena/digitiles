@@ -11,6 +11,14 @@ export const Attachment = z.object({
   mime: z.string(),
 });
 
+/** One product of a multi-product request (e.g. from a saved visualizer design). */
+export const RfqItem = z.object({
+  productId: z.string(),
+  name: LocalizedText,
+  boxes: z.number().int().positive(),
+});
+export type RfqItem = z.infer<typeof RfqItem>;
+
 export const Rfq = z.object({
   id: z.string(),
   code: z.string(),
@@ -26,6 +34,8 @@ export const Rfq = z.object({
   neededBy: IsoDate,
   notes: z.string().default(''),
   attachments: z.array(Attachment),
+  /** Products and boxes when the request covers several products; quantity is then their total in boxes. */
+  items: z.array(RfqItem).default([]),
   status: RfqStatus,
   routedPartnerIds: z.array(z.string()),
   quotationCount: z.number().int(),
