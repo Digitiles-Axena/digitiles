@@ -1,0 +1,311 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleAssignmentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum ListingAvailability {
+  IN_STOCK
+  OUT_OF_STOCK
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  COD
+}
+
+enum AssetStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AssetSource {
+  CATALOGUE_CROP
+  MANUFACTURER
+  PHOTO
+}
+
+enum DesignMode {
+  PHOTO
+  ROOM3D
+  AR_SNAPSHOT
+}
+
+enum VizEventType {
+  TRY
+  SAVE
+  SHARE
+  RFQ
+  CART
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  userRoles        UserRole[]
+  roleApplications RoleApplication[] @relation("ApplicantUser")
+  reviewedRoleApps RoleApplication[] @relation("ReviewerUser")
+  partnerProducts  PartnerProduct[]
+  cartItems        CartItem[]
+  orders           Order[]           @relation("CustomerOrders")
+  soldOrderItems   OrderItem[]       @relation("PartnerOrderItems")
+  designs          Design[]
+  uploadedAssets   VisualizerAsset[] @relation("AssetUploader")
+  reviewedAssets   VisualizerAsset[] @relation("AssetReviewer")
+
+  @@map("users")
+}
+
+model Role {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String?
+
+  userRoles        UserRole[]
+  roleApplications RoleApplication[]
+
+  @@map("roles")
+}
+
+model UserRole {
+  id        Int                  @id @default(autoincrement())
+  userId    Int                  @map("user_id")
+  roleId    Int                  @map("role_id")
+  status    RoleAssignmentStatus @default(PENDING)
+  isDefault Boolean              @default(false) @map("is_default")
+  createdAt DateTime             @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id])
+
+  @@unique([userId, roleId])
+  @@map("user_roles")
+}
+
+model RoleApplication {
+  id            Int                  @id @default(autoincrement())
+  userId        Int                  @map("user_id")
+  appliedRoleId Int                  @map("applied_role_id")
+  status        RoleAssignmentStatus @default(PENDING)
+  note          String?
+  appliedAt     DateTime             @default(now()) @map("applied_at")
+  reviewedById  Int?                 @map("reviewed_by_id")
+  reviewedAt    DateTime?            @map("reviewed_at")
+
+  user        User  @relation("ApplicantUser", fields: [userId], references: [id], onDelete: Cascade)
+  reviewer    User? @relation("ReviewerUser", fields: [reviewedById], references: [id])
+  appliedRole Role  @relation(fields: [appliedRoleId], references: [id])
+
+  @@map("role_applications")
+}
+
+model Category {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  description String?
+  products    Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id                   Int      @id @default(autoincrement())
+  categoryId           Int      @map("category_id")
+  name                 String
+  description          String?
+  sku                  String?  @unique
+  brand                String?
+  size                 String?
+  finish               String?
+  sqftPerBox           Decimal? @map("sqft_per_box") @db.Decimal(10, 2)
+  referencePricePerBox Decimal? @map("reference_price_per_box") @db.Decimal(12, 2)
+  imageUrl             String?  @map("image_url")
+  // Visualizer data. A product is visualizer-ready when it has widthMm, lengthMm, at least one surface
+  // and an APPROVED visualizer asset with at least one face.
+  widthMm              Int?     @map("width_mm")
+  lengthMm             Int?     @map("length_mm")
+  thicknessMm          Decimal? @map("thickness_mm") @db.Decimal(5, 2)
+  colour               String?
+  pattern              String?
+  surfaces             String[] @default([])
+  styleTags            String[] @default([]) @map("style_tags")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  category         Category          @relation(fields: [categoryId], references: [id])
+  listings         PartnerProduct[]
+  visualizerAssets VisualizerAsset[]
+
+  @@map("products")
+}
+
+model PartnerProduct {
+  id           Int                 @id @default(autoincrement())
+  partnerId    Int                 @map("partner_id")
+  productId    Int                 @map("product_id")
+  pricePerBox  Decimal             @map("price_per_box") @db.Decimal(12, 2)
+  stockBoxes   Int                 @default(0) @map("stock_boxes")
+  availability ListingAvailability @default(IN_STOCK)
+  createdAt    DateTime            @default(now()) @map("created_at")
+  updatedAt    DateTime            @updatedAt @map("updated_at")
+
+  partner    User        @relation(fields: [partnerId], references: [id])
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+
+  @@unique([partnerId, productId])
+  @@map("partner_products")
+}
+
+model CartItem {
+  id            Int      @id @default(autoincrement())
+  userId        Int      @map("user_id")
+  listingId     Int      @map("listing_id")
+  quantityBoxes Int      @map("quantity_boxes")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing PartnerProduct @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, listingId])
+  @@map("cart_items")
+}
+
+model Order {
+  id              Int           @id @default(autoincrement())
+  customerId      Int           @map("customer_id")
+  status          OrderStatus   @default(PENDING)
+  paymentMethod   PaymentMethod @default(COD) @map("payment_method")
+  totalAmount     Decimal       @map("total_amount") @db.Decimal(12, 2)
+  deliveryAddress String        @map("delivery_address")
+  phone           String
+  note            String?
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  customer User        @relation("CustomerOrders", fields: [customerId], references: [id])
+  items    OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id            Int     @id @default(autoincrement())
+  orderId       Int     @map("order_id")
+  listingId     Int?    @map("listing_id")
+  partnerId     Int     @map("partner_id")
+  productName   String  @map("product_name")
+  quantityBoxes Int     @map("quantity_boxes")
+  pricePerBox   Decimal @map("price_per_box") @db.Decimal(12, 2)
+
+  order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  listing PartnerProduct? @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  partner User            @relation("PartnerOrderItems", fields: [partnerId], references: [id])
+
+  @@map("order_items")
+}
+
+model VisualizerAsset {
+  id            Int         @id @default(autoincrement())
+  productId     Int         @map("product_id")
+  status        AssetStatus @default(DRAFT)
+  source        AssetSource
+  sourceRef     String?     @map("source_ref")
+  // Tile size the faces were cropped for. Approval copies it to the product when the product has none.
+  widthMm       Int         @map("width_mm")
+  lengthMm      Int         @map("length_mm")
+  surfaces      String[]    @default([])
+  finish        String?
+  roughness     Decimal?    @db.Decimal(3, 2)
+  allowRotation Boolean     @default(true) @map("allow_rotation")
+  uploadedById  Int         @map("uploaded_by_id")
+  reviewedById  Int?        @map("reviewed_by_id")
+  reviewNote    String?     @map("review_note")
+  reviewedAt    DateTime?   @map("reviewed_at")
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+
+  product  Product          @relation(fields: [productId], references: [id], onDelete: Cascade)
+  faces    VisualizerFace[]
+  uploader User             @relation("AssetUploader", fields: [uploadedById], references: [id])
+  reviewer User?            @relation("AssetReviewer", fields: [reviewedById], references: [id])
+
+  @@index([productId, status])
+  @@index([status])
+  @@map("visualizer_assets")
+}
+
+model VisualizerFace {
+  id      Int    @id @default(autoincrement())
+  assetId Int    @map("asset_id")
+  index   Int
+  r2Key   String @map("r2_key")
+  width   Int
+  height  Int
+
+  asset VisualizerAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@unique([assetId, index])
+  @@map("visualizer_faces")
+}
+
+model Design {
+  id         Int        @id @default(autoincrement())
+  userId     Int        @map("user_id")
+  title      String
+  mode       DesignMode
+  roomType   String     @map("room_type")
+  style      String?
+  photoKey   String?    @map("photo_key")
+  photoW     Int?       @map("photo_w")
+  photoH     Int?       @map("photo_h")
+  camera     Json?
+  room       Json?
+  surfaces   Json
+  thumbKey   String?    @map("thumb_key")
+  shareToken String?    @unique @map("share_token")
+  sharedAt   DateTime?  @map("shared_at")
+  createdAt  DateTime   @default(now()) @map("created_at")
+  updatedAt  DateTime   @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("designs")
+}
+
+model VisualizerEvent {
+  id          Int          @id @default(autoincrement())
+  type        VizEventType
+  productId   Int?         @map("product_id")
+  sessionHash String       @map("session_hash")
+  createdAt   DateTime     @default(now()) @map("created_at")
+
+  @@index([productId, type, createdAt])
+  @@map("visualizer_events")
+}

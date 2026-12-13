@@ -1,0 +1,58 @@
+/*
+ * DigiTiles design tokens — source: Figma screen 27 "Shared Design System" + all 31 screens.
+ * Values are RGB channels so Tailwind can apply opacity: rgb(var(--primary) / 0.5).
+ *
+ * DERIVED (not in the kit):
+ *  - --success-fg  #0F7469 : Verified badge / small success text. Kit #168F82 on #DDF5E9 = 3.46:1, fails AA at 11px. Now 4.92:1.
+ *  - --warning-fg  #A84C07 : Pending badge text. Kit #B95408 on #FFF2D9 = 4.37:1. Now 5.12:1.
+ *  - --primary-fg          : text colour on primary buttons.
+ *  - --primary-on-tint #A84C07 : primary text on --primary-tint. Kit #B95408 on #FCEFE5 = 4.30:1, fails AA. Now 5.03:1.
+ *  - Every value inside .dark is derived from #172033 and neighbours (Section 4: "Dark values are derived").
+ * See docs/design-tokens.md for the contrast log.
+ */
+:root {
+  --surface: 247 246 242; /* #F7F6F2 */
+  --card: 255 255 255; /* #FFFFFF */
+  --border: 228 225 218; /* #E4E1DA */
+  --text: 23 32 51; /* #172033 */
+  --text-muted: 101 112 128; /* #657080 */
+  --primary: 185 84 8; /* #B95408 */
+  --primary-fg: 255 255 255; /* derived */
+  --primary-tint: 252 239 229; /* #FCEFE5 */
+  --primary-on-tint: 168 76 7; /* #A84C07 derived (contrast) */
+  --success: 22 143 130; /* #168F82 */
+  --success-fg: 15 116 105; /* #0F7469 derived (contrast) */
+  --success-tint: 221 245 233; /* #DDF5E9 */
+  --warning-fg: 168 76 7; /* #A84C07 derived (contrast) */
+  --warning-tint: 255 242 217; /* #FFF2D9 */
+  --danger: 180 35 24; /* #B42318 */
+  --danger-tint: 252 231 231; /* #FCE7E7 */
+  --fill-subtle: 238 241 244; /* #EEF1F4 */
+  --fill-warm: 240 238 232; /* #F0EEE8 */
+  --navy: 23 32 51; /* logo mark */
+  color-scheme: light;
+}
+
+/* Dark theme — DERIVED, not in the Figma kit. All pairs checked ≥ 4.5:1 (tests/unit/contrast.test.ts). */
+.dark {
+  --surface: 15 21 35; /* #0F1523 */
+  --card: 23 32 51; /* #172033 */
+  --border: 42 53 80; /* #2A3550 */
+  --text: 230 233 239; /* #E6E9EF */
+  --text-muted: 154 163 178; /* #9AA3B2 */
+  --primary: 240 138 60; /* #F08A3C */
+  --primary-fg: 15 21 35; /* #0F1523 */
+  --primary-tint: 58 36 20; /* #3A2414 */
+  --primary-on-tint: 240 138 60; /* #F08A3C */
+  --success: 47 196 178; /* #2FC4B2 */
+  --success-fg: 47 196 178;
+  --success-tint: 18 58 54; /* #123A36 */
+  --warning-fg: 244 168 96; /* #F4A860 */
+  --warning-tint: 58 46 20; /* #3A2E14 */
+  --danger: 242 122 110; /* #F27A6E */
+  --danger-tint: 61 26 26; /* #3D1A1A */
+  --fill-subtle: 31 42 64; /* #1F2A40 */
+  --fill-warm: 28 36 51; /* #1C2433 */
+  --navy: 8 12 22;
+  color-scheme: dark;
+}

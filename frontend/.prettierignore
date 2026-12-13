@@ -1,0 +1,13 @@
+node_modules
+.next
+public/mockServiceWorker.js
+design
+package-lock.json
+docs/openapi.json
+src/messages/bn.json
+src/messages/en.json
+.open-next
+.wrangler
+public/vendors
+# Machine-written test data (detection masks)
+tests/unit/fixtures
