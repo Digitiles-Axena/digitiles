@@ -8,6 +8,7 @@ import { aiService } from '@/services/content';
 import { useFormat } from '@/hooks/use-format';
 import { Link } from '@/i18n/navigation';
 import { PageHeader } from '@/components/domain/blocks';
+import { ContactMenu } from '@/components/domain/contact-menu';
 import { ProductCard } from '@/components/domain/product-card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -34,7 +35,7 @@ export default function AssistantPage() {
     ask.mutate(v.slice(0, 500));
   };
   return (
-    <div className="container max-w-3xl pb-24 pt-6">
+    <div className="container max-w-3xl pb-6 pt-6 md:pb-24">
       <PageHeader
         title={
           <span className="flex items-center gap-2">
@@ -45,6 +46,8 @@ export default function AssistantPage() {
           </span>
         }
         subtitle={t('ai.subtitle')}
+        // Phones only: larger screens still have the floating buttons.
+        titleAside={<ContactMenu className="shrink-0 md:hidden" />}
         crumbs={[{ label: t('nav.home'), href: '/' }, { label: t('ai.title') }]}
       />
       <Alert tone="info">{t('ai.disclaimer')}</Alert>
@@ -121,13 +124,13 @@ export default function AssistantPage() {
         ))}
       </ol>
       <form
-        className="fixed inset-x-0 bottom-16 z-20 border-t border-border bg-card p-3 md:static md:mt-6 md:rounded-card md:border"
+        className="mt-6 rounded-card border border-border bg-card p-3"
         onSubmit={(e) => {
           e.preventDefault();
           submit(q);
         }}
       >
-        <div className="container flex items-end gap-2 md:px-0">
+        <div className="flex items-end gap-2">
           <label htmlFor="ai-q" className="sr-only">
             {t('ai.placeholder')}
           </label>
