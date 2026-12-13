@@ -81,28 +81,68 @@ function MegaMenu() {
   const [open, setOpen] = React.useState(false);
   const ref = React.useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  React.useEffect(() => setOpen(false), [pathname]);
+  // A click "pins" the menu open: moving the cursor away no longer closes it.
+  const pinned = React.useRef(false);
+  const closeTimer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const cancelClose = React.useCallback(() => clearTimeout(closeTimer.current), []);
+  const show = () => {
+    cancelClose();
+    setOpen(true);
+  };
+  const pin = () => {
+    pinned.current = true;
+    show();
+  };
+  const close = React.useCallback(() => {
+    cancelClose();
+    pinned.current = false;
+    setOpen(false);
+  }, [cancelClose]);
+  // Short grace period so a cursor that slips off the menu can come back.
+  const closeSoon = () => {
+    cancelClose();
+    if (!pinned.current) closeTimer.current = setTimeout(() => setOpen(false), 300);
+  };
+
+  React.useEffect(() => {
+    // Stay open when the pinned click is what brought us to the marketplace.
+    if (!(pinned.current && pathname === '/marketplace')) close();
+  }, [pathname, close]);
   React.useEffect(() => {
     const onDoc = (e: MouseEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+      if (!ref.current?.contains(e.target as Node)) close();
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') close();
     };
     document.addEventListener('mousedown', onDoc);
     document.addEventListener('keydown', onKey);
     return () => {
+      cancelClose();
       document.removeEventListener('mousedown', onDoc);
       document.removeEventListener('keydown', onKey);
     };
-  }, []);
+  }, [close, cancelClose]);
   const active = pathname.startsWith('/marketplace');
   return (
-    <div ref={ref} className="relative" onMouseLeave={() => setOpen(false)}>
+    // Full header height, so there is no dead gap between the trigger and the menu.
+    <div
+      ref={ref}
+      className="flex h-header items-center"
+      onMouseEnter={cancelClose}
+      onMouseLeave={closeSoon}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close();
+      }}
+    >
       <div className="flex items-center">
         <Link
           href="/marketplace"
-          onMouseEnter={() => setOpen(true)}
+          onMouseEnter={show}
+          onClick={(e) => {
+            if (!(e.metaKey || e.ctrlKey || e.shiftKey)) pin();
+          }}
           className={cn(
             'rounded-ctl px-3 py-2 text-sm transition-colors hover:text-primary',
             active ? 'font-bold text-text' : 'text-text-muted',
@@ -116,7 +156,7 @@ function MegaMenu() {
           aria-expanded={open}
           aria-controls="mega-menu"
           aria-label={t('nav.marketplaceMenu')}
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => (pinned.current ? close() : pin())}
           className="-ml-2 rounded p-1 text-text-muted hover:text-primary"
         >
           <ChevronDown className={cn('size-3.5 transition-transform', open && 'rotate-180')} />
@@ -129,28 +169,32 @@ function MegaMenu() {
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
-            className="absolute left-1/2 top-full z-40 mt-2 w-[min(960px,92vw)] -translate-x-1/2 rounded-card border border-border bg-card p-5 shadow-overlay"
+            // Centred on the header (not the trigger) so it never runs off screen.
+            className="pointer-events-none absolute inset-x-0 top-full z-40 flex justify-center pt-1"
           >
-            <div className="grid grid-cols-5 gap-5">
-              {MEGA.map((col) => (
-                <div key={col.key}>
-                  <p className="mb-2 text-xs font-bold uppercase tracking-wide text-text-muted">
-                    {t(`mega.${col.key}` as 'mega.bySpace')}
-                  </p>
-                  <ul className="space-y-1">
-                    {col.links.map((l) => (
-                      <li key={l.key}>
-                        <Link
-                          href={l.href}
-                          className="block rounded px-1 py-1 text-base hover:bg-fill-subtle hover:text-primary"
-                        >
-                          {t(`taxonomy.${l.key}` as 'taxonomy.space.bathroom')}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+            <div className="pointer-events-auto w-[min(960px,92vw)] rounded-card border border-border bg-card p-5 shadow-overlay">
+              <div className="grid grid-cols-5 gap-5">
+                {MEGA.map((col) => (
+                  <div key={col.key}>
+                    <p className="mb-2 text-xs font-bold uppercase tracking-wide text-text-muted">
+                      {t(`mega.${col.key}` as 'mega.bySpace')}
+                    </p>
+                    <ul className="space-y-1">
+                      {col.links.map((l) => (
+                        <li key={l.key}>
+                          <Link
+                            href={l.href}
+                            onClick={close}
+                            className="block rounded px-1 py-1 text-base hover:bg-fill-subtle hover:text-primary"
+                          >
+                            {t(`taxonomy.${l.key}` as 'taxonomy.space.bathroom')}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
           </motion.div>
         )}
@@ -398,8 +442,15 @@ export function Footer() {
 export function FloatingContact() {
   const t = useTranslations();
   const [open, setOpen] = React.useState(false);
+  // On phones the assistant's message box sits where these buttons float, covering Send.
+  const hideOnMobile = usePathname().startsWith('/assistant');
   return (
-    <div className="fixed bottom-20 right-4 z-30 flex flex-col gap-2 md:bottom-6">
+    <div
+      className={cn(
+        'fixed bottom-20 right-4 z-30 flex flex-col gap-2 md:bottom-6',
+        hideOnMobile && 'max-md:hidden',
+      )}
+    >
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
           <Button
