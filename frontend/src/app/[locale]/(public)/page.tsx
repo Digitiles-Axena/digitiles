@@ -21,6 +21,7 @@ import { TileSwatch } from '@/components/domain/tile-swatch';
 import { Section } from '@/components/domain/blocks';
 import { SearchBox } from '@/components/layout/search';
 import { CallbackForm } from '@/components/domain/callback-form';
+import { Ecosystem } from '@/components/home/ecosystem';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -28,7 +29,6 @@ import {
   ProductCarousel,
   PromoStrip,
   Reels,
-  TestimonialRotator,
   Carousel,
   HeroSlider,
 } from '@/components/home/client-bits';
@@ -494,57 +494,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </Section>
     ),
-    market: (
-      <Section key="market" title={t('home.sections.market')}>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {(config?.stats ?? []).map((s, i) => (
-            <div key={s.id} className="card p-5">
-              <p
-                className={`text-xl font-bold ${i === 1 ? 'text-primary' : i === 3 ? 'text-success-fg' : 'text-text'}`}
-              >
-                {formatNumber(s.value, l)}
-                {s.suffix}
-              </p>
-              <p className="mt-1 text-sm text-text-muted">{tx(s.label, l)}</p>
-              <p className="mt-2 text-2xs text-text-muted">
-                {t('home.statSource')}: {s.source} ({s.date})
-              </p>
-            </div>
-          ))}
-        </div>
-      </Section>
-    ),
-    testimonials: (
-      <Section key="testimonials" title={t('home.sections.testimonials')}>
-        <TestimonialRotator
-          items={[
-            {
-              name: 'Nusrat J.',
-              place: 'Mohammadpur',
-              body: {
-                bn: 'পুরো ফ্লোরে একই শেড — আগে কখনো এভাবে কিনিনি।',
-                en: 'The whole floor in one shade — I never bought tiles like this before.',
-              },
-            },
-            {
-              name: 'Arif H.',
-              place: 'Agrabad',
-              body: {
-                bn: 'তিনটি কোটেশন পাশাপাশি দেখে সিদ্ধান্ত নেওয়া সহজ হয়েছে।',
-                en: 'Seeing three quotations side by side made the decision easy.',
-              },
-              video: true,
-            },
-            {
-              name: 'Kamal H.',
-              place: 'Gulshan',
-              body: {
-                bn: 'ডিলার হিসেবে ইনকোয়ারি ও স্টক এক জায়গায় পাই।',
-                en: 'As a dealer I get inquiries and stock in one place.',
-              },
-            },
-          ]}
-        />
+    ecosystem: (
+      <Section key="ecosystem" title={t('home.sections.ecosystem')}>
+        <Ecosystem />
       </Section>
     ),
     ai: (

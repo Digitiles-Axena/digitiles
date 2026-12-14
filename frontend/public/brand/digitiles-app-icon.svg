@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="DigiTiles app icon">
+<title>DigiTiles</title>
+<defs><linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0E2C52"/><stop offset="1" stop-color="#0B4F57"/></linearGradient></defs>
+<rect width="240" height="240" rx="52" fill="url(#gBg)"/>
+<g transform="translate(30 38) scale(0.68)">
+<defs>
+<linearGradient id="gTealA" x1="0" y1="0" x2="0.6" y2="1">
+<stop offset="0" stop-color="#17B8A6"/><stop offset="1" stop-color="#0B7C72"/></linearGradient>
+<linearGradient id="gOrangeA" x1="0" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#FF9800"/><stop offset="1" stop-color="#E65100"/></linearGradient>
+<linearGradient id="gNavyA" x1="0" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#16305E"/><stop offset="1" stop-color="#0B1F44"/></linearGradient>
+</defs>
+<path class="facet facet-roof-left" d="M24 96 Q24 82 38 74 L112 22 Q120 16 120 26 L120 60 L24 126 Z" fill="#1E4479"/>
+<path class="facet facet-roof-right" d="M120 26 Q120 16 128 22 L202 74 Q216 82 216 96 L216 126 L120 60 Z" fill="url(#gTealA)"/>
+<path class="facet facet-house" d="M120 80 L150 99 Q152 101 152 106 L152 156 Q152 162 146 159 Q120 146 94 156 Q88 159 88 152 L88 106 Q88 101 90 99 Z" fill="#1E4479"/>
+<rect class="facet-window" x="104" y="112" width="12" height="12" rx="1.5" fill="#FFFFFF"/>
+<rect class="facet-window" x="122" y="112" width="12" height="12" rx="1.5" fill="#FFFFFF"/>
+<rect class="facet-window" x="104" y="130" width="12" height="12" rx="1.5" fill="#FFFFFF"/>
+<rect class="facet-window" x="122" y="130" width="12" height="12" rx="1.5" fill="#FFFFFF"/>
+<path class="facet facet-tile-teal" d="M50 130 L82 113 L82 158 Q82 164 76 167 L56 178 Q50 181 50 174 Z" fill="url(#gTealA)"/>
+<path class="facet facet-tile-orange-left" d="M20 152 L42 140 L42 180 L20 193 Q17 195 17 189 L17 159 Q17 154 20 152 Z" fill="url(#gOrangeA)"/>
+<path class="facet facet-panel-orange" d="M162 106 L208 132 Q218 138 218 150 L218 188 Q218 202 205 195 L162 170 Q158 168 158 162 L158 112 Q158 104 162 106 Z" fill="url(#gOrangeA)"/>
+<path class="facet facet-tile-navy-bottom" d="M50 196 Q86 168 124 163 Q132 162 138 168 L144 174 Q112 204 88 216 Q82 219 76 215 L52 203 Q45 200 50 196 Z" fill="#1E4479"/>
+<path class="facet facet-tile-orange-bottom" d="M106 224 Q138 200 150 184 Q154 178 161 182 L198 203 Q205 207 198 212 Q162 233 130 231 Q112 230 106 224 Z" fill="url(#gOrangeA)"/>
+</g>
+</svg>

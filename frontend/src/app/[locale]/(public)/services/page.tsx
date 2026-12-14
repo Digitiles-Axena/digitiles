@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Calculator, Eye, FileText, HardHat, Sparkles, Truck } from 'lucide-react';
+import { Calculator, Eye, FileText, HardHat, Layers, Sofa, Sparkles, Truck, Wrench } from 'lucide-react';
 import { PageHeader } from '@/components/domain/blocks';
 import { Badge } from '@/components/ui/badge';
 import { Link } from '@/i18n/navigation';
@@ -11,6 +11,9 @@ const SERVICES = [
   ['visualizer', '/visualizer', Eye, false],
   ['transport', '/transport', Truck, false],
   ['ai', '/assistant', Sparkles, true],
+  ['ecosystem', '/ecosystem', Layers, false],
+  ['interior', '/interior', Sofa, false],
+  ['workers', '/workers', Wrench, false],
 ] as const;
 
 export default async function ServicesPage({ params }: { params: Promise<{ locale: string }> }) {
