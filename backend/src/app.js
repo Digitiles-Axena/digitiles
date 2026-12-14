@@ -4,6 +4,7 @@ const cors = require('cors');
 const authRoutes = require('./routes/authRoutes');
 const roleApplicationRoutes = require('./routes/roleApplicationRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const adminSystemRoutes = require('./routes/adminSystemRoutes');
 const adminCatalogRoutes = require('./routes/adminCatalogRoutes');
 const adminVisualizerRoutes = require('./routes/adminVisualizerRoutes');
 const calculatorRoutes = require('./routes/calculatorRoutes');
@@ -60,8 +61,10 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'DigiTiles API is running' });
 });
 
-app.use('/api/auth', authRoutes);
+// Auth/admin responses carry tokens and account data: never cache them.
+app.use('/api/auth', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); }, authRoutes);
 app.use('/api/role-applications', roleApplicationRoutes);
+app.use('/api/admin', adminSystemRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/admin', adminCatalogRoutes);
 app.use('/api/admin/visualizer-assets', adminVisualizerRoutes);

@@ -58,12 +58,17 @@ enum VizEventType {
 }
 
 model User {
-  id           Int      @id @default(autoincrement())
-  username     String   @unique
-  email        String   @unique
-  passwordHash String   @map("password_hash")
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  id                 Int       @id @default(autoincrement())
+  username           String    @unique
+  email              String    @unique
+  passwordHash       String    @map("password_hash")
+  // Bumped on password change/reset and sub-admin demotion: every JWT minted
+  // with an older version is rejected on its next request.
+  tokenVersion       Int       @default(0) @map("token_version")
+  mustChangePassword Boolean   @default(false) @map("must_change_password")
+  passwordChangedAt  DateTime? @map("password_changed_at")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
 
   userRoles        UserRole[]
   roleApplications RoleApplication[] @relation("ApplicantUser")
@@ -75,6 +80,10 @@ model User {
   designs          Design[]
   uploadedAssets   VisualizerAsset[] @relation("AssetUploader")
   reviewedAssets   VisualizerAsset[] @relation("AssetReviewer")
+  adminPermissions AdminPermission[] @relation("PermissionHolder")
+  grantedPermissions AdminPermission[] @relation("PermissionGranter")
+  auditLogs        AdminAuditLog[]   @relation("AuditActor")
+  passwordResets   PasswordResetToken[]
 
   @@map("users")
 }
@@ -308,4 +317,57 @@ model VisualizerEvent {
 
   @@index([productId, type, createdAt])
   @@map("visualizer_events")
+}
+
+// Granular permissions granted by the MAIN_ADMIN to a SUB_ADMIN. Main admin
+// needs no rows (all permissions); sub-admin has none unless a row exists.
+model AdminPermission {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @map("user_id")
+  permission  String
+  grantedById Int      @map("granted_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user      User @relation("PermissionHolder", fields: [userId], references: [id], onDelete: Cascade)
+  grantedBy User @relation("PermissionGranter", fields: [grantedById], references: [id])
+
+  @@unique([userId, permission])
+  @@index([userId])
+  @@map("admin_permissions")
+}
+
+// Append-only record of admin actions (grants, reviews, mutations, password
+// rotation). Never store passwords, tokens or hashes in metadata.
+model AdminAuditLog {
+  id         Int      @id @default(autoincrement())
+  actorId    Int?     @map("actor_id")
+  action     String
+  targetType String?  @map("target_type")
+  targetId   String?  @map("target_id")
+  metadata   Json?
+  ip         String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
+  @@index([action, createdAt])
+  @@map("admin_audit_logs")
+}
+
+// Password reset: only the SHA-256 hash of a single-use, short-lived token
+// is stored. The raw token is delivered to the account email by the mailer
+// (not yet wired — see docs/ADMIN_SYSTEM.md); it is never returned by the API.
+model PasswordResetToken {
+  id        Int       @id @default(autoincrement())
+  userId    Int       @map("user_id")
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@map("password_reset_tokens")
 }

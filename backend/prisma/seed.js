@@ -6,7 +6,9 @@ const roles = [
   { name: 'PARTNER', description: 'Dealer or showroom that lists products and sends quotations' },
   { name: 'PROFESSIONAL', description: 'Engineer, contractor or tile installer' },
   { name: 'LOGISTICS', description: 'Delivery and transport provider' },
-  { name: 'ADMIN', description: 'Platform administrator' },
+  { name: 'ADMIN', description: 'Legacy main administrator (treated as MAIN_ADMIN; reassign and remove)' },
+  { name: 'MAIN_ADMIN', description: 'Platform owner: full ecosystem overview/control, grants sub-admin permissions' },
+  { name: 'SUB_ADMIN', description: 'Sub-administrator: only permissions explicitly granted by the main admin' },
 ];
 
 const categories = [
