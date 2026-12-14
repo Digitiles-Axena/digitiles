@@ -8,23 +8,30 @@ and skilled workers under one platform).
 ## Repository structure
 
 ```
-frontend/       Next.js app (public site + customer / partner / professional / admin
-                workspaces). Start with frontend/README.md.
-backend/        Express + PostgreSQL API (auth, catalogue, role applications, …).
-documentation/  Product / API documentation shared by frontend and backend.
-.github/        CI workflows.
+digitiles/
+├── frontend/        # Website / web app (UI). Talks to the backend API only.
+│                    # Public site + customer / partner / professional / admin
+│                    # workspaces. Start with frontend/README.md.
+├── backend/         # API server, database schema, business logic. See backend/README.md
+├── ai-service/      # FastAPI/Python AI tools (RAG assistant, AI calculator, 3D/AR config)
+└── documentation/   # Project documentation
 ```
 
 Frontend and backend are deliberately separate: the frontend talks to the backend
 only through the typed API contract (`frontend/src/contracts/`, parsed with Zod),
 and ships with a mock API (`frontend/src/mocks/`) so every screen works before an
-endpoint exists. Mock/demo data is always labelled in the UI.
+endpoint exists. Mock/demo data is always labelled in the UI. Roles, permissions
+and approvals are enforced server-side — the frontend only shows/hides UI based
+on what the API says the signed-in user may do. Each side has its own
+`package.json`, `.env.example` and README.
 
 ## Admin console
 
 Main administration (owner) has the full ecosystem + business overview; sub-admins
-see only the sections the main admin grants them. Map of the code and the backend
-contract still needed: [`frontend/docs/admin-frontend.md`](frontend/docs/admin-frontend.md).
+see only the sections the main admin grants them. Frontend map of the code and the
+backend contract: [`frontend/docs/admin-frontend.md`](frontend/docs/admin-frontend.md).
+Backend main/sub-admin permissions, overview/analytics API, and secure password
+rotation: [`backend/docs/ADMIN_SYSTEM.md`](backend/docs/ADMIN_SYSTEM.md).
 
 ## Working rules
 
