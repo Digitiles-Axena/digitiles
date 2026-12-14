@@ -40,8 +40,8 @@ export async function generateMetadata({
     alternates: { canonical: `/${locale}`, languages: { bn: '/bn', en: '/en', 'x-default': '/bn' } },
     keywords: ['DigiTiles','tiles Bangladesh','টাইলস','construction materials','connected construction ecosystem','tile calculator','AR visualizer'],
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
-    twitter: { card: 'summary_large_image', title: `DigiTiles — ${t('brand.tagline')}`, description: t('brand.description'), images: ['/brand/digitiles-logo-reversed.svg'] },
-    openGraph: { url: `/${locale}`, siteName: 'DigiTiles', locale: locale === 'bn' ? 'bn_BD' : 'en_BD', type: 'website', images: [{ url: '/brand/digitiles-logo-reversed.svg', alt: 'DigiTiles — Build Smarter. Live Better.' }] },
+    twitter: { card: 'summary_large_image', title: `DigiTiles — ${t('brand.tagline')}`, description: t('brand.description'), images: ['/brand/icon-192.png'] },
+    openGraph: { url: `/${locale}`, siteName: 'DigiTiles', locale: locale === 'bn' ? 'bn_BD' : 'en_BD', type: 'website', images: [{ url: '/brand/icon-192.png', alt: 'DigiTiles — Build Smarter. Live Better.' }] },
     icons: {
       icon: [
         { url: '/brand/digitiles-icon.svg', type: 'image/svg+xml' },
