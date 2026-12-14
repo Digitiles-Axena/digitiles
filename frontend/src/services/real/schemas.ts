@@ -9,6 +9,10 @@ export const BackendUser = z.object({
   username: z.string(),
   email: z.string(),
   roles: z.array(z.string()),
+  // Optional until backend ships main/sub admin: { level: 'main'|'sub', permissions: string[] }
+  admin: z
+    .object({ level: z.enum(['main', 'sub']), permissions: z.array(z.string()).default([]) })
+    .optional(),
 });
 export type BackendUser = z.infer<typeof BackendUser>;
 

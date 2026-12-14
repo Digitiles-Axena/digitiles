@@ -28,7 +28,7 @@ import { api, OkSchema } from './http';
 
 export const adminService = {
   stats: () => api('/admin/stats', AdminStats),
-  users: (q: { q?: string; role?: string; status?: string; page?: number } = {}) =>
+  users: (q: { q?: string; role?: string; status?: string; subtype?: string; page?: number; pageSize?: number } = {}) =>
     api('/admin/users', paged(User), { query: q }),
   user: (id: string) =>
     api(

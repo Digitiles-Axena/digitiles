@@ -6,7 +6,33 @@ import { E, num, paginate, requireRole, route, str } from '../http';
 import { missingSpecs } from './workspaces';
 import { rng } from '../fixtures/time';
 
-const admin = (request: Request) => requireRole(request, 'admin').user;
+/**
+ * Mock mirror of backend enforcement: main admin (super_admin policy or no
+ * sub-admin record) may do everything; a sub-admin only the permissions in
+ * their policy. Sub-admin/policy management is main-only, never delegable.
+ */
+const PERM_ALIASES: Record<string, string[]> = {
+  'applications.decide': ['applications.read', 'documents.read'],
+  'moderation.decide': ['products.read', 'products.moderate'],
+  'orders.read': ['rfqs.read', 'orders.intervene'],
+  'ecosystem.read': ['rfqs.read'],
+};
+const admin = (request: Request, perm?: string) => {
+  const user = requireRole(request, 'admin').user;
+  const db = getDb();
+  const sub = db.subAdmins.find((x) => x.active && x.email === user.email);
+  if (!sub || sub.policy === 'super_admin') return user; // main admin
+  const granted = db.policies.find((x) => x.id === sub.policy)?.permissions ?? [];
+  const ok =
+    // Overview stats are the sub-admin home screen; the UI only renders granted sections.
+    // (Backend should return permission-scoped stats — see PR notes.)
+    (perm === 'overview.read' && granted.length > 0) ||
+    (!!perm &&
+    perm !== 'sub_admins.manage' &&
+    (granted.includes('*') || granted.includes(perm) || (PERM_ALIASES[perm] ?? []).some((a) => granted.includes(a))));
+  if (!ok) throw E.denied();
+  return user;
+};
 const DECISION_TEXT: Record<string, { bn: string; en: string }> = {
   approved: { bn: 'অনুমোদিত', en: 'approved' },
   rejected: { bn: 'প্রত্যাখ্যাত', en: 'rejected' },
@@ -16,7 +42,7 @@ const DECISION_TEXT: Record<string, { bn: string; en: string }> = {
 
 export const adminHandlers = [
   route('get', '/admin/stats', ({ request }) => {
-    admin(request);
+    admin(request, 'overview.read');
     const db = getDb();
     const apps = db.roleApplications.filter((a) => a.status === 'pending');
     const moderation = db.products.filter((p) => ['submitted', 'in_review'].includes(p.status)).length;
@@ -41,22 +67,24 @@ export const adminHandlers = [
     };
   }),
   route('get', '/admin/users', ({ request, url }) => {
-    admin(request);
+    admin(request, 'users.read');
     const q = (url.searchParams.get('q') ?? '').toLowerCase();
     const role = url.searchParams.get('role');
     const status = url.searchParams.get('status');
+    const subtype = url.searchParams.get('subtype');
     const items = getDb()
       .users.filter(
         (u) =>
           (!q || `${u.name} ${u.email} ${u.phone}`.toLowerCase().includes(q)) &&
           (!role || u.roles.some((r) => r.role === role)) &&
+          (!subtype || u.roles.some((r) => r.subtype === subtype)) &&
           (!status || u.status === status || u.roles.some((r) => r.status === status)),
       )
       .map(({ password: _pw, ...u }) => u);
     return paginate(items, url, 20);
   }),
   route('get', '/admin/users/:id', ({ request, params }) => {
-    admin(request);
+    admin(request, 'users.read');
     const db = getDb();
     const u = db.users.find((x) => x.id === params.id);
     if (!u) throw E.notFound();
@@ -68,7 +96,7 @@ export const adminHandlers = [
     };
   }),
   route('post', '/admin/users/:id/status', ({ request, params, body }) => {
-    const me = admin(request);
+    const me = admin(request, 'users.suspend');
     const u = getDb().users.find((x) => x.id === params.id);
     if (!u) throw E.notFound();
     const reason = str(body.reason).trim();
@@ -89,7 +117,7 @@ export const adminHandlers = [
     return { ok: true };
   }),
   route('post', '/admin/users/:id/roles', ({ request, params, body }) => {
-    const me = admin(request);
+    const me = admin(request, 'users.suspend');
     const u = getDb().users.find((x) => x.id === params.id);
     if (!u) throw E.notFound();
     const role = str(body.role);
@@ -114,7 +142,7 @@ export const adminHandlers = [
     return { ok: true };
   }),
   route('get', '/admin/applications', ({ request, url }) => {
-    admin(request);
+    admin(request, 'applications.decide');
     const role = url.searchParams.get('role');
     const status = url.searchParams.get('status');
     const kind = url.searchParams.get('kind');
@@ -129,13 +157,13 @@ export const adminHandlers = [
     );
   }),
   route('get', '/admin/applications/:id', ({ request, params }) => {
-    admin(request);
+    admin(request, 'applications.decide');
     const a = getDb().roleApplications.find((x) => x.id === params.id);
     if (!a) throw E.notFound();
     return a;
   }),
   route('post', '/admin/applications/:id/decision', ({ request, params, body }) => {
-    const me = admin(request);
+    const me = admin(request, 'applications.decide');
     const db = getDb();
     const a = db.roleApplications.find((x) => x.id === params.id);
     if (!a) throw E.notFound();
@@ -219,7 +247,7 @@ export const adminHandlers = [
   }),
   /** Private documents open only via short-lived signed URLs from the API. */
   route('get', '/admin/documents/:id/url', ({ request, params }) => {
-    const me = admin(request);
+    const me = admin(request, 'applications.decide');
     writeAudit({
       actorId: me.id,
       actorName: me.name,
@@ -236,7 +264,7 @@ export const adminHandlers = [
   }),
 
   route('get', '/admin/moderation', ({ request, url }) => {
-    admin(request);
+    admin(request, 'moderation.decide');
     const db = getDb();
     const status = url.searchParams.get('status');
     const items = db.products
@@ -258,7 +286,7 @@ export const adminHandlers = [
     return paginate(items, url, 20);
   }),
   route('get', '/admin/moderation/:id', ({ request, params }) => {
-    admin(request);
+    admin(request, 'moderation.decide');
     const db = getDb();
     const p = db.products.find((x) => x.id === params.id);
     if (!p) throw E.notFound();
@@ -272,7 +300,7 @@ export const adminHandlers = [
     };
   }),
   route('post', '/admin/moderation/:id/decision', ({ request, params, body }) => {
-    const me = admin(request);
+    const me = admin(request, 'moderation.decide');
     const db = getDb();
     const p = db.products.find((x) => x.id === params.id);
     if (!p) throw E.notFound();
@@ -315,7 +343,7 @@ export const adminHandlers = [
     return p;
   }),
   route('get', '/admin/catalog', ({ request }) => {
-    admin(request);
+    admin(request, 'catalog.edit');
     const db = getDb();
     return {
       categories: db.categories,
@@ -343,7 +371,7 @@ export const adminHandlers = [
     };
   }),
   route('post', '/admin/brands', ({ request, body }) => {
-    const me = admin(request);
+    const me = admin(request, 'catalog.edit');
     const b = {
       id: nextId('b'),
       name: str(body.name),
@@ -364,7 +392,7 @@ export const adminHandlers = [
     return b;
   }),
   route('post', '/admin/categories', ({ request, body }) => {
-    const me = admin(request);
+    const me = admin(request, 'catalog.edit');
     const c = {
       id: nextId('c'),
       slug: str(body.slug),
@@ -386,7 +414,7 @@ export const adminHandlers = [
     return c;
   }),
   route('get', '/admin/rfqs', ({ request, url }) => {
-    admin(request);
+    admin(request, 'orders.read');
     const db = getDb();
     return paginate(
       db.rfqs.map((r) => ({ ...r, quotations: db.quotations.filter((q) => q.rfqId === r.id).length })),
@@ -395,7 +423,7 @@ export const adminHandlers = [
     );
   }),
   route('get', '/admin/orders', ({ request, url }) => {
-    admin(request);
+    admin(request, 'orders.read');
     const s = url.searchParams.get('status');
     return paginate(
       getDb().orders.filter((o) => !s || o.status === s),
@@ -404,7 +432,7 @@ export const adminHandlers = [
     );
   }),
   route('get', '/admin/reports', ({ request, url }) => {
-    admin(request);
+    admin(request, 'reports.read');
     const period = url.searchParams.get('period') ?? 'monthly';
     const n = period === 'weekly' ? 8 : period === 'quarterly' ? 4 : 6;
     const r = rng(period.length * 13);
@@ -426,11 +454,11 @@ export const adminHandlers = [
     };
   }),
   route('get', '/admin/homepage', ({ request }) => {
-    admin(request);
+    admin(request, 'content.edit');
     return getDb().homepage;
   }),
   route('put', '/admin/homepage', ({ request, body }) => {
-    const me = admin(request);
+    const me = admin(request, 'content.edit');
     const db = getDb();
     if (Array.isArray(body.sections))
       db.homepage.sections = (body.sections as typeof db.homepage.sections).map((s, i) => ({
@@ -451,11 +479,11 @@ export const adminHandlers = [
     return db.homepage;
   }),
   route('get', '/admin/config', ({ request }) => {
-    admin(request);
+    admin(request, 'config.edit');
     return getDb().systemConfig;
   }),
   route('put', '/admin/config', ({ request, body }) => {
-    const me = admin(request);
+    const me = admin(request, 'config.edit');
     const db = getDb();
     for (const k of [
       'rfqExpiryDays',
@@ -479,12 +507,12 @@ export const adminHandlers = [
     return db.systemConfig;
   }),
   route('get', '/admin/sub-admins', ({ request }) => {
-    admin(request);
+    admin(request, 'sub_admins.manage');
     const db = getDb();
     return { items: db.subAdmins, policies: db.policies };
   }),
   route('post', '/admin/sub-admins', ({ request, body }) => {
-    const me = admin(request);
+    const me = admin(request, 'sub_admins.manage');
     const db = getDb();
     const s = {
       id: nextId('sa'),
@@ -508,7 +536,7 @@ export const adminHandlers = [
     return s;
   }),
   route('patch', '/admin/sub-admins/:id', ({ request, params, body }) => {
-    const me = admin(request);
+    const me = admin(request, 'sub_admins.manage');
     const s = getDb().subAdmins.find((x) => x.id === params.id);
     if (!s) throw E.notFound();
     if (body.policy) s.policy = str(body.policy);
@@ -525,7 +553,7 @@ export const adminHandlers = [
     return s;
   }),
   route('put', '/admin/policies/:id', ({ request, params, body }) => {
-    const me = admin(request);
+    const me = admin(request, 'sub_admins.manage');
     const p = getDb().policies.find((x) => x.id === params.id);
     if (!p) throw E.notFound();
     if (p.id === 'super_admin')
@@ -543,7 +571,7 @@ export const adminHandlers = [
     return p;
   }),
   route('get', '/admin/audit', ({ request, url }) => {
-    admin(request);
+    admin(request, 'audit.read');
     const actor = (url.searchParams.get('actor') ?? '').toLowerCase();
     const action = url.searchParams.get('action') ?? '';
     const objectType = url.searchParams.get('objectType') ?? '';
@@ -560,11 +588,11 @@ export const adminHandlers = [
     return paginate(items, url, 25);
   }),
   route('get', '/admin/leads', ({ request, url }) => {
-    admin(request);
+    admin(request, 'leads.manage');
     return paginate(getDb().leads, url, 20);
   }),
   route('patch', '/admin/leads/:id', ({ request, params, body }) => {
-    admin(request);
+    admin(request, 'leads.manage');
     const l = getDb().leads.find((x) => x.id === params.id);
     if (!l) throw E.notFound();
     l.status = str(body.status, l.status) as typeof l.status;

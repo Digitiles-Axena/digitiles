@@ -85,6 +85,7 @@ export function mapSession(user: BackendUser, token: string): { session: Session
     defaultWorkspace: null,
     expiresAt: new Date(exp ?? Date.now() + 7 * 86_400_000).toISOString(),
     mfaPending: false,
+    admin: user.admin,
   };
   return { session, redirectTo: resolveLanding(roles, null) };
 }

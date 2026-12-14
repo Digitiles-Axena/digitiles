@@ -39,9 +39,20 @@ export const encodeSession = (
 ) => `${userId}|${expiresAt}|${mfaPending ? 1 : 0}|${active ?? ''}`;
 
 export function buildSession(userId: string, expiresAt: number, mfaPending: boolean): Session | null {
-  const u = getDb().users.find((x) => x.id === userId);
+  const db = getDb();
+  const u = db.users.find((x) => x.id === userId);
   if (!u) return null;
+  // Main vs sub admin: a matching active sub-admin record decides. super_admin = main;
+  // any other policy = sub with only that policy's permissions. No record = sole main admin.
+  const sub = db.subAdmins.find((x) => x.active && x.email === u.email);
+  const policy = sub ? db.policies.find((x) => x.id === sub.policy) : undefined;
+  const admin = !u.roles.some((r) => r.role === 'admin' && r.status === 'approved')
+    ? undefined
+    : !sub || sub.policy === 'super_admin'
+      ? { level: 'main' as const, permissions: ['*'] }
+      : { level: 'sub' as const, permissions: policy?.permissions ?? [] };
   return {
+    admin,
     user: { id: u.id, name: u.name, email: u.email, phone: u.phone },
     roles: u.roles,
     workspaces: approvedWorkspaces(u.roles, u.status === 'unverified' ? 'unverified' : u.status),

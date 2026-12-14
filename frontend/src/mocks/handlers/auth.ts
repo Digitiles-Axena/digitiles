@@ -359,6 +359,30 @@ export const authHandlers = [
     return { id: nextId('doc'), name, sizeKb: Math.round(size / 1024), scan: 'clean' };
   }),
 
+  route('post', '/auth/change-password', ({ request, body }) => {
+    demoOnly();
+    const user = currentUser(request);
+    const current = str(body.currentPassword);
+    const next = str(body.newPassword);
+    if (!current || user.password !== current)
+      throw new HttpError(401, 'UNAUTHENTICATED', 'বর্তমান পাসওয়ার্ড সঠিক নয়।', 'Current password is incorrect.');
+    if (next.length < 8)
+      throw E.validation('নতুন পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।', 'New password must be at least 8 characters.');
+    if (next === current)
+      throw E.validation('নতুন পাসওয়ার্ড আগেরটির থেকে আলাদা হতে হবে।', 'New password must differ from the current one.');
+    user.password = next;
+    writeAudit({
+      actorId: user.id,
+      actorName: user.name,
+      action: 'auth.password_change',
+      objectType: 'user',
+      objectId: user.id,
+      detail: 'Own password changed',
+    });
+    commit();
+    return { ok: true };
+  }),
+
   route('get', '/me/stats', ({ request }) => {
     const user = currentUser(request);
     const db = getDb();

@@ -68,22 +68,36 @@ src/
   app/[locale]/(partner)      /partner/*  (noindex, role-guarded)
   app/[locale]/(professional) /pro/*      (noindex, role-guarded)
   app/[locale]/(admin)        /admin/login, /admin/mfa, /admin/*  (separate login, never linked)
+    admin/(console)/            overview · approvals · ecosystem · analytics · reports ·
+                                users · verification · moderation · catalog · oversight ·
+                                settings (main-only sub-admins) · security (password)
   app/[locale]/design-preview dev-only: all 31 Figma screens next to their routes
   contracts/   Zod schemas = the API contract (every response is parsed)
-  domain/      pure rules: calculator, totals, single-lot selection, state machines, demand, access
+  domain/      pure rules: calculator, totals, single-lot selection, state machines, demand, access,
+               admin-permissions (main vs sub admin — UI gating mirror, backend enforces)
   services/    the only place that talks to the API (components never call fetch)
   hooks/       TanStack Query hooks over services
   mocks/       MSW handlers + fixtures implementing the domain rules
   messages/    source/*.json holds [bn, en] pairs; bn.json / en.json are generated
-  components/  ui/ (primitives), domain/, layout/, and per-area components
+  components/  ui/ (primitives), domain/, layout/, admin/ (permission gate, charts), per-area components
   components/vendors/  Catalogues section: vendor grid, catalogue cards, page viewer (no vendor-specific code)
 vendors/       one folder per curated vendor: vendors/<slug>/vendor.json (see vendors/README.md)
 public/vendors/  catalogue page images: <slug>/<id>/p-001.jpg …
 scripts/vendors/ vendor:import — validates, places images, merges vendor.json, regenerates src/lib/vendors.ts
 design/        the Figma kit: 31 SVGs, inventory spreadsheet, flows
-docs/          inventory status, OpenAPI file, design tokens
+docs/          inventory status, OpenAPI file, design tokens, admin-frontend.md (admin map + backend contract)
 tests/         unit/ (Vitest) and e2e/ (Playwright)
 ```
+
+## Admin console (main vs sub admin)
+
+- **Main admin (owner):** full ecosystem overview/control, business analysis/analytics,
+  approvals, system settings, and the only account that manages sub-admins/policies.
+- **Sub-admin:** only the sections their policy grants (navigation and pages are
+  permission-gated; the backend must re-check every request).
+- Own-password change at `/admin/security` (current + new + confirm; nothing stored
+  client-side, no hardcoded credentials).
+- Code map + backend contract still needed: [`docs/admin-frontend.md`](docs/admin-frontend.md).
 
 ## Product rules the UI enforces (and the backend must enforce too)
 
