@@ -11,8 +11,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <PageHeader title={t('title')} subtitle={t('body')} crumbs={[{ label: nav('nav.home'), href: '/' }, { label: t('title') }]} />
     <div className="flex flex-wrap gap-3">
       <Button asChild><Link href="/visualizer">{nav('nav.visualize')}</Link></Button>
-      <Button asChild variant="outline"><Link href="/professionals">{nav('home.findPro')}</Link></Button>
-      <Button asChild variant="outline"><Link href="/marketplace">{nav('nav.marketplace')}</Link></Button>
+      <Button asChild variant="secondary"><Link href="/professionals">{nav('home.findPro')}</Link></Button>
+      <Button asChild variant="secondary"><Link href="/marketplace">{nav('nav.marketplace')}</Link></Button>
     </div>
   </div>);
 }
