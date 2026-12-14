@@ -66,6 +66,14 @@ export const authService = {
     isReal('auth')
       ? realAuth.reset(code, password)
       : api('/auth/reset', OkSchema, { method: 'POST', body: { code, password } }),
+  /** Own-password change: backend verifies current password; nothing is stored client-side. */
+  changePassword: (currentPassword: string, newPassword: string) =>
+    isReal('auth')
+      ? realAuth.changePassword(currentPassword, newPassword)
+      : api('/auth/change-password', OkSchema, {
+          method: 'POST',
+          body: { currentPassword, newPassword },
+        }),
   switchWorkspace: (workspace: string) =>
     isReal('auth')
       ? realAuth.switchWorkspace(workspace)

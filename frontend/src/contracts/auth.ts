@@ -50,6 +50,17 @@ export const Session = z.object({
   defaultWorkspace: Workspace.nullable(),
   expiresAt: IsoDate,
   mfaPending: z.boolean().default(false),
+  /**
+   * Main vs sub administration. Backend is the authority and must send this for
+   * sub-admins: level 'sub' + only the permissions the main admin granted.
+   * Absent = legacy sole admin (main). See domain/admin-permissions.ts.
+   */
+  admin: z
+    .object({
+      level: z.enum(['main', 'sub']),
+      permissions: z.array(z.string()).default([]),
+    })
+    .optional(),
 });
 export type Session = z.infer<typeof Session>;
 

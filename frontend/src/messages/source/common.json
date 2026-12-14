@@ -321,7 +321,10 @@
     "audit": ["অডিট লগ", "Audit log"],
     "notifications": ["নোটিফিকেশন", "Notifications"],
     "vizAssets": ["ভিজ্যুয়ালাইজার টেক্সচার", "Visualizer textures"],
-    "vizStats": ["ভিজ্যুয়ালাইজার ব্যবহার", "Visualizer activity"]
+    "vizStats": ["ভিজ্যুয়ালাইজার ব্যবহার", "Visualizer activity"],
+    "approvals": ["অনুমোদন", "Approvals"],
+    "ecosystem": ["ইকোসিস্টেম", "Ecosystem"],
+    "security": ["নিরাপত্তা", "Security"]
   },
   "gateway": {
     "reason": ["কারণ", "Reason"],

@@ -9,6 +9,7 @@ import { PageHeader, DataTable } from '@/components/domain/blocks';
 import { Query } from '@/components/domain/states';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { BarChart, DataSourceBadge, PermissionGate } from '@/components/admin/admin-ui';
 import { toCsv } from '@/lib/csv';
 
 export default function Reports() {
@@ -30,14 +31,18 @@ export default function Reports() {
     URL.revokeObjectURL(url);
   };
   return (
+    <PermissionGate perm="reports.read">
     <div className="space-y-4">
       <PageHeader
         title={t('ws.reports')}
         actions={
-          <Button variant="secondary" onClick={csv} disabled={!q.data}>
-            <Download />
-            {t('admin.exportCsv')}
-          </Button>
+          <span className="flex flex-wrap items-center gap-2">
+            <DataSourceBadge />
+            <Button variant="secondary" onClick={csv} disabled={!q.data}>
+              <Download />
+              {t('admin.exportCsv')}
+            </Button>
+          </span>
         }
       />
       <Tabs value={period} onValueChange={setPeriod}>
@@ -51,21 +56,15 @@ export default function Reports() {
       </Tabs>
       <Query q={q}>
         {(d) => {
-          const max = Math.max(1, ...d.points.map((p) => p.rfqs));
           return (
             <>
               <section className="card p-5">
                 <h2 className="mb-3 text-lg">{t('admin.rfqTrend')}</h2>
-                <div className="flex h-40 items-end gap-1" role="img" aria-label={t('admin.rfqTrend')}>
-                  {d.points.map((p) => (
-                    <div
-                      key={p.label}
-                      className="flex-1 rounded-t bg-primary"
-                      style={{ height: `${(p.rfqs / max) * 100}%` }}
-                      title={`${p.label}: ${p.rfqs}`}
-                    />
-                  ))}
-                </div>
+                <BarChart
+                  label={t('admin.rfqTrend')}
+                  format={(n) => f.num(n)}
+                  points={d.points.map((p) => ({ label: p.label, value: p.rfqs, value2: p.orders }))}
+                />
               </section>
               <DataTable
                 rows={d.points}
@@ -79,7 +78,7 @@ export default function Reports() {
                   {
                     key: 'rr',
                     header: t('admin.responseRate'),
-                    cell: (r) => `${f.num(Math.round(r.responseRate * 100))}%`,
+                    cell: (r) => `${f.num(Math.round((r.responseRate > 1 ? r.responseRate : r.responseRate * 100) * 10) / 10)}%`,
                   },
                 ]}
               />
@@ -88,5 +87,6 @@ export default function Reports() {
         }}
       </Query>
     </div>
+    </PermissionGate>
   );
 }

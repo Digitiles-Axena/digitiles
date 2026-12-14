@@ -3,6 +3,7 @@ import { ApiError } from '../http';
 import { realApi, notImplemented } from './http';
 import { BackendAuth, BackendUser, BackendApplicationCreated } from './schemas';
 import { mapSession, toBackendRole } from './mappers';
+import { z } from 'zod';
 import { getToken, setRealProfile, setToken } from './token';
 
 const NOT_SIGNED_IN = { session: null } as const;
@@ -89,6 +90,14 @@ export const realAuth = {
       redirectTo,
     };
   },
+
+  /** POST /api/auth/change-password — backend must verify current, hash new, revoke other sessions. */
+  changePassword: (currentPassword: string, newPassword: string) =>
+    realApi('/auth/change-password', z.object({ ok: z.literal(true) }).passthrough(), {
+      method: 'POST',
+      body: { currentPassword, newPassword },
+      auth: true,
+    }),
 
   // The backend has no MFA, OTP, password reset, demo accounts or workspace switching yet.
   mfa: async (_code: string): Promise<never> => {
