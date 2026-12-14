@@ -38,9 +38,10 @@ export async function generateMetadata({
     title: { default: `DigiTiles — ${t('brand.tagline')}`, template: '%s · DigiTiles' },
     description: t('brand.description'),
     alternates: { languages: { bn: '/bn', en: '/en', 'x-default': '/bn' } },
-    openGraph: { siteName: 'DigiTiles', locale: locale === 'bn' ? 'bn_BD' : 'en_BD', type: 'website' },
+    openGraph: { siteName: 'DigiTiles', locale: locale === 'bn' ? 'bn_BD' : 'en_BD', type: 'website', images: [{ url: '/brand/digitiles-logo-reversed.svg', alt: 'DigiTiles — Build Smarter. Live Better.' }] },
     icons: {
       icon: [
+        { url: '/brand/digitiles-icon.svg', type: 'image/svg+xml' },
         { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
         { url: '/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
       ],
@@ -48,7 +49,7 @@ export async function generateMetadata({
     },
   };
 }
-export const viewport: Viewport = { themeColor: '#F7F6F2', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#0B1F44', width: 'device-width', initialScale: 1 };
 
 const SHOW_DEV = process.env.NODE_ENV !== 'production' || process.env.NEXT_PUBLIC_SHOW_DEV_PANEL === 'true';
 

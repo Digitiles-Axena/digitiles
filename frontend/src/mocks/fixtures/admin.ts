@@ -295,8 +295,7 @@ export const homepage: HomepageConfig = {
     sec('essentials', 12, 'ইনস্টলেশন প্রয়োজনীয়তা', 'Installation essentials'),
     sec('dealers', 13, 'যাচাইকৃত ডিলার ও শোরুম', 'Verified dealers & showrooms'),
     sec('professionals', 14, 'পেশাজীবী খুঁজুন', 'Find a professional'),
-    sec('market', 15, 'বাজারের চিত্র', 'Market & trust'),
-    sec('testimonials', 16, 'গ্রাহকের মতামত', 'Testimonials'),
+    sec('ecosystem', 15, 'কানেক্টেড কনস্ট্রাকশন ইকোসিস্টেম', 'Connected Construction Ecosystem'),
     sec('ai', 17, 'AI নির্মাণ সহকারী', 'AI assistant'),
     sec('resources', 18, 'নির্মাণ গাইড', 'Resources'),
     sec('onboarding', 19, 'পার্টনার ও পেশাজীবী হোন', 'Partner & professional onboarding'),
@@ -328,40 +327,7 @@ export const homepage: HomepageConfig = {
       href: '/calculator',
     },
   ],
-  stats: [
-    {
-      id: 'st-1',
-      value: 66,
-      suffix: '%',
-      label: { bn: 'নগর জনসংখ্যা', en: 'Urban population' },
-      source: 'To be confirmed before launch',
-      date: '2026',
-    },
-    {
-      id: 'st-2',
-      value: 26,
-      suffix: ' yrs',
-      label: { bn: 'তরুণ বাজার', en: 'Young market (median age)' },
-      source: 'To be confirmed before launch',
-      date: '2026',
-    },
-    {
-      id: 'st-3',
-      value: 98.9,
-      suffix: '%',
-      label: { bn: 'মোবাইল সংযোগ', en: 'Mobile connectivity' },
-      source: 'To be confirmed before launch',
-      date: '2026',
-    },
-    {
-      id: 'st-4',
-      value: 72.4,
-      suffix: '%',
-      label: { bn: 'স্মার্টফোন পরিবার', en: 'Smartphone households' },
-      source: 'To be confirmed before launch',
-      date: '2026',
-    },
-  ],
+  stats: [],
 };
 
 export const systemConfig: SystemConfig = {

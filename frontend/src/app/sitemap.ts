@@ -28,6 +28,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/privacy',
     '/careers',
     '/catalogues',
+    '/ecosystem',
+    '/interior',
+    '/workers',
+    '/ai',
+    '/assistant',
+    '/image-search',
   ];
   const [products, partners, pros, posts] = await Promise.all([
     catalogService.products({ pageSize: 200 }).catch(() => null),
