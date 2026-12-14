@@ -95,7 +95,8 @@ export async function api<S extends ZodTypeAny>(
         res = await fetch(url, { ...init, next: { revalidate: 60 } } as RequestInit);
       }
     } else {
-      if (USE_MOCKS && mockReady) await mockReady;
+      // Never hang (e.g. AI assistant) if the MSW worker fails/slow: server /mock-api route answers anyway.
+      if (USE_MOCKS && mockReady) await Promise.race([mockReady.catch(() => undefined), new Promise((r) => setTimeout(r, 2000))]);
       res = await fetch(url, init);
     }
   } catch {

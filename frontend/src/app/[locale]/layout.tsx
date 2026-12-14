@@ -37,8 +37,11 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     title: { default: `DigiTiles — ${t('brand.tagline')}`, template: '%s · DigiTiles' },
     description: t('brand.description'),
-    alternates: { languages: { bn: '/bn', en: '/en', 'x-default': '/bn' } },
-    openGraph: { siteName: 'DigiTiles', locale: locale === 'bn' ? 'bn_BD' : 'en_BD', type: 'website', images: [{ url: '/brand/digitiles-logo-reversed.svg', alt: 'DigiTiles — Build Smarter. Live Better.' }] },
+    alternates: { canonical: `/${locale}`, languages: { bn: '/bn', en: '/en', 'x-default': '/bn' } },
+    keywords: ['DigiTiles','tiles Bangladesh','টাইলস','construction materials','connected construction ecosystem','tile calculator','AR visualizer'],
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
+    twitter: { card: 'summary_large_image', title: `DigiTiles — ${t('brand.tagline')}`, description: t('brand.description'), images: ['/brand/digitiles-logo-reversed.svg'] },
+    openGraph: { url: `/${locale}`, siteName: 'DigiTiles', locale: locale === 'bn' ? 'bn_BD' : 'en_BD', type: 'website', images: [{ url: '/brand/digitiles-logo-reversed.svg', alt: 'DigiTiles — Build Smarter. Live Better.' }] },
     icons: {
       icon: [
         { url: '/brand/digitiles-icon.svg', type: 'image/svg+xml' },
@@ -75,6 +78,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context':'https://schema.org','@graph':[{ '@type':'Organization','@id':`${SITE_URL}/#org`,name:'DigiTiles',url:SITE_URL,logo:`${SITE_URL}/brand/digitiles-icon.svg`,slogan:'Build Smarter. Live Better.'},{ '@type':'WebSite','@id':`${SITE_URL}/#site`,url:SITE_URL,name:'DigiTiles',publisher:{'@id':`${SITE_URL}/#org`},inLanguage:['bn-BD','en-BD']}] }) }} />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Providers initialTheme={theme} initialLatinDigits={latin}>
             {children}
