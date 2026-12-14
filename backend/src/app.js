@@ -60,7 +60,8 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'DigiTiles API is running' });
 });
 
-app.use('/api/auth', authRoutes);
+// Auth responses carry tokens/account data: never let a browser or proxy cache them.
+app.use('/api/auth', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); }, authRoutes);
 app.use('/api/role-applications', roleApplicationRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/admin', adminCatalogRoutes);

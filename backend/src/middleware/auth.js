@@ -40,7 +40,12 @@ exports.authenticate = async (req, res, next) => {
   if (!Number.isSafeInteger(id) || id <= 0) {
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
-  const account = await currentAccount(id);
+  let account;
+  try {
+    account = await currentAccount(id);
+  } catch (err) {
+    return next(err);
+  }
   if (!account) {
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
@@ -49,6 +54,7 @@ exports.authenticate = async (req, res, next) => {
 };
 
 exports.requireRole = (...allowed) => (req, res, next) => {
+  if (!req.user) return res.status(401).json({ error: 'Missing or invalid Authorization header' });
   const ok = req.user.roles.some((r) => allowed.includes(r));
   if (!ok) {
     return res.status(403).json({ error: 'You do not have permission to do this' });

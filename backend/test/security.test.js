@@ -66,3 +66,9 @@ test('login rejects non-string credentials without crashing', async () => {
     .send({ email: { $ne: null }, password: ['x'] });
   assert.equal(res.status, 400);
 });
+
+test('auth responses are not cacheable', async () => {
+  const { app } = loadApp();
+  const res = await request(app).post('/api/auth/login').send({ email: 'a@example.com', password: 'wrong-password' });
+  assert.equal(res.headers['cache-control'], 'no-store');
+});
