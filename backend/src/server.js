@@ -15,6 +15,12 @@ if (!process.env.FRONTEND_URL) {
   console.warn('FRONTEND_URL is empty: browsers on other origins cannot call this API.');
 }
 
+// Demo credentials must never be live in production.
+if (process.env.NODE_ENV === 'production' && (process.env.DEMO_MODE === 'true' || process.env.ENABLE_DEMO_LOGIN === 'true')) {
+  console.error('DEMO_MODE/ENABLE_DEMO_LOGIN must not be enabled in production.');
+  process.exit(1);
+}
+
 const app = require('./app');
 
 const PORT = process.env.PORT || 5000;

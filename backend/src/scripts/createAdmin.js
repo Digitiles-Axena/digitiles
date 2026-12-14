@@ -17,8 +17,20 @@ async function main() {
     throw new Error('ADMIN_PASSWORD must be at most 72 bytes (bcrypt ignores the rest).');
   }
 
-  const adminRole = await prisma.role.findUnique({ where: { name: 'ADMIN' } });
-  if (!adminRole) throw new Error('ADMIN role missing. Run: npx prisma db seed');
+  const adminRole = await prisma.role.findUnique({ where: { name: 'MAIN_ADMIN' } });
+  if (!adminRole) throw new Error('MAIN_ADMIN role missing. Run the admin-system migration + npx prisma db seed');
+
+  // Exactly one main admin (the platform owner). Refuse to create a second
+  // one; rotate the existing owner's password instead (change-password API
+  // or re-run this script for the same account).
+  const existingMains = await prisma.userRole.findMany({
+    where: { roleId: adminRole.id, status: 'APPROVED' },
+    include: { user: { select: { id: true, email: true, username: true } } },
+  });
+  const otherMain = existingMains.find((r) => r.user.email !== email && r.user.username !== 'admin');
+  if (otherMain) {
+    throw new Error(`A main admin already exists (${otherMain.user.email}). Main administration is single-owner; use sub-admins with granted permissions for everyone else.`);
+  }
 
   const emailOwner = await prisma.user.findUnique({ where: { email } });
   if (emailOwner && emailOwner.username !== 'admin') {
@@ -31,7 +43,7 @@ async function main() {
 
   const user = await prisma.user.upsert({
     where: { username: 'admin' },
-    update: { email, passwordHash },
+    update: { email, passwordHash, tokenVersion: { increment: 1 }, mustChangePassword: false, passwordChangedAt: new Date() },
     create: { username: 'admin', email, passwordHash },
   });
 
@@ -41,7 +53,7 @@ async function main() {
     create: { userId: user.id, roleId: adminRole.id, status: 'APPROVED', isDefault: true },
   });
 
-  console.log(`Admin ready: ${user.email}`);
+  console.log(`Main admin ready: ${user.email}. Remove ADMIN_PASSWORD from .env now.`);
 }
 
 main()

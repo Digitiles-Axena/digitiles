@@ -7,11 +7,14 @@ const {
   updateProduct,
   deleteProduct,
 } = require('../controllers/adminCatalogController');
-const { authenticate, requireRole } = require('../middleware/auth');
+const { authenticate, requirePermission } = require('../middleware/auth');
+const { PERMISSIONS } = require('../services/permissions');
+const { auditMutations } = require('../services/audit');
 
 const router = express.Router();
 
-router.use(authenticate, requireRole('ADMIN'));
+// Catalogue control: main admin, or sub-admin granted catalog.manage.
+router.use(authenticate, requirePermission(PERMISSIONS.CATALOG_MANAGE), auditMutations('admin.catalog'));
 
 router.post('/categories', createCategory);
 router.patch('/categories/:id', updateCategory);
