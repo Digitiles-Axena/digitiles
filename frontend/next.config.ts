@@ -84,6 +84,9 @@ const workerCsp = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  compress: true,
+  images: { formats: ['image/avif','image/webp'], minimumCacheTTL: 86400 },
+  experimental: { optimizePackageImports: ['lucide-react'] },
   poweredByHeader: false,
   // Always defined, so the build inlines it: lib/demo.ts then folds to a constant and a build without demo accounts
   // contains no demo password, code or hint at all (an undefined variable would stay a runtime lookup).
@@ -119,6 +122,7 @@ const nextConfig: NextConfig = {
           headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
         }),
       ),
+      { source: '/brand/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
       // Static scripts (including the detection worker); later rules override the header above.
       {
         source: '/_next/static/:path*',

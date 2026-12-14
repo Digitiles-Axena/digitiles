@@ -12,7 +12,7 @@ export function LogoIntro() {
     } catch { return; }
     setShow(true);
     const a = requestAnimationFrame(() => setIn(true));
-    const t = setTimeout(() => setShow(false), 1400);
+    const t = setTimeout(() => setShow(false), 700);
     const skip = () => setShow(false);
     addEventListener('keydown', skip, { once: true });
     return () => { cancelAnimationFrame(a); clearTimeout(t); removeEventListener('keydown', skip); };

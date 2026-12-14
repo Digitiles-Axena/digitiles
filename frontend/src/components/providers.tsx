@@ -13,7 +13,7 @@ function startMocks() {
   started ??= import('@/mocks/browser').then(({ worker }) =>
     worker
       .start({ onUnhandledRequest: 'bypass', quiet: true, serviceWorker: { url: '/mockServiceWorker.js' } })
-      .then(() => undefined),
+      .then(() => undefined).catch(() => undefined),
   );
   return started;
 }
