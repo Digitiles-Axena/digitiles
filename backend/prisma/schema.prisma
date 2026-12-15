@@ -224,17 +224,17 @@ model Order {
 }
 
 model OrderItem {
-  id            Int     @id @default(autoincrement())
-  orderId       Int     @map("order_id")
-  listingId     Int?    @map("listing_id")
-  partnerId     Int     @map("partner_id")
-  productName   String  @map("product_name")
-  quantityBoxes Int     @map("quantity_boxes")
-  pricePerBox   Decimal @map("price_per_box") @db.Decimal(12, 2)
-
-  order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  listing PartnerProduct? @relation(fields: [listingId], references: [id], onDelete: SetNull)
-  partner User            @relation("PartnerOrderItems", fields: [partnerId], references: [id])
+  id            Int             @id @default(autoincrement())
+  orderId       Int             @map("order_id")
+  listingId     Int?            @map("listing_id")
+  partnerId     Int             @map("partner_id")
+  productName   String          @map("product_name")
+  quantityBoxes Int             @map("quantity_boxes")
+  pricePerBox   Decimal         @map("price_per_box") @db.Decimal(12, 2)
+  status        OrderStatus     @default(PENDING)
+  order         Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  listing       PartnerProduct? @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  partner       User            @relation("PartnerOrderItems", fields: [partnerId], references: [id])
 
   @@map("order_items")
 }

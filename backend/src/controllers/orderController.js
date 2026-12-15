@@ -1,3 +1,4 @@
+const { recalcOrder, cancelItem } = require('../services/orderStatus');
 const prisma = require('../config/prisma');
 
 class CheckoutError extends Error {
@@ -135,5 +136,30 @@ exports.getOne = async (req, res, next) => {
       return res.status(404).json({ error: 'Order not found' });
     }
     res.json(toOrder(order));
+  } catch (e) { next(e); }
+};
+exports.cancel = async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).json({ error: 'Invalid order id' });
+
+    const order = await prisma.order.findUnique({ where: { id }, include: { items: true } });
+    if (!order || order.customerId !== req.user.id) {
+      return res.status(404).json({ error: 'Order not found' });
+    }
+
+    const pending = order.items.filter((i) => i.status === 'PENDING');
+    if (pending.length === 0) {
+      return res.status(409).json({ error: 'Only pending items can be cancelled' });
+    }
+
+    const updated = await prisma.$transaction(async (tx) => {
+      for (const item of pending) {
+        await cancelItem(tx, item, ['PENDING']);
+      }
+      return recalcOrder(tx, id);
+    });
+
+    res.json(toOrder(updated));
   } catch (e) { next(e); }
 };
