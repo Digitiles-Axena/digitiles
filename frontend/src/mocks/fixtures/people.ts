@@ -1,5 +1,5 @@
 import type { User, Notification } from '@/contracts';
-import { DEMO_PASSWORD as DEMO } from '@/lib/demo';
+import { DEMO_PASSWORD as DEMO, JUDGE_PASSWORD } from '@/lib/demo';
 import { daysAgo } from './time';
 
 /**
@@ -164,6 +164,62 @@ export const users: (User & { password: string })[] = [
     defaultWorkspace: null,
     createdAt: daysAgo(6),
     password: DEMO_PASSWORD,
+  },
+  // Judge Demo accounts (CloudCamp): same emails as the submission test credentials, mock data only.
+  // Dealer/manager share the verified Gulshan showroom profile so catalogue/orders/quotes are populated.
+  {
+    id: 'u-judge-customer',
+    name: 'Judge Customer (Demo)',
+    email: 'customer@digitiles.equisaas-bd.com',
+    district: 'dhaka',
+    status: 'active',
+    roles: [{ role: 'customer', status: 'approved' }],
+    defaultWorkspace: 'customer',
+    createdAt: daysAgo(30),
+    password: JUDGE_PASSWORD ?? DEMO_PASSWORD,
+  },
+  {
+    id: 'u-judge-dealer',
+    name: 'Judge Dealer (Demo)',
+    email: 'dealer@digitiles.equisaas-bd.com',
+    district: 'dhaka',
+    status: 'active',
+    roles: [{ role: 'partner', status: 'approved', subtype: 'dealer', profileId: 'pa-gulshan' }],
+    defaultWorkspace: 'partner',
+    createdAt: daysAgo(30),
+    password: JUDGE_PASSWORD ?? DEMO_PASSWORD,
+  },
+  {
+    id: 'u-judge-manager',
+    name: 'Judge Showroom Manager (Demo)',
+    email: 'manager@digitiles.equisaas-bd.com',
+    district: 'dhaka',
+    status: 'active',
+    roles: [{ role: 'partner', status: 'approved', subtype: 'manager', profileId: 'pa-gulshan' }],
+    defaultWorkspace: 'partner',
+    createdAt: daysAgo(30),
+    password: JUDGE_PASSWORD ?? DEMO_PASSWORD,
+  },
+  {
+    id: 'u-judge-admin',
+    name: 'Judge Platform Admin (Demo)',
+    email: 'admin@digitiles.equisaas-bd.com',
+    status: 'active',
+    roles: [{ role: 'admin', status: 'approved', subtype: 'super_admin' }],
+    defaultWorkspace: 'admin',
+    createdAt: daysAgo(30),
+    password: JUDGE_PASSWORD ?? DEMO_PASSWORD,
+  },
+  {
+    id: 'u-judge-pending-dealer',
+    name: 'Judge Pending Dealer (Demo)',
+    email: 'sylhet.dealer@digitiles.equisaas-bd.com',
+    district: 'sylhet',
+    status: 'active',
+    roles: [{ role: 'partner', status: 'pending', subtype: 'dealer', profileId: 'pa-example' }],
+    defaultWorkspace: null,
+    createdAt: daysAgo(3),
+    password: JUDGE_PASSWORD ?? DEMO_PASSWORD,
   },
 ];
 

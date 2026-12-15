@@ -11,6 +11,7 @@ async function productionModules() {
   vi.resetModules();
   vi.stubEnv('NODE_ENV', 'production');
   vi.stubEnv('NEXT_PUBLIC_DEMO_ACCOUNTS', '');
+  vi.stubEnv('NEXT_PUBLIC_JUDGE_DEMO', 'false');
   vi.stubEnv('NEXT_PUBLIC_REAL_API_URL', '');
   return {
     demo: await import('@/lib/demo'),
@@ -86,5 +87,59 @@ describe('shipped texts', () => {
     const robots = (await import('@/app/robots')).default();
     const text = JSON.stringify(robots);
     expect(text).not.toMatch(/admin|mock-api|design-preview|session-expired/);
+  });
+});
+
+describe('production build with Judge Demo', () => {
+  async function judgeModules() {
+    vi.resetModules();
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('NEXT_PUBLIC_DEMO_ACCOUNTS', '');
+    vi.stubEnv('NEXT_PUBLIC_JUDGE_DEMO', 'true');
+    vi.stubEnv('NEXT_PUBLIC_REAL_API_URL', '');
+    return {
+      demo: await import('@/lib/demo'),
+      access: await import('@/lib/admin-access'),
+      dispatch: (await import('@/mocks/server-dispatch')).dispatchMock,
+    };
+  }
+
+  it('lets the five judge accounts sign in to their workspaces', async () => {
+    const { dispatch } = await judgeModules();
+    const cases: [string, boolean, string][] = [
+      ['customer@digitiles.equisaas-bd.com', false, '/account'],
+      ['dealer@digitiles.equisaas-bd.com', false, '/partner'],
+      ['manager@digitiles.equisaas-bd.com', false, '/partner'],
+      ['sylhet.dealer@digitiles.equisaas-bd.com', false, '/partner'],
+    ];
+    for (const [identifier, admin, redirectTo] of cases) {
+      const res = await dispatch(post('/auth/login', { identifier, password: 'demo1234', admin }));
+      expect(res.status, identifier).toBe(200);
+      expect((await res.json()).redirectTo).toBe(redirectTo);
+      expect(res.headers.get('set-cookie')).toContain('dt_mock_session=');
+    }
+    const adminRes = await dispatch(
+      post('/auth/login', { identifier: 'admin@digitiles.equisaas-bd.com', password: 'demo1234', admin: true }),
+    );
+    expect(adminRes.status).toBe(200);
+    const adminBody = await adminRes.json();
+    expect(['/admin', '/admin/mfa']).toContain(adminBody.redirectTo);
+  });
+
+  it('still refuses non-judge demo accounts, registration and the dev panel', async () => {
+    const { dispatch, access } = await judgeModules();
+    expect(access.ADMIN_CONSOLE_AVAILABLE).toBe(true);
+    const attempts = [
+      post('/auth/login', { identifier: 'admin@digitiles.test', password: 'demo1234', admin: true }),
+      post('/auth/login', { identifier: 'customer@digitiles.test', password: 'demo1234' }),
+      post('/auth/login', { identifier: 'customer@digitiles.equisaas-bd.com', password: 'wrong-password' }),
+      post('/auth/demo-login', { userId: 'u-judge-admin' }),
+      post('/auth/register', { role: 'customer', name: 'x', identifier: 'x@y.z', password: 'abcdefgh' }),
+      post('/auth/forgot', { identifier: 'admin@digitiles.equisaas-bd.com' }),
+    ];
+    for (const req of attempts) {
+      const res = await dispatch(req);
+      expect([401, 403], req.url).toContain(res.status);
+    }
   });
 });

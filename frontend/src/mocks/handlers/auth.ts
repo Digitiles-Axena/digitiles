@@ -1,7 +1,9 @@
 import { resolveLanding } from '@/domain/access';
 import { commit, getDb, nextId, notify, writeAudit } from '../db';
 import { buildSession, encodeSession, parseSession, readCookie, writeCookie } from '../session';
-import { DEMO_ACCOUNTS, DEMO_CODE } from '@/lib/demo';
+import { DEMO_ACCOUNTS, DEMO_CODE, JUDGE_CODE, JUDGE_DEMO, isJudgeEmail } from '@/lib/demo';
+import { HttpResponse } from 'msw';
+import { SESSION_COOKIE } from '../session';
 import { E, HttpError, currentUser, route, str } from '../http';
 
 /**
@@ -17,7 +19,8 @@ function demoOnly() {
       'Sign-in is not available on this site right now.',
     );
 }
-const codeOk = (code: unknown) => DEMO_CODE !== null && str(code) === DEMO_CODE;
+const codeOk = (code: unknown) =>
+  (DEMO_CODE !== null && str(code) === DEMO_CODE) || (JUDGE_CODE !== null && str(code) === JUDGE_CODE);
 
 const normalise = (id: string) =>
   id
@@ -25,6 +28,16 @@ const normalise = (id: string) =>
     .toLowerCase()
     .replace(/[\s-]/g, '')
     .replace(/^\+?880/, '0');
+
+/** JSON response that also sets the mock session cookie (server dispatch; MSW in-browser uses writeCookie). */
+const sessionResponse = (body: object, cookie: string | null) =>
+  HttpResponse.json(body, {
+    headers: {
+      'set-cookie': cookie
+        ? `${SESSION_COOKIE}=${encodeURIComponent(cookie)}; Path=/; SameSite=Lax; Max-Age=${8 * 3600}`
+        : `${SESSION_COOKIE}=; Path=/; SameSite=Lax; Max-Age=0`,
+    },
+  });
 
 export const authHandlers = [
   route('get', '/auth/session', ({ request }) => {
@@ -36,7 +49,8 @@ export const authHandlers = [
   }),
 
   route('post', '/auth/login', ({ body }) => {
-    demoOnly();
+    // Production: only the five Judge Demo accounts may sign in (mock data only).
+    if (!DEMO_ACCOUNTS && !(JUDGE_DEMO && isJudgeEmail(str(body.identifier)))) demoOnly();
     const db = getDb();
     const id = normalise(str(body.identifier));
     const user = db.users.find((u) => normalise(u.email ?? '') === id || normalise(u.phone ?? '') === id);
@@ -77,18 +91,22 @@ export const authHandlers = [
       detail: mfa ? 'MFA step pending' : 'Signed in',
     });
     commit();
-    return {
-      session: buildSession(user.id, p.expiresAt, mfa),
-      redirectTo: mfa ? '/admin/mfa' : resolveLanding(user.roles, user.defaultWorkspace, user.status),
-    };
+    return sessionResponse(
+      {
+        session: buildSession(user.id, p.expiresAt, mfa),
+        redirectTo: mfa ? '/admin/mfa' : resolveLanding(user.roles, user.defaultWorkspace, user.status),
+      },
+      cookie,
+    );
   }),
 
   route('post', '/auth/mfa', ({ request, body }) => {
-    demoOnly();
+    if (!DEMO_ACCOUNTS && !JUDGE_DEMO) demoOnly();
     const user = currentUser(request, { allowMfaPending: true });
     if (!codeOk(body.code)) throw E.validation('কোডটি সঠিক নয়।', 'The code is incorrect.');
-    writeCookie(encodeSession(user.id, false));
-    return { ok: true, redirectTo: '/admin' };
+    const cookie = encodeSession(user.id, false);
+    writeCookie(cookie);
+    return sessionResponse({ ok: true, redirectTo: '/admin' }, cookie);
   }),
 
   route('post', '/auth/logout', ({ request }) => {
@@ -103,7 +121,7 @@ export const authHandlers = [
         objectId: s.userId,
         detail: 'Signed out',
       });
-    return { ok: true };
+    return sessionResponse({ ok: true }, null);
   }),
 
   /** Dev-only: the "Sign in as" panel. Absent in production builds (handlers only load when mocks are on). */

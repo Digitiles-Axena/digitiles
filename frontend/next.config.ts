@@ -90,7 +90,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Always defined, so the build inlines it: lib/demo.ts then folds to a constant and a build without demo accounts
   // contains no demo password, code or hint at all (an undefined variable would stay a runtime lookup).
-  env: { NEXT_PUBLIC_DEMO_ACCOUNTS: process.env.NEXT_PUBLIC_DEMO_ACCOUNTS === 'true' ? 'true' : 'false' },
+  env: {
+    NEXT_PUBLIC_DEMO_ACCOUNTS: process.env.NEXT_PUBLIC_DEMO_ACCOUNTS === 'true' ? 'true' : 'false',
+    // Judge Demo (five mock judge accounts) is on unless explicitly disabled; see lib/demo.ts.
+    NEXT_PUBLIC_JUDGE_DEMO: process.env.NEXT_PUBLIC_JUDGE_DEMO === 'false' ? 'false' : 'true',
+  },
   webpack(config: { module: { rules: unknown[] } }) {
     // The detection worker loads the ONNX runtime from NEXT_PUBLIC_SEG_WASM_BASE (jsDelivr by default). Without
     // this, webpack would also copy the runtime's 27 MB default build into the site, over Cloudflare's 25 MiB

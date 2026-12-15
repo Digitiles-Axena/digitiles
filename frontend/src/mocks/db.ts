@@ -339,6 +339,14 @@ export function getDb(): DB {
         // Partners added to the fixtures later (e.g. curated catalogue vendors) join saved demo data.
         for (const p of partners)
           if (!db.partners.some((x) => x.id === p.id)) db.partners.push(JSON.parse(JSON.stringify(p)));
+        // Judge Demo accounts join (and refresh in) saved demo data, so a browser that visited
+        // before they existed can still sign in with them.
+        for (const u of users.filter((x) => x.id.startsWith('u-judge-'))) {
+          const i = db.users.findIndex((x) => x.id === u.id);
+          const copy = JSON.parse(JSON.stringify(u));
+          if (i >= 0) db.users[i] = copy;
+          else db.users.push(copy);
+        }
         return db;
       }
     } catch {
