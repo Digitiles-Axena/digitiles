@@ -5,7 +5,7 @@
  */
 import type { Session } from '@/contracts';
 import { approvedWorkspaces } from '@/domain/access';
-import { DEMO_ACCOUNTS } from '@/lib/demo';
+import { DEMO_ACCOUNTS, JUDGE_DEMO } from '@/lib/demo';
 import { getDb } from './db';
 
 export const SESSION_COOKIE = 'dt_mock_session';
@@ -26,9 +26,11 @@ export function writeCookie(value: string | null) {
 
 /** cookie format: userId|expiresAtMs|mfa(0/1)|activeWorkspace */
 export function parseSession(raw: string | null) {
-  // Without demo sign-in, a mock session cookie means nothing: anyone can write one, so it is never trusted.
-  if (!raw || !DEMO_ACCOUNTS) return null;
+  if (!raw) return null;
   const [userId, exp, mfa, ws] = raw.split('|');
+  // Without demo sign-in, a mock session cookie means nothing: anyone can write one, so it is never trusted.
+  // Judge Demo trusts only the five judge demo accounts (mock data only).
+  if (!DEMO_ACCOUNTS && !(JUDGE_DEMO && userId?.startsWith('u-judge-'))) return null;
   return { userId, expiresAt: Number(exp), mfaPending: mfa === '1', active: ws || null };
 }
 export const encodeSession = (
