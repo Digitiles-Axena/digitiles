@@ -1,0 +1,38 @@
+# DigiTiles
+
+> DigiTiles is a connected, AI-powered construction ecosystem for Bangladesh — construction materials and services, especially tiles and professionals. It connects customers directly with engineers/architects, verified dealers and manufacturers, transport, interior designers and skilled installation workers under one umbrella, breaking market syndicates with fixed, transparent rates.
+
+## What is DigiTiles?
+DigiTiles started as a tiles marketplace and grew into a full construction ecosystem. A customer journey runs: engineer/architect design (direct connection, no middleman company cost, fresh graduates get projects and CV value) -> product purchase at fixed rates from verified dealers/manufacturers (no over-rating, no cheating, customer security) -> transport at a fixed per-kilometre rate (no bargaining, transport workers get identity and customers) -> interior/decoration before or after purchase -> installation by skilled workers with DigiTiles responsibility. The ecosystem saves customers time and money and gives every role work, identity and trust.
+
+## Problems solved
+- Engineer/architect hiring is expensive and hard to find for small home projects; consulting firms pass salary, office and profit costs to the customer.
+- Tile/construction material market has syndicates: different dealers charge different rates, quality and grade are uncertain, prices are not transparent.
+- Transport has no fixed rate: the same distance can cost 5,000 or 8,000 taka; drivers are scattered, without identity or regular customers.
+- Skilled installation workers are hard to find and trust.
+- Everything is fragmented across many showrooms, calls and middlemen; customers lose time and get cheated.
+
+## Solutions
+- Direct customer-professional connection, cost-efficient, no middle person.
+- Fixed product rates set by DigiTiles; dealers cannot over-rate; commission-based model.
+- Fixed per-kilometre transport rate based on fuel/market; commission auto-deducted.
+- Skilled worker booking with DigiTiles guarantee; installation percentage commission.
+- Brand promotion/advertising for manufacturers (top placement, banners) as traffic grows.
+- Architect/engineer initially free of commission, because the customer then buys materials through DigiTiles.
+
+## AI for every role
+- Customer: AI chatbot (RAG over the catalogue), AI tile calculator with engineering quantities (tiles, boxes, adhesive, grout, spacers, skirting, weight), 3D visualiser, AR preview, image/camera search.
+- Engineer/architect/designer: design AI, quantity estimation, project and billing tools.
+- Dealer: ERP, billing, inventory, stock alerts, sales forecast.
+- Manufacturer: supply-chain and demand planning, dealer order tracking.
+- Transport: per-kilometre rate calculation, load matching, route optimisation, delivery tracking.
+- Skilled worker: job matching, scheduling, payment, ratings.
+- Tools are free first, then subscription.
+
+## Target audience
+Bangladesh's young, online-first generation (median age about 27) who want to save time as the market digitalises, plus homeowners, contractors, designers, dealers, manufacturers, transport workers and skilled workers.
+
+## Links
+- Live site: https://digitiles.digitiles-axena.workers.dev/bn
+- GitHub: https://github.com/Digitiles-Axena/digitiles
+- Team: Axena, finalist at CloudCamp Bangladesh International AI Builders Congress, 26 December 2026, DIU Ashulia.
