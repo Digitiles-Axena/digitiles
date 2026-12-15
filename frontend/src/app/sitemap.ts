@@ -32,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/interior',
     '/workers',
     '/ai',
+    '/docs',
     '/assistant',
     '/image-search',
   ];
