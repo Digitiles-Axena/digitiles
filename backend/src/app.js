@@ -18,6 +18,9 @@ const designRoutes = require('./routes/designRoutes');
 const sharedRoutes = require('./routes/sharedRoutes');
 const visualizerStatsRoutes = require('./routes/visualizerStatsRoutes');
 const partnerOrderRoutes = require('./routes/partnerOrderRoutes');
+const rfqRoutes = require('./routes/rfqRoutes');
+const quotationRoutes = require('./routes/quotationRoutes');
+const partnerRfqRoutes = require('./routes/partnerRfqRoutes');
 const app = express();
 
 // Behind a proxy or load balancer, TRUST_PROXY (e.g. 1 for one proxy hop) makes req.ip the client's address, which the
@@ -81,6 +84,9 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/designs', designRoutes);
 app.use('/api/shared', sharedRoutes);
 app.use('/api/partner/orders', partnerOrderRoutes);
+app.use('/api/rfqs', rfqRoutes);
+app.use('/api/quotations', quotationRoutes);
+app.use('/api/partner', partnerRfqRoutes);
 app.use((err, req, res, next) => {
   // Body parser errors are the client's: a body over the limit, or JSON that does not parse.
   if (err && err.type === 'entity.too.large') return res.status(413).json({ error: 'The request is too large' });

@@ -9,11 +9,15 @@ exports.recalcOrder = async (tx, orderId) => {
   else if (active.some((i) => i.status === 'CONFIRMED' || i.status === 'DELIVERED')) status = 'CONFIRMED';
   else status = 'PENDING';
 
-  const total = active.reduce((s, i) => s + Number(i.pricePerBox) * i.quantityBoxes, 0);
+  const snap = await tx.commercialSnapshot.findUnique({ where: { orderId } });
+  // quote orders keep their agreed total; only a full cancellation zeroes it
+  const total = snap
+    ? (active.length === 0 ? 0 : undefined)
+    : active.reduce((s, i) => s + Number(i.pricePerBox) * i.quantityBoxes, 0);
 
   return tx.order.update({
     where: { id: orderId },
-    data: { status, totalAmount: total },
+    data: { status, ...(total !== undefined && { totalAmount: total }) },
     include: { items: true },
   });
 };

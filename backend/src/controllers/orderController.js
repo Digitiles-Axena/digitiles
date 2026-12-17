@@ -20,6 +20,7 @@ function toOrder(o) {
     createdAt: o.createdAt,
     items: (o.items || []).map((i) => ({
       id: i.id,
+      status: i.status,
       productName: i.productName,
       quantityBoxes: i.quantityBoxes,
       pricePerBox: Number(i.pricePerBox),
@@ -80,9 +81,10 @@ exports.checkout = async (req, res, next) => {
         });
 
         total += Number(l.pricePerBox) * item.quantityBoxes;
-        lines.push({
+          lines.push({
           listingId: l.id,
           partnerId: l.partnerId,
+          productId: l.productId,
           productName: l.product.name,
           quantityBoxes: item.quantityBoxes,
           pricePerBox: l.pricePerBox,

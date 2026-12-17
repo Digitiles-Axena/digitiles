@@ -57,13 +57,27 @@ enum VizEventType {
   CART
 }
 
+enum RfqStatus {
+  OPEN
+  QUOTED
+  ACCEPTED
+  CLOSED
+  EXPIRED
+}
+
+enum QuotationStatus {
+  SENT
+  ACCEPTED
+  REJECTED
+  EXPIRED
+  SUPERSEDED
+}
+
 model User {
   id                 Int       @id @default(autoincrement())
   username           String    @unique
   email              String    @unique
   passwordHash       String    @map("password_hash")
-  // Bumped on password change/reset and sub-admin demotion: every JWT minted
-  // with an older version is rejected on its next request.
   tokenVersion       Int       @default(0) @map("token_version")
   mustChangePassword Boolean   @default(false) @map("must_change_password")
   passwordChangedAt  DateTime? @map("password_changed_at")
@@ -84,6 +98,10 @@ model User {
   grantedPermissions AdminPermission[] @relation("PermissionGranter")
   auditLogs        AdminAuditLog[]   @relation("AuditActor")
   passwordResets   PasswordResetToken[]
+
+  rfqs       Rfq[]       @relation("CustomerRfqs")
+  rfqRoutes  RfqRoute[]  @relation("PartnerRfqRoutes")
+  quotations Quotation[] @relation("PartnerQuotations")
 
   @@map("users")
 }
@@ -136,6 +154,7 @@ model Category {
   name        String    @unique
   description String?
   products    Product[]
+  rfqs        Rfq[]
 
   @@map("categories")
 }
@@ -152,8 +171,6 @@ model Product {
   sqftPerBox           Decimal? @map("sqft_per_box") @db.Decimal(10, 2)
   referencePricePerBox Decimal? @map("reference_price_per_box") @db.Decimal(12, 2)
   imageUrl             String?  @map("image_url")
-  // Visualizer data. A product is visualizer-ready when it has widthMm, lengthMm, at least one surface
-  // and an APPROVED visualizer asset with at least one face.
   widthMm              Int?     @map("width_mm")
   lengthMm             Int?     @map("length_mm")
   thicknessMm          Decimal? @map("thickness_mm") @db.Decimal(5, 2)
@@ -167,7 +184,6 @@ model Product {
   category         Category          @relation(fields: [categoryId], references: [id])
   listings         PartnerProduct[]
   visualizerAssets VisualizerAsset[]
-
   @@map("products")
 }
 
@@ -220,6 +236,8 @@ model Order {
   customer User        @relation("CustomerOrders", fields: [customerId], references: [id])
   items    OrderItem[]
 
+  snapshot CommercialSnapshot?
+
   @@map("orders")
 }
 
@@ -245,7 +263,6 @@ model VisualizerAsset {
   status        AssetStatus @default(DRAFT)
   source        AssetSource
   sourceRef     String?     @map("source_ref")
-  // Tile size the faces were cropped for. Approval copies it to the product when the product has none.
   widthMm       Int         @map("width_mm")
   lengthMm      Int         @map("length_mm")
   surfaces      String[]    @default([])
@@ -357,7 +374,7 @@ model AdminAuditLog {
 
 // Password reset: only the SHA-256 hash of a single-use, short-lived token
 // is stored. The raw token is delivered to the account email by the mailer
-// (not yet wired — see docs/ADMIN_SYSTEM.md); it is never returned by the API.
+// (not yet wired â€” see docs/ADMIN_SYSTEM.md); it is never returned by the API.
 model PasswordResetToken {
   id        Int       @id @default(autoincrement())
   userId    Int       @map("user_id")
@@ -370,4 +387,112 @@ model PasswordResetToken {
 
   @@index([userId, expiresAt])
   @@map("password_reset_tokens")
+}
+
+model Rfq {
+  id         Int       @id @default(autoincrement())
+  code       String    @unique
+  customerId Int       @map("customer_id")
+  categoryId Int       @map("category_id")
+  productId  Int?      @map("product_id")
+  title      String
+  quantity   Decimal   @db.Decimal(12, 2)
+  unit       String
+  district   String
+  area       String
+  neededBy   DateTime  @map("needed_by")
+  notes      String    @default("")
+  status     RfqStatus @default(OPEN)
+  expiresAt  DateTime  @map("expires_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  customer   User        @relation("CustomerRfqs", fields: [customerId], references: [id])
+  category   Category    @relation(fields: [categoryId], references: [id])
+  items      RfqItem[]
+  routes     RfqRoute[]
+  quotations Quotation[]
+
+  @@index([customerId])
+  @@map("rfqs")
+}
+
+model RfqItem {
+  id        Int    @id @default(autoincrement())
+  rfqId     Int    @map("rfq_id")
+  productId Int    @map("product_id")
+  name      String
+  boxes     Int
+
+  rfq Rfq @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+
+  @@map("rfq_items")
+}
+
+model RfqRoute {
+  rfqId     Int @map("rfq_id")
+  partnerId Int @map("partner_id")
+
+  rfq     Rfq  @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  partner User @relation("PartnerRfqRoutes", fields: [partnerId], references: [id])
+
+  @@id([rfqId, partnerId])
+  @@index([partnerId])
+  @@map("rfq_routes")
+}
+
+model Quotation {
+  id            Int             @id @default(autoincrement())
+  rfqId         Int             @map("rfqId")
+  partnerId     Int             @map("partnerId")
+  version       Int
+  supersedesId  Int?            @map("supersedesId")
+  status        QuotationStatus @default(SENT)
+  subtotalPaisa Int             @map("subtotalPaisa")
+  discountPaisa Int             @map("discountPaisa")
+  deliveryPaisa Int             @map("deliveryPaisa")
+  vatBps        Int             @map("vatBps")
+  vatPaisa      Int             @map("vatPaisa")
+  totalPaisa    Int             @map("totalPaisa")
+  validUntil    DateTime        @map("validUntil")
+  leadTimeDays  Int             @map("leadTimeDays")
+  terms         String          @default("")
+  createdAt     DateTime        @default(now()) @map("created_at")
+
+  rfq      Rfq                 @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  partner  User                @relation("PartnerQuotations", fields: [partnerId], references: [id])
+  lines    QuotationLine[]
+  snapshot CommercialSnapshot?
+
+  @@unique([rfqId, partnerId, version])
+  @@index([rfqId])
+  @@index([partnerId])
+  @@map("quotations")
+}
+
+model QuotationLine {
+  id             Int    @id @default(autoincrement())
+  quotationId    Int    @map("quotationId")
+  productId      Int    @map("productId")
+  description    String
+  boxes          Int
+  unitPricePaisa Int    @map("unitPricePaisa")
+
+  quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+
+  @@map("quotation_lines")
+}
+
+model CommercialSnapshot {
+  id          Int      @id @default(autoincrement())
+  orderId     Int      @unique @map("orderId")
+  quotationId Int      @unique @map("quotationId")
+  payload     String
+  hash        String
+  createdAt   DateTime @default(now()) @map("createdAt")
+
+  order     Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  quotation Quotation @relation(fields: [quotationId], references: [id])
+
+  @@map("commercial_snapshots")
 }
