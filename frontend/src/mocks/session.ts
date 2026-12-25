@@ -7,8 +7,10 @@ import type { Session } from '@/contracts';
 import { approvedWorkspaces } from '@/domain/access';
 import { DEMO_ACCOUNTS, JUDGE_DEMO, isTeamEmail } from '@/lib/demo';
 import { getDb } from './db';
+import { SESSION_COOKIE, teamEmailFromUserId } from '@/lib/team-auth-shared';
 
-export const SESSION_COOKIE = 'dt_mock_session';
+export { SESSION_COOKIE };
+
 const TTL_MS = 8 * 3_600_000;
 
 export function readCookie(request?: Request): string | null {
@@ -27,14 +29,24 @@ export function writeCookie(value: string | null) {
 /** cookie format: userId|expiresAtMs|mfa(0/1)|activeWorkspace */
 export function parseSession(raw: string | null) {
   if (!raw) return null;
-  const [userId, exp, mfa, ws] = raw.split('|');
+  const [userId, exp, mfa, ws, name] = raw.split('|');
   // Without demo sign-in, a mock session cookie means nothing: anyone can write one, so it is never trusted.
   // Judge Demo trusts only the five judge demo accounts (mock data only).
   // Team allowlist sign-up: trust a session only for a registered allowlisted team email.
-  const teamUser = userId ? getDb().users.find((u) => u.id === userId) : undefined;
-  const isTeam = !!teamUser?.email && isTeamEmail(teamUser.email);
+  // Shared team accounts carry their allowlisted email in the id: no mock-DB
+  // lookup (and no fixture seed on a cold Worker isolate) needed to trust it.
+  const isTeam =
+    !!teamEmailFromUserId(userId ?? '') ||
+    // Legacy browser-local team registrations from before the shared store.
+    (!!userId && /^u-\d+$/.test(userId) && isTeamEmail(getDb().users.find((u) => u.id === userId)?.email ?? ''));
   if (!DEMO_ACCOUNTS && !(JUDGE_DEMO && userId?.startsWith('u-judge-')) && !isTeam) return null;
-  return { userId, expiresAt: Number(exp), mfaPending: mfa === '1', active: ws || null };
+  return {
+    userId,
+    expiresAt: Number(exp),
+    mfaPending: mfa === '1',
+    active: ws || null,
+    name: name ? decodeURIComponent(name) : undefined,
+  };
 }
 export const encodeSession = (
   userId: string,
@@ -43,7 +55,23 @@ export const encodeSession = (
   expiresAt = Date.now() + TTL_MS,
 ) => `${userId}|${expiresAt}|${mfaPending ? 1 : 0}|${active ?? ''}`;
 
-export function buildSession(userId: string, expiresAt: number, mfaPending: boolean): Session | null {
+export function buildSession(
+  userId: string,
+  expiresAt: number,
+  mfaPending: boolean,
+  name?: string,
+): Session | null {
+  const teamEmail = teamEmailFromUserId(userId);
+  if (teamEmail) {
+    return {
+      user: { id: userId, name: name || teamEmail.split('@')[0], email: teamEmail },
+      roles: [{ role: 'customer', status: 'approved' }],
+      workspaces: ['customer'],
+      defaultWorkspace: 'customer',
+      expiresAt: new Date(expiresAt).toISOString(),
+      mfaPending,
+    };
+  }
   const db = getDb();
   const u = db.users.find((x) => x.id === userId);
   if (!u) return null;

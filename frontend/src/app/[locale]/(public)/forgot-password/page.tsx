@@ -39,7 +39,7 @@ export default function ForgotPage() {
           <Alert tone="success">{t('auth.resetSent', { target: m.data.maskedTarget })}</Alert>
           {DEMO_HINTS && <p className="text-sm text-text-muted">{f.tx(DEMO_HINTS.code)}</p>}
           <Button asChild block>
-            <Link href="/reset-password">{t('auth.enterCode')}</Link>
+            <Link href={`/reset-password?identifier=${encodeURIComponent(form.getValues('identifier'))}`}>{t('auth.enterCode')}</Link>
           </Button>
         </div>
       ) : (

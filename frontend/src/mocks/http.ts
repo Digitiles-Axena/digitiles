@@ -4,6 +4,7 @@ import { TransitionError } from '@/domain/machine';
 import { totalStock } from '@/domain/lots';
 import { getDb } from './db';
 import { parseSession, readCookie } from './session';
+import { teamEmailFromUserId } from '@/lib/team-auth-shared';
 import { realUser } from './real-user';
 
 export const V = (p: string) => `*/v1${p}`;
@@ -52,6 +53,9 @@ type Ctx = { request: Request; params: Record<string, string>; url: URL; body: R
 type Method = 'get' | 'post' | 'put' | 'patch' | 'delete';
 
 async function gate(url: URL): Promise<Response | null> {
+  // Dev latency/failure simulation is browser-only; reading it on the server
+  // seeded the whole mock DB on every cold Worker isolate (Error 1102).
+  if (typeof window === 'undefined') return null;
   const { latencyMs, failureRate } = getDb().settings;
   if (typeof window !== 'undefined' && latencyMs > 0) await delay(latencyMs);
   const exempt = url.pathname.includes('/dev/') || url.pathname.endsWith('/auth/session');
@@ -103,7 +107,20 @@ export function currentUser(request: Request, { allowMfaPending = false } = {}) 
   }
   if (s.expiresAt < Date.now()) throw E.expired();
   if (s.mfaPending && !allowMfaPending) throw E.unauth();
-  const user = getDb().users.find((u) => u.id === s.userId);
+  const teamEmail = teamEmailFromUserId(s.userId);
+  const user = teamEmail
+    ? {
+          id: s.userId,
+          name: s.name || teamEmail.split('@')[0],
+          email: teamEmail,
+          district: 'dhaka',
+          status: 'active' as const,
+          roles: [{ role: 'customer' as const, status: 'approved' as const }],
+          defaultWorkspace: 'customer' as const,
+          createdAt: new Date(0).toISOString(),
+        password: '',
+      }
+    : getDb().users.find((u) => u.id === s.userId);
   if (!user) throw E.unauth();
   if (user.status === 'suspended') throw E.denied();
   return user;

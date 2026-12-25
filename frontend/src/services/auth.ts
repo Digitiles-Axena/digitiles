@@ -9,19 +9,46 @@ import {
   RoleApplication,
   User,
 } from '@/contracts';
-import { api, items, OkSchema } from './http';
+import { api, ApiError, items, OkSchema } from './http';
+import { isTeamEmail } from '@/lib/demo';
 import { isReal } from './real/config';
 import { realAuth } from './real/auth';
 import { realRoles } from './real/roles';
 
 const Redirect = z.object({ session: Session, redirectTo: z.string() });
 
+/**
+ * Allowlisted team accounts live in the shared server store (/api/team-auth),
+ * never in the browser-local mock DB, so register/login/reset agree on every
+ * device. The MSW service worker does not intercept this path.
+ */
+async function teamApi<S extends z.ZodTypeAny>(action: string, body: object, schema: S): Promise<z.output<S>> {
+  const res = await fetch('/api/team-auth', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ action, ...body }),
+  });
+  const json: unknown = await res.json().catch(() => null);
+  if (!res.ok) {
+    const parsed = z
+      .object({ code: z.string(), message: z.object({ bn: z.string(), en: z.string() }) })
+      .safeParse(json);
+    if (parsed.success)
+      throw new ApiError(parsed.data.code as never, res.status, parsed.data.message);
+    throw new ApiError('SERVER_ERROR', res.status, { bn: 'সার্ভারে সমস্যা হয়েছে।', en: 'Something went wrong on the server.' });
+  }
+  return schema.parse(json);
+}
+
 export const authService = {
   session: () => (isReal('auth') ? realAuth.session() : api('/auth/session', SessionResponse)),
   login: (identifier: string, password: string, admin = false) =>
     isReal('auth')
       ? realAuth.login(identifier, password)
-      : api('/auth/login', LoginResponse, { method: 'POST', body: { identifier, password, admin } }),
+      : !admin && isTeamEmail(identifier)
+        ? teamApi('login', { identifier, password }, LoginResponse)
+        : api('/auth/login', LoginResponse, { method: 'POST', body: { identifier, password, admin } }),
   mfa: (code: string) =>
     isReal('auth')
       ? realAuth.mfa(code)
@@ -46,26 +73,35 @@ export const authService = {
   }) =>
     isReal('auth')
       ? realAuth.register(body)
-      : api('/auth/register', RegisterResponse, { method: 'POST', body }),
+      : isTeamEmail(body.identifier)
+        ? teamApi('register', body, RegisterResponse)
+        : api('/auth/register', RegisterResponse, { method: 'POST', body }),
   verifyOtp: (userId: string, code: string) =>
     isReal('auth')
       ? realAuth.verifyOtp(userId, code)
-      : api('/auth/verify-otp', Redirect, { method: 'POST', body: { userId, code } }),
+      : userId.startsWith('u-team-')
+        ? teamApi('verify-otp', { userId, code }, Redirect)
+        : api('/auth/verify-otp', Redirect, { method: 'POST', body: { userId, code } }),
   forgot: (identifier: string) =>
     isReal('auth')
       ? realAuth.forgot(identifier)
-      : api(
-          '/auth/forgot',
-          z.object({ ok: z.literal(true), maskedTarget: z.string(), demoCode: z.string() }),
-          {
-            method: 'POST',
-            body: { identifier },
-          },
-        ),
-  reset: (code: string, password: string) =>
+      : isTeamEmail(identifier)
+        ? teamApi(
+            'forgot',
+            { identifier },
+            z.object({ ok: z.literal(true), maskedTarget: z.string(), demoCode: z.string() }),
+          )
+        : api(
+            '/auth/forgot',
+            z.object({ ok: z.literal(true), maskedTarget: z.string(), demoCode: z.string() }),
+            { method: 'POST', body: { identifier } },
+          ),
+  reset: (code: string, password: string, identifier = '') =>
     isReal('auth')
       ? realAuth.reset(code, password)
-      : api('/auth/reset', OkSchema, { method: 'POST', body: { code, password } }),
+      : isTeamEmail(identifier)
+        ? teamApi('reset', { identifier, code, password }, OkSchema)
+        : api('/auth/reset', OkSchema, { method: 'POST', body: { identifier, code, password } }),
   /** Own-password change: backend verifies current password; nothing is stored client-side. */
   changePassword: (currentPassword: string, newPassword: string) =>
     isReal('auth')

@@ -1,4 +1,5 @@
 'use client';
+import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -23,9 +24,14 @@ export default function ResetPage() {
   const f = useFormat();
   const form = useForm<F>({
     resolver: zodResolver(resetSchema),
-    defaultValues: { code: '', password: '', confirmPassword: '' },
+    defaultValues: { identifier: '', code: '', password: '', confirmPassword: '' },
   });
-  const m = useMutation({ mutationFn: (v: F) => authService.reset(v.code, v.password) });
+  const m = useMutation({ mutationFn: (v: F) => authService.reset(v.code, v.password, v.identifier) });
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('identifier');
+    if (id) form.setValue('identifier', id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const e = form.formState.errors;
   return (
     <AuthCard title={t('auth.resetTitle')} subtitle={t('auth.resetSub')}>
@@ -38,6 +44,9 @@ export default function ResetPage() {
         </div>
       ) : (
         <form noValidate onSubmit={form.handleSubmit((v) => m.mutate(v))} className="space-y-4">
+          <Field id="rs-id" label={t('form.identifier')} error={e.identifier?.message}>
+            <Input autoComplete="username" {...form.register('identifier')} />
+          </Field>
           <Field
             id="rs-code"
             label={t('auth.otp')}

@@ -44,7 +44,12 @@ export type RegistrationForm = z.infer<typeof registrationSchema>;
 export const otpSchema = z.object({ code: z.string().regex(/^\d{6}$/, 'validation.otp') });
 export const forgotSchema = z.object({ identifier });
 export const resetSchema = z
-  .object({ code: z.string().regex(/^\d{6}$/, 'validation.otp'), password, confirmPassword: z.string() })
+  .object({
+    identifier: z.string().trim().optional().default(''),
+    code: z.string().regex(/^\d{6}$/, 'validation.otp'),
+    password,
+    confirmPassword: z.string(),
+  })
   .refine((v) => v.password === v.confirmPassword, {
     path: ['confirmPassword'],
     message: 'validation.passwordMatch',
