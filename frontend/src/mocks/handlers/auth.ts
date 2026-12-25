@@ -239,10 +239,13 @@ export const authHandlers = [
     }
     commit();
     const p = parseSession(cookie)!;
-    return {
-      session: buildSession(user.id, p.expiresAt, false),
-      redirectTo: resolveLanding(user.roles, user.defaultWorkspace, user.status),
-    };
+    return sessionResponse(
+      {
+        session: buildSession(user.id, p.expiresAt, false),
+        redirectTo: resolveLanding(user.roles, user.defaultWorkspace, user.status),
+      },
+      cookie,
+    );
   }),
 
   route('post', '/auth/forgot', () => {

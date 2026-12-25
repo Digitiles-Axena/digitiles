@@ -5,7 +5,7 @@
  */
 import type { Session } from '@/contracts';
 import { approvedWorkspaces } from '@/domain/access';
-import { DEMO_ACCOUNTS, JUDGE_DEMO } from '@/lib/demo';
+import { DEMO_ACCOUNTS, JUDGE_DEMO, isTeamEmail } from '@/lib/demo';
 import { getDb } from './db';
 
 export const SESSION_COOKIE = 'dt_mock_session';
@@ -30,7 +30,10 @@ export function parseSession(raw: string | null) {
   const [userId, exp, mfa, ws] = raw.split('|');
   // Without demo sign-in, a mock session cookie means nothing: anyone can write one, so it is never trusted.
   // Judge Demo trusts only the five judge demo accounts (mock data only).
-  if (!DEMO_ACCOUNTS && !(JUDGE_DEMO && userId?.startsWith('u-judge-'))) return null;
+  // Team allowlist sign-up: trust a session only for a registered allowlisted team email.
+  const teamUser = userId ? getDb().users.find((u) => u.id === userId) : undefined;
+  const isTeam = !!teamUser?.email && isTeamEmail(teamUser.email);
+  if (!DEMO_ACCOUNTS && !(JUDGE_DEMO && userId?.startsWith('u-judge-')) && !isTeam) return null;
   return { userId, expiresAt: Number(exp), mfaPending: mfa === '1', active: ws || null };
 }
 export const encodeSession = (
