@@ -142,4 +142,20 @@ describe('production build with Judge Demo', () => {
       expect([401, 403], req.url).toContain(res.status);
     }
   });
+
+  it('lets an allowlisted team email register, verify and sign in', async () => {
+    const { dispatch } = await judgeModules();
+    const reg = await dispatch(post('/auth/register', { role: 'customer', name: 'Joyeta Mondal', identifier: 'joyetamondal958@gmail.com', district: 'dhaka', password: 'TeamPass2026' }));
+    expect(reg.status).toBe(200);
+    const { userId } = await reg.json();
+    const verify = await dispatch(post('/auth/verify-otp', { userId, code: '123456' }));
+    expect(verify.status).toBe(200);
+    const cookie = verify.headers.get('set-cookie') ?? '';
+    // verify returns no set-cookie in mock dispatch; login must work and session must parse
+    const login = await dispatch(post('/auth/login', { identifier: 'joyetamondal958@gmail.com', password: 'TeamPass2026' }));
+    expect(login.status).toBe(200);
+    const loginCookie = (login.headers.get('set-cookie') ?? '').split(';')[0];
+    const sess = await dispatch(new Request('http://localhost/mock-api/v1/auth/session', { headers: { cookie: loginCookie } }));
+    expect((await sess.json()).session?.user?.email).toBe('joyetamondal958@gmail.com');
+  });
 });
