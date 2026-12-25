@@ -44,7 +44,7 @@ export const authHandlers = [
     const s = parseSession(readCookie(request));
     if (!s) return { session: null };
     if (s.expiresAt < Date.now()) throw E.expired();
-    const session = buildSession(s.userId, s.expiresAt, s.mfaPending);
+    const session = buildSession(s.userId, s.expiresAt, s.mfaPending, s.name);
     return { session };
   }),
 
@@ -248,13 +248,38 @@ export const authHandlers = [
     );
   }),
 
-  route('post', '/auth/forgot', () => {
-    demoOnly();
-    return { ok: true, maskedTarget: '•••@•••', demoCode: DEMO_CODE ?? '' };
+  route('post', '/auth/forgot', ({ body }) => {
+    // Team recovery (shared store is primary; this keeps the mock consistent too).
+    if (!DEMO_ACCOUNTS && !isTeamEmail(str(body.identifier))) demoOnly();
+    return { ok: true, maskedTarget: '•••@•••', demoCode: DEMO_CODE ?? JUDGE_CODE ?? '' };
   }),
   route('post', '/auth/reset', ({ body }) => {
-    demoOnly();
+    const email = normalise(str(body.identifier));
+    if (!DEMO_ACCOUNTS && !isTeamEmail(email)) demoOnly();
     if (!codeOk(body.code)) throw E.validation('কোডটি সঠিক নয়।', 'The code is incorrect.');
+    if (str(body.password).length < 8)
+      throw E.validation('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।', 'Password must be at least 8 characters.');
+    if (isTeamEmail(email)) {
+      const db = getDb();
+      const existing = db.users.find((u) => normalise(u.email ?? '') === email);
+      if (existing) {
+        existing.password = str(body.password);
+        existing.status = 'active';
+      } else {
+        db.users.push({
+          id: `u-team-${email}`,
+          name: email.split('@')[0],
+          email,
+          district: 'dhaka',
+          status: 'active',
+          roles: [{ role: 'customer', status: 'approved' }],
+          defaultWorkspace: 'customer',
+          createdAt: new Date().toISOString(),
+          password: str(body.password),
+        });
+      }
+      commit();
+    }
     return { ok: true };
   }),
 
