@@ -5,6 +5,7 @@ const prisma = require('../config/prisma');
 const { demoLoginBlocked, validateNewPassword } = require('../services/passwordPolicy');
 const { effectivePermissions, isMainAdminRoles, isSubAdminRoles } = require('../services/permissions');
 const { logAdminAction } = require('../services/audit');
+const { isTeamEmail } = require('../services/teamAllowlist');
 
 // Roles in the token are only a hint for the frontend: the API reloads them from the database on every request.
 function signToken(user, roles) {
@@ -47,6 +48,10 @@ exports.register = async (req, res) => {
   }
   if (password.length < MIN_PASSWORD) {
     return res.status(400).json({ error: 'Password must be at least 8 characters' });
+  }
+  // Team allowlist: only allowlisted team emails may register; everyone else is blocked.
+  if (!isTeamEmail(email)) {
+    return res.status(403).json({ error: 'Registration is currently limited to the DigiTiles team.' });
   }
   if (Buffer.byteLength(password, 'utf8') > MAX_PASSWORD_BYTES) {
     return res.status(400).json({ error: 'Password must be at most 72 bytes' });
