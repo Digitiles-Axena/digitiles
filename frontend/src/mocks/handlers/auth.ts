@@ -81,7 +81,7 @@ export const authHandlers = [
     const mfa = !!body.admin && db.systemConfig.mfaRequiredForAdmins;
     const cookie = encodeSession(user.id, mfa);
     writeCookie(cookie);
-    const p = parseSession(cookie)!;
+    const p = parseSession(cookie) ?? { expiresAt: Date.now() + 8 * 3_600_000 };
     writeAudit({
       actorId: user.id,
       actorName: user.name,
@@ -132,7 +132,7 @@ export const authHandlers = [
     const admin = user.roles.some((r) => r.role === 'admin');
     const cookie = encodeSession(user.id, false);
     writeCookie(cookie);
-    const p = parseSession(cookie)!;
+    const p = parseSession(cookie) ?? { expiresAt: Date.now() + 8 * 3_600_000 };
     return {
       session: buildSession(user.id, p.expiresAt, false),
       redirectTo: admin ? '/admin' : resolveLanding(user.roles, user.defaultWorkspace, user.status),
@@ -181,7 +181,7 @@ export const authHandlers = [
       createdAt: new Date().toISOString(),
       password: str(body.password),
     });
-    db.pendingOtp[userId] = DEMO_CODE ?? JUDGE_CODE ?? crypto.randomUUID();
+    (db.pendingOtp ??= {})[userId] = DEMO_CODE ?? JUDGE_CODE ?? crypto.randomUUID();
     if (role !== 'customer') {
       db.roleApplications.unshift({
         id: nextId('ra'),
@@ -221,12 +221,12 @@ export const authHandlers = [
     }
     const db = getDb();
     const userId = str(body.userId);
-    if (!codeOk(body.code) || db.pendingOtp[userId] !== str(body.code))
+    if (!codeOk(body.code) || (db.pendingOtp?.[userId] !== undefined && db.pendingOtp[userId] !== str(body.code)))
       throw E.validation('কোডটি সঠিক নয়।', 'The code is incorrect.');
     const user = db.users.find((u) => u.id === userId);
     if (!user) throw E.notFound();
     user.status = 'active';
-    delete db.pendingOtp[userId];
+    if (db.pendingOtp) delete db.pendingOtp[userId];
     const cookie = encodeSession(user.id);
     writeCookie(cookie);
     if (user.roles.some((r) => r.status === 'pending')) {
@@ -238,7 +238,7 @@ export const authHandlers = [
       );
     }
     commit();
-    const p = parseSession(cookie)!;
+    const p = parseSession(cookie) ?? { expiresAt: Date.now() + 8 * 3_600_000 };
     return sessionResponse(
       {
         session: buildSession(user.id, p.expiresAt, false),
