@@ -1,7 +1,7 @@
 import { resolveLanding } from '@/domain/access';
 import { commit, getDb, nextId, notify, writeAudit } from '../db';
 import { buildSession, encodeSession, parseSession, readCookie, writeCookie } from '../session';
-import { DEMO_ACCOUNTS, DEMO_CODE, JUDGE_CODE, JUDGE_DEMO, isJudgeEmail } from '@/lib/demo';
+import { DEMO_ACCOUNTS, DEMO_CODE, JUDGE_CODE, JUDGE_DEMO, isJudgeEmail, isTeamEmail } from '@/lib/demo';
 import { HttpResponse } from 'msw';
 import { SESSION_COOKIE } from '../session';
 import { E, HttpError, currentUser, route, str } from '../http';
@@ -50,7 +50,7 @@ export const authHandlers = [
 
   route('post', '/auth/login', ({ body }) => {
     // Production: only the five Judge Demo accounts may sign in (mock data only).
-    if (!DEMO_ACCOUNTS && !(JUDGE_DEMO && isJudgeEmail(str(body.identifier)))) demoOnly();
+    if (!DEMO_ACCOUNTS && !(JUDGE_DEMO && isJudgeEmail(str(body.identifier))) && !isTeamEmail(str(body.identifier))) demoOnly();
     const db = getDb();
     const id = normalise(str(body.identifier));
     const user = db.users.find((u) => normalise(u.email ?? '') === id || normalise(u.phone ?? '') === id);
@@ -147,7 +147,9 @@ export const authHandlers = [
   }),
 
   route('post', '/auth/register', ({ body }) => {
-    demoOnly();
+    // Production: only the six allowlisted team emails may register (own password, customer role).
+    if (!DEMO_ACCOUNTS && !isTeamEmail(str(body.identifier))) demoOnly();
+    if (!DEMO_ACCOUNTS && str(body.role) !== 'customer') throw E.denied();
     const db = getDb();
     const identifier = normalise(str(body.identifier));
     if (
@@ -179,7 +181,7 @@ export const authHandlers = [
       createdAt: new Date().toISOString(),
       password: str(body.password),
     });
-    db.pendingOtp[userId] = DEMO_CODE ?? crypto.randomUUID();
+    db.pendingOtp[userId] = DEMO_CODE ?? JUDGE_CODE ?? crypto.randomUUID();
     if (role !== 'customer') {
       db.roleApplications.unshift({
         id: nextId('ra'),
@@ -213,7 +215,10 @@ export const authHandlers = [
   }),
 
   route('post', '/auth/verify-otp', ({ body }) => {
-    demoOnly();
+    if (!DEMO_ACCOUNTS) {
+      const u = getDb().users.find((x) => x.id === str(body.userId));
+      if (!u?.email || !isTeamEmail(u.email)) demoOnly();
+    }
     const db = getDb();
     const userId = str(body.userId);
     if (!codeOk(body.code) || db.pendingOtp[userId] !== str(body.code))

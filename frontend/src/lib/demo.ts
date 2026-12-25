@@ -33,6 +33,25 @@ export const JUDGE_EMAILS = [
 export const isJudgeEmail = (email: string) =>
   (JUDGE_EMAILS as readonly string[]).includes(email.trim().toLowerCase());
 
+/**
+ * Team allowlist sign-up: only these six team emails may register on the public site.
+ * Each member sets their own password at sign-up; there is no common/team password.
+ * The mock account lives only in that browser (mock data, customer role only) until the
+ * real backend is connected, where the same allowlist is enforced server-side
+ * (backend/src/services/teamAllowlist.js). Everyone else stays blocked.
+ */
+export const TEAM_EMAILS = [
+  'islamtanzim2000@gmail.com',
+  'joyetamondal958@gmail.com',
+  'md.zunayed02@gmail.com',
+  'shahidhossainlekhon99@gmail.com',
+  'shahidlekhon06@gmail.com',
+  'syed.mostafa.ashef@g.bracu.ac.bd',
+] as const;
+
+export const isTeamEmail = (email: string) =>
+  (TEAM_EMAILS as readonly string[]).includes(email.trim().toLowerCase());
+
 /** The mock accounts' password, or null when demo sign-in is off. */
 export const DEMO_PASSWORD: string | null = DEMO_ACCOUNTS ? 'demo1234' : null;
 
