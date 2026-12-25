@@ -10,7 +10,4 @@
     "binding": "ASSETS",
   },
   "observability": { "enabled": true },
-  // Shared team sign-in records (lib/team-auth-server.ts). No id: Wrangler
-  // auto-provisions the namespace on deploy. Code falls back to memory if absent.
-  "kv_namespaces": [{ "binding": "TEAM_AUTH" }],
 }
