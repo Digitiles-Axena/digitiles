@@ -334,6 +334,9 @@ export function getDb(): DB {
         db = parsed;
         // Fields added after a demo database was saved.
         db.vizAssets ??= [];
+        db.pendingOtp ??= {};
+        db.subAdmins ??= [];
+        db.policies ??= [];
         db.designs ??= [];
         db.vizEvents ??= seedVizEvents(db.products);
         // Partners added to the fixtures later (e.g. curated catalogue vendors) join saved demo data.
