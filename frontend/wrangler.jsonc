@@ -10,4 +10,6 @@
     "binding": "ASSETS",
   },
   "observability": { "enabled": true },
+  // Required by `npx wrangler preview` (Workers Builds preview builds for non-main branches).
+  "previews": {},
 }
